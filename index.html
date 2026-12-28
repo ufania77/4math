@@ -1324,16 +1324,66 @@
       updateTutorModeLabel();
     }
 
+    const GEMINI_MODEL_CANDIDATES = [
+      "gemini-4-hydrogen",
+      "gemini-3.5-flash-lite",
+      "gemini-3.8-flash",
+      "gemini-helium",
+    ];
+
     function updateTutorModeLabel() {
       const lbl = document.getElementById("tutorModeLabel");
       const topBtn = document.getElementById("openSettingsBtn");
       if (state.apiKey && state.apiKey.trim()) {
-        lbl.textContent = "✨ Gemini AI 선생님 연결됨 (gemini-helium)";
+        const modelLabel = state.activeModel || GEMINI_MODEL_CANDIDATES[0];
+        lbl.textContent = `✨ Gemini AI 선생님 연결됨 (${modelLabel})`;
         topBtn.classList.add("ai-on");
       } else {
         lbl.textContent = "💬 기본 선생님 모드 (무료 · 오프라인 가능)";
         topBtn.classList.remove("ai-on");
       }
+    }
+
+    async function callGeminiInteractions(apiKey, bodyObj) {
+      const preferred = state.activeModel && GEMINI_MODEL_CANDIDATES.includes(state.activeModel)
+        ? [state.activeModel, ...GEMINI_MODEL_CANDIDATES.filter((m) => m !== state.activeModel)]
+        : GEMINI_MODEL_CANDIDATES;
+
+      let lastErr = null;
+      for (const model of preferred) {
+        const payload = Object.assign({}, bodyObj, { model });
+        let res;
+        try {
+          res = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+        } catch (netErr) {
+          lastErr = new Error(`네트워크/차단 오류: ${netErr.message || netErr}`);
+          break;
+        }
+        if (res.ok) {
+          const data = await res.json();
+          if (state.activeModel !== model) {
+            state.activeModel = model;
+            saveState();
+          }
+          return { data, model };
+        }
+        let errMsg = "";
+        try {
+          const errJson = await res.json();
+          errMsg = (errJson && errJson.error && errJson.error.message) ? errJson.error.message : "";
+        } catch {}
+        lastErr = new Error(`[${res.status} · ${model}] ${errMsg || res.statusText || "요청 실패"}`);
+        // Only try next model on 404/400-model/429; stop immediately on 403/invalid key
+        if (res.status === 403 || /api[_ ]?key/i.test(errMsg)) break;
+        if (![400, 404, 429, 503].includes(res.status)) break;
+      }
+      throw lastErr || new Error("연결 실패");
     }
 
     /* =====================================================================
@@ -1894,10 +1944,9 @@
 
     async function speakWithGeminiTts(text) {
       const apiKey = state.apiKey.trim();
-      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(apiKey)}`, {
         method: "POST",
         headers: {
-          "x-goog-api-key": apiKey,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -2175,25 +2224,15 @@
         `  검증된 풀이 단계:\n${stepsSummary}\n` +
         `- 계산과 정답을 절대 틀리지 말고, 위 정확한 숫자를 기준으로 설명해. 나머지 올림(+1)이나 버림이 있다면 '왜' 그렇게 하는지 꼭 쉽게 알려줘.`;
 
-      const payload = {
-        model: "gemini-helium",
+      const bodyObj = {
         system_instruction: systemInstruction,
         input: question,
       };
       if (!fullExplain && lastInteractionId) {
-        payload.previous_interaction_id = lastInteractionId;
+        bodyObj.previous_interaction_id = lastInteractionId;
       }
 
-      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-        method: "POST",
-        headers: {
-          "x-goog-api-key": state.apiKey.trim(),
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+      const { data } = await callGeminiInteractions(state.apiKey.trim(), bodyObj);
       if (!fullExplain && data.id) lastInteractionId = data.id;
       const outputs = (data.steps || []).filter((s) => s.type === "model_output");
       const texts = [];
@@ -2692,29 +2731,13 @@
       statusEl.textContent = "연결 확인 중...";
       statusEl.style.color = "var(--ink-muted)";
       try {
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-          method: "POST",
-          headers: {
-            "x-goog-api-key": key,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            model: "gemini-helium",
-            input: "안녕! 초4 나눗셈 선생님 연결 확인용이야. 한 문장으로 짧게 인사해 줘.",
-          }),
+        const { model } = await callGeminiInteractions(key, {
+          input: "안녕! 초4 나눗셈 선생님 연결 확인용이야. 한 문장으로 짧게 인사해 줘.",
         });
-        if (!res.ok) {
-          const hint =
-            res.status === 400 ? "키 오타 또는 요청 형식 확인"
-            : res.status === 403 ? "키 권한/도메인 제한 확인"
-            : res.status === 429 ? "호출 한도 초과"
-            : `오류 코드 ${res.status}`;
-          throw new Error(hint);
-        }
-        statusEl.textContent = "✅ 연결 성공! 아래 '저장' 버튼을 눌러 주세요.";
+        statusEl.textContent = `✅ 연결 성공! (${model}) 아래 '저장' 버튼을 눌러 주세요.`;
         statusEl.style.color = "var(--green)";
       } catch (err) {
-        statusEl.textContent = `❌ 연결 실패 (${err.message || "네트워크 오류"})`;
+        statusEl.textContent = `❌ 연결 실패: ${err.message || "네트워크 오류"}`;
         statusEl.style.color = "var(--rose)";
       }
     });
