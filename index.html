@@ -881,6 +881,60 @@
       justify-content: flex-end;
       margin-top: 12px;
     }
+    .applied-filter-bar {
+      display: none;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .applied-filter-bar.show { display: flex; }
+    .sub-pill {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sub-pill.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+    .diff-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: #92400E;
+    }
+    .diff-badge.hard {
+      background: var(--rose-bg);
+      color: #9F1239;
+    }
+    .answer-row.single {
+      grid-template-columns: 1fr;
+    }
+    .gemini-explain-box {
+      display: none;
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      background: var(--purple-bg);
+      border: 1.5px solid #C4B5FD;
+      color: #3B0764;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .gemini-explain-box.show { display: block; }
+    .solution-grid.no-grid {
+      grid-template-columns: 1fr;
+    }
     .topic-btn.add-custom-btn {
       background: var(--green-bg);
       border-color: #6EE7B7;
@@ -966,12 +1020,13 @@
   </header>
 
   <nav class="topic-strip" aria-label="나눗셈 유형 선택">
-    <button class="topic-btn active" data-topic="mix">🎲 섞어서 도전</button>
+    <button class="topic-btn active" data-topic="applied">🔥 응용·서술형 (60)</button>
+    <button class="topic-btn" data-topic="mix">🎲 섞어서 도전</button>
     <button class="topic-btn" data-topic="tens">① 몇십으로 나누기</button>
     <button class="topic-btn" data-topic="twoByTwo">② 두 자리 ÷ 두 자리</button>
     <button class="topic-btn" data-topic="threeByTwo1">③ 세 자리 ÷ 두 자리 (몫 1자리)</button>
     <button class="topic-btn" data-topic="threeByTwo2">④ 세 자리 ÷ 두 자리 (몫 2자리)</button>
-    <button class="topic-btn" data-topic="word">⑤ 문장제 문제</button>
+    <button class="topic-btn" data-topic="word">⑤ 기본 문장제</button>
     <button class="topic-btn" data-topic="custom" id="customTopicBtn">⭐ 내 문제장 (<span id="customCount">0</span>)</button>
     <button class="topic-btn add-custom-btn" type="button" id="openCustomModalBtn">➕ 문제 추가</button>
   </nav>
@@ -981,22 +1036,35 @@
     <section class="left-col">
       <div class="card">
         <div class="problem-header">
-          <span class="badge" id="topicBadge">섞어서 도전</span>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="badge" id="topicBadge">🔥 응용·서술형</span>
+            <span class="diff-badge" id="diffBadge" style="display:none;">보통</span>
+          </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="mini-btn" id="readProblemBtn">🔊 문제 듣기</button>
             <button class="mini-btn" id="newProblemBtn">🔄 새 문제</button>
           </div>
         </div>
 
+        <div class="applied-filter-bar" id="appliedFilterBar">
+          <button type="button" class="sub-pill active" data-sub="all">전체 (60)</button>
+          <button type="button" class="sub-pill" data-sub="roundup">나머지 올림 (10)</button>
+          <button type="button" class="sub-pill" data-sub="rounddown">나머지 버림 (10)</button>
+          <button type="button" class="sub-pill" data-sub="reverse">어떤 수 구하기 (10)</button>
+          <button type="button" class="sub-pill" data-sub="remprop">나머지 성질 (10)</button>
+          <button type="button" class="sub-pill" data-sub="multistep">복합 응용 (10)</button>
+          <button type="button" class="sub-pill" data-sub="basicword">기본 문장제 (10)</button>
+        </div>
+
         <div class="problem-stage" id="problemStage"></div>
 
-        <div class="answer-row">
+        <div class="answer-row" id="answerRow">
           <div class="input-box focused" id="qBox" role="button" tabindex="0">
-            <span class="input-label">몫</span>
+            <span class="input-label" id="qLabel">몫</span>
             <span class="input-value empty" id="qVal">?</span>
           </div>
           <div class="input-box" id="rBox" role="button" tabindex="0">
-            <span class="input-label">나머지 (없으면 0)</span>
+            <span class="input-label" id="rLabel">나머지 (없으면 0)</span>
             <span class="input-value empty" id="rVal">0</span>
           </div>
         </div>
@@ -1028,15 +1096,16 @@
       <!-- Step-by-step Long Division Solution -->
       <div class="card solution-card" id="solutionCard">
         <div class="solution-top">
-          <div class="solution-title">📐 세로셈 단계별 풀이</div>
+          <div class="solution-title" id="solutionTitle">📐 세로셈 단계별 풀이</div>
           <div class="voice-controls">
+            <button class="mini-btn" style="background:var(--purple-bg); border-color:#C4B5FD; color:#5B21B6;" id="geminiExplainBtn">✨ 제미나이 설명 듣기</button>
             <button class="mini-btn" id="speakAllBtn">🔊 전체 말로 듣기</button>
             <button class="mini-btn" id="stopVoiceBtn">⏹ 멈춤</button>
           </div>
         </div>
 
-        <div class="solution-grid">
-          <div class="long-div-box">
+        <div class="solution-grid" id="solutionGrid">
+          <div class="long-div-box" id="longDivBox">
             <div class="ld-grid" id="longDivGrid"></div>
           </div>
           <div>
@@ -1050,6 +1119,7 @@
         </div>
 
         <div class="verify-box" id="verifyBox"></div>
+        <div class="gemini-explain-box" id="geminiExplainBox"></div>
       </div>
     </section>
 
@@ -1206,6 +1276,7 @@
     </div>
   </div>
 
+  <script src="./applied-bank.js"></script>
   <script>
     /* =====================================================================
        1. State & Storage
@@ -1224,7 +1295,9 @@
     let state = Object.assign({}, defaultPrefs, loadJson(STORAGE_KEY));
     if (!Array.isArray(state.customProblems)) state.customProblems = [];
     let customCursor = 0;
-    let currentTopic = "mix";
+    let currentTopic = "applied";
+    let appliedSub = "all";
+    let appliedCursor = 0;
     let currentProblem = null;
     let activeField = "q"; // 'q' or 'r'
     let qInput = "";
@@ -1290,14 +1363,52 @@
     ];
 
     const TOPIC_NAMES = {
+      applied: "🔥 응용·서술형",
       mix: "섞어서 도전",
       tens: "몇십으로 나누기",
       twoByTwo: "두 자리 ÷ 두 자리",
       threeByTwo1: "세 자리 ÷ 두 자리 (몫 1자리)",
       threeByTwo2: "세 자리 ÷ 두 자리 (몫 2자리)",
-      word: "문장제 문제",
+      word: "기본 문장제",
       custom: "⭐ 내 문제장",
     };
+
+    function getFilteredApplied() {
+      const bank = Array.isArray(window.APPLIED_DIVISION_BANK) ? window.APPLIED_DIVISION_BANK : [];
+      if (appliedSub === "all") return bank;
+      return bank.filter((item) => item.category === appliedSub);
+    }
+
+    function makeAppliedProblemObject(item) {
+      const hasLD = !!item.longDiv;
+      const ld = hasLD ? buildLongDivisionSteps(item.longDiv.a, item.longDiv.b) : null;
+      return {
+        isApplied: true,
+        id: item.id,
+        category: item.category,
+        categoryLabel: item.categoryLabel,
+        difficulty: item.difficulty,
+        topic: "applied",
+        topicLabel: `🔥 ${item.categoryLabel}`,
+        wordText: item.prompt,
+        answerType: item.answerType, // "single" | "qr"
+        quotient: item.ans,
+        remainder: item.ansRem || 0,
+        unit: item.unit || "",
+        qUnit: item.qUnit || "",
+        rUnit: item.rUnit || "",
+        eq: item.eq,
+        customHint: item.hint,
+        a: hasLD ? item.longDiv.a : item.ans,
+        b: hasLD ? item.longDiv.b : 1,
+        hasLongDiv: hasLD,
+        totalCols: ld ? ld.totalCols : 0,
+        gridRows: ld ? ld.gridRows : [],
+        steps: item.steps,
+        ldSteps: ld ? ld.steps : [],
+        roundingHint: hasLD ? buildRoundingHint(item.longDiv.a, item.longDiv.b) : "",
+      };
+    }
 
     function makeProblemObject(a, b, topic, wordText = null) {
       const quotient = Math.floor(a / b);
@@ -1305,6 +1416,12 @@
       const roundingHint = buildRoundingHint(a, b);
       const stepsData = buildLongDivisionSteps(a, b);
       return {
+        isApplied: false,
+        answerType: "qr",
+        hasLongDiv: true,
+        unit: "",
+        qUnit: "",
+        rUnit: "",
         a, b, quotient, remainder,
         topic,
         topicLabel: TOPIC_NAMES[topic] || "내 문제장",
@@ -1316,6 +1433,15 @@
 
     function generateProblem(topic) {
       let chosen = topic;
+      if (topic === "applied") {
+        const list = getFilteredApplied();
+        if (list.length > 0) {
+          const item = list[appliedCursor % list.length];
+          appliedCursor = (appliedCursor + 1) % list.length;
+          return makeAppliedProblemObject(item);
+        }
+        chosen = "mix";
+      }
       if (topic === "custom") {
         const list = state.customProblems || [];
         if (list.length > 0) {
@@ -1538,14 +1664,48 @@
     function renderProblem() {
       const p = currentProblem;
       document.getElementById("topicBadge").textContent = p.topicLabel;
-      document.getElementById("topicBadge").className = "badge" + (p.topic === "word" ? " word" : "");
+      document.getElementById("topicBadge").className = "badge" + (p.topic === "word" || p.isApplied ? " word" : "");
+
+      const diffBadge = document.getElementById("diffBadge");
+      if (p.isApplied && p.difficulty) {
+        diffBadge.style.display = "inline-flex";
+        const idxInfo = `${((appliedCursor - 1 + getFilteredApplied().length) % Math.max(1, getFilteredApplied().length)) + 1}/${getFilteredApplied().length}`;
+        diffBadge.textContent = `${p.difficulty} · ${idxInfo}`;
+        diffBadge.className = "diff-badge" + (p.difficulty === "도전" ? " hard" : "");
+      } else {
+        diffBadge.style.display = "none";
+      }
+
+      document.getElementById("appliedFilterBar").classList.toggle("show", currentTopic === "applied");
+
       const stage = document.getElementById("problemStage");
-      if (p.wordText) {
+      if (p.isApplied) {
+        stage.innerHTML = `<div class="word-problem">${p.wordText}</div>`;
+        document.getElementById("padWatermark").textContent = p.categoryLabel;
+      } else if (p.wordText) {
         stage.innerHTML = `<div class="word-problem">${p.wordText}</div><div class="word-hint-eq">식: ${p.a} ÷ ${p.b} = ?</div>`;
+        document.getElementById("padWatermark").textContent = `${p.a} ÷ ${p.b}`;
       } else {
         stage.innerHTML = `<div class="equation">${p.a}<span class="op">÷</span>${p.b}<span class="op">=</span><span class="qmark">?</span></div>`;
+        document.getElementById("padWatermark").textContent = `${p.a} ÷ ${p.b}`;
       }
-      document.getElementById("padWatermark").textContent = `${p.a} ÷ ${p.b}`;
+
+      const answerRow = document.getElementById("answerRow");
+      const rBox = document.getElementById("rBox");
+      const qLabel = document.getElementById("qLabel");
+      const rLabel = document.getElementById("rLabel");
+      if (p.answerType === "single") {
+        answerRow.classList.add("single");
+        rBox.style.display = "none";
+        qLabel.textContent = p.unit ? `정답 (단위: ${p.unit})` : "정답";
+        activeField = "q";
+      } else {
+        answerRow.classList.remove("single");
+        rBox.style.display = "flex";
+        qLabel.textContent = p.qUnit ? `몫 (${p.qUnit})` : "몫";
+        rLabel.textContent = p.rUnit ? `나머지 (${p.rUnit})` : "나머지 (없으면 0)";
+      }
+
       renderInputs();
       renderVerifyBox();
     }
@@ -1582,36 +1742,52 @@
 
     function renderLongDivision(stepIdx) {
       const p = currentProblem;
-      const step = p.steps[stepIdx] || p.steps[p.steps.length - 1];
-      const grid = document.getElementById("longDivGrid");
-      grid.style.gridTemplateColumns = `repeat(${p.totalCols}, 34px)`;
-      grid.innerHTML = "";
+      const solGrid = document.getElementById("solutionGrid");
+      const ldBox = document.getElementById("longDivBox");
+      const solTitle = document.getElementById("solutionTitle");
 
-      const hlSet = new Set((step.highlight || []).map(([r, c]) => `${r},${c}`));
-      const remSet = new Set((step.remHighlight || []).map(([r, c]) => `${r},${c}`));
+      if (p.hasLongDiv) {
+        solGrid.classList.remove("no-grid");
+        ldBox.style.display = "flex";
+        solTitle.textContent = p.isApplied ? "📐 서술형 풀이 + 세로셈" : "📐 세로셈 단계별 풀이";
+        const grid = document.getElementById("longDivGrid");
+        grid.style.gridTemplateColumns = `repeat(${p.totalCols}, 34px)`;
+        grid.innerHTML = "";
 
-      p.gridRows.forEach((row, rIdx) => {
-        for (let cIdx = 0; cIdx < p.totalCols; cIdx++) {
-          const cellData = row.cells[cIdx];
-          const div = document.createElement("div");
-          div.className = "ld-cell";
-          if (cellData) {
-            div.textContent = cellData.ch;
-            if (cellData.cls) cellData.cls.split(" ").forEach((k) => k && div.classList.add(k));
+        const stepForGrid = p.isApplied
+          ? (p.ldSteps[p.ldSteps.length - 1] || { revealMaxRow: 99, highlight: [], remHighlight: [] })
+          : (p.steps[stepIdx] || p.steps[p.steps.length - 1]);
+        const hlSet = new Set((stepForGrid.highlight || []).map(([r, c]) => `${r},${c}`));
+        const remSet = new Set((stepForGrid.remHighlight || []).map(([r, c]) => `${r},${c}`));
+
+        p.gridRows.forEach((row, rIdx) => {
+          for (let cIdx = 0; cIdx < p.totalCols; cIdx++) {
+            const cellData = row.cells[cIdx];
+            const div = document.createElement("div");
+            div.className = "ld-cell";
+            if (cellData) {
+              div.textContent = cellData.ch;
+              if (cellData.cls) cellData.cls.split(" ").forEach((k) => k && div.classList.add(k));
+            }
+            const isHeaderOrDivisor = rIdx === 1;
+            const showFull = p.isApplied || stepIdx === p.steps.length - 1;
+            const isQuotientShown = rIdx === 0 && (showFull || hlSet.has(`${rIdx},${cIdx}`) || p.steps.slice(0, stepIdx).some(s => (s.highlight || []).some(([hr, hc]) => hr === 0 && hc === cIdx)));
+            if (!isHeaderOrDivisor && rIdx === 0 && cellData && !isQuotientShown) {
+              div.classList.add("dim");
+            }
+            if (!isHeaderOrDivisor && rIdx > 1 && !showFull && rIdx > stepForGrid.revealMaxRow) {
+              div.classList.add("dim");
+            }
+            if (hlSet.has(`${rIdx},${cIdx}`)) div.classList.add("hl");
+            if (remSet.has(`${rIdx},${cIdx}`)) div.classList.add("hl-rem");
+            grid.appendChild(div);
           }
-          const isHeaderOrDivisor = rIdx === 1;
-          const isQuotientShown = rIdx === 0 && (stepIdx === p.steps.length - 1 || hlSet.has(`${rIdx},${cIdx}`) || p.steps.slice(0, stepIdx).some(s => (s.highlight || []).some(([hr, hc]) => hr === 0 && hc === cIdx)));
-          if (!isHeaderOrDivisor && rIdx === 0 && cellData && !isQuotientShown) {
-            div.classList.add("dim");
-          }
-          if (!isHeaderOrDivisor && rIdx > 1 && rIdx > step.revealMaxRow) {
-            div.classList.add("dim");
-          }
-          if (hlSet.has(`${rIdx},${cIdx}`)) div.classList.add("hl");
-          if (remSet.has(`${rIdx},${cIdx}`)) div.classList.add("hl-rem");
-          grid.appendChild(div);
-        }
-      });
+        });
+      } else {
+        solGrid.classList.add("no-grid");
+        ldBox.style.display = "none";
+        solTitle.textContent = "📖 서술형 단계별 풀이";
+      }
 
       const list = document.getElementById("stepsList");
       list.innerHTML = "";
@@ -1637,6 +1813,13 @@
     function renderVerifyBox() {
       const p = currentProblem;
       const box = document.getElementById("verifyBox");
+      if (p.isApplied) {
+        const ansText = p.answerType === "qr"
+          ? `몫 ${p.quotient}${p.qUnit}, 나머지 ${p.remainder}${p.rUnit}`
+          : `${p.quotient}${p.unit}`;
+        box.innerHTML = `<span>핵심 식: ${p.eq}</span><span>정답: ${ansText} ✓</span>`;
+        return;
+      }
       if (p.remainder === 0) {
         box.innerHTML = `<span>검산식: ${p.b} × ${p.quotient} = ${p.a}</span><span>나머지 없음 ✓</span>`;
       } else {
@@ -1668,6 +1851,9 @@
       fb.className = "feedback";
       fb.textContent = "";
       document.getElementById("solutionCard").classList.remove("show");
+      const gBox = document.getElementById("geminiExplainBox");
+      gBox.classList.remove("show");
+      gBox.textContent = "";
 
       renderProblem();
       clearCanvas();
@@ -1675,11 +1861,10 @@
       // Greet softly in chat for this problem
       const chatLog = document.getElementById("chatLog");
       chatLog.innerHTML = "";
-      addChatMessage(
-        "bot",
-        `새 문제야! ${currentProblem.a} ÷ ${currentProblem.b} 풀어볼까? 막히면 힌트나 풀이 보기를 누르거나, 여기다 말로 물어봐!`,
-        false
-      );
+      const greet = currentProblem.isApplied
+        ? `새 응용문제야! (${currentProblem.categoryLabel}) 차근차근 읽어보고, 헷갈리면 힌트나 "✨ 제미나이 설명 듣기"를 눌러 줘!`
+        : `새 문제야! ${currentProblem.a} ÷ ${currentProblem.b} 풀어볼까? 막히면 힌트나 풀이 보기를 누르거나, 여기다 말로 물어봐!`;
+      addChatMessage("bot", greet, false);
     }
 
     /* =====================================================================
@@ -1817,20 +2002,21 @@
     function checkAnswer() {
       clearInputMarks();
       const fb = document.getElementById("feedbackBox");
+      const p = currentProblem;
+
       if (qInput === "") {
         fb.className = "feedback show hint";
-        fb.textContent = "먼저 몫을 입력해 줘! 숫자 버튼을 누르면 돼요.";
+        fb.textContent = p.answerType === "single" ? "먼저 정답을 입력해 줘! 숫자 버튼을 누르면 돼요." : "먼저 몫을 입력해 줘! 숫자 버튼을 누르면 돼요.";
         return;
       }
       const userQ = Number(qInput);
       const userR = Number(rInput === "" ? "0" : rInput);
-      const p = currentProblem;
 
       const qOk = userQ === p.quotient;
-      const rOk = userR === p.remainder;
+      const rOk = p.answerType === "single" ? true : (userR === p.remainder);
 
       document.getElementById("qBox").classList.add(qOk ? "correct" : "wrong");
-      document.getElementById("rBox").classList.add(rOk ? "correct" : "wrong");
+      if (p.answerType !== "single") document.getElementById("rBox").classList.add(rOk ? "correct" : "wrong");
 
       if (qOk && rOk) {
         if (!solvedThis) {
@@ -1840,9 +2026,13 @@
           state.solved += 1;
           saveState();
         }
-        const msg = p.remainder === 0
-          ? `정답이에요! 훌륭해! ${p.a} 나누기 ${p.b}의 몫은 ${p.quotient}, 나머지는 0이에요.`
-          : `정답이에요! 멋지다! 몫은 ${p.quotient}, 나머지는 ${p.remainder}예요. 검산하면 ${p.b} 곱하기 ${p.quotient} 더하기 ${p.remainder}는 ${p.a}!`;
+        const msg = p.isApplied
+          ? (p.answerType === "single"
+            ? `정답이에요! 멋져요! 답은 ${p.quotient}${p.unit}이고, ${p.steps[p.steps.length - 1].speech}`
+            : `정답이에요! 몫은 ${p.quotient}${p.qUnit}, 나머지는 ${p.remainder}${p.rUnit}예요!`)
+          : (p.remainder === 0
+            ? `정답이에요! 훌륭해! ${p.a} 나누기 ${p.b}의 몫은 ${p.quotient}, 나머지는 0이에요.`
+            : `정답이에요! 멋지다! 몫은 ${p.quotient}, 나머지는 ${p.remainder}예요. 검산하면 ${p.b} 곱하기 ${p.quotient} 더하기 ${p.remainder}는 ${p.a}!`);
         fb.className = "feedback show ok";
         fb.innerHTML = `🎉 ${msg} <div style="margin-top:8px;"><button class="mini-btn" onclick="startNewProblem()">다음 문제 도전 ▶</button></div>`;
         showSolution(false);
@@ -1853,7 +2043,15 @@
         state.streak = 0;
         saveState();
         let coach = "";
-        if (!qOk && userR >= p.b) {
+        if (p.isApplied && p.answerType === "single") {
+          if (p.category === "roundup" && userQ === p.quotient - 1) {
+            coach = `아까워요! 나눗셈 몫은 ${userQ}이지만, 남은 것도 모두 담아야 하지 않을까? 나머지를 한 번 더 생각해 봐요!`;
+          } else if (p.category === "rounddown" && userQ === p.quotient + 1) {
+            coach = `조심! 남은 양만으로 1${p.unit}을 온전히 더 만들 수 있을까요? 나머지는 버려야 해요!`;
+          } else {
+            coach = `아쉬워요! ${p.customHint}`;
+          }
+        } else if (!qOk && userR >= p.b) {
           coach = `나머지(${userR})가 나누는 수(${p.b})보다 크거나 같아! 몫을 더 키울 수 있어.`;
         } else if (!qOk && userQ < p.quotient) {
           coach = `아쉬워요! 몫 ${userQ}보다 조금 더 큰 숫자를 넣어볼까?`;
@@ -1873,13 +2071,19 @@
       hintLevel++;
       const fb = document.getElementById("feedbackBox");
       let text = "";
-      if (hintLevel === 1) {
-        text = `💡 힌트 1: ${p.roundingHint} ${p.a} 안에 ${p.b}이 대략 몇 번 들어갈지 생각해 봐!`;
-      } else if (hintLevel === 2) {
-        const firstStep = p.steps[0];
-        text = `💡 힌트 2: 첫 번째 단계부터 해볼까? ${firstStep.speech}`;
+      if (p.isApplied) {
+        if (hintLevel === 1) text = `💡 힌트 1: ${p.customHint}`;
+        else if (hintLevel === 2) text = `💡 힌트 2: 첫 번째 단계! ${p.steps[0].speech}`;
+        else text = `💡 힌트 3: 핵심 식은 "${p.eq}" 방향이에요! 헷갈리면 '풀이 보기'나 '✨ 제미나이 설명 듣기'를 눌러 보세요!`;
       } else {
-        text = `💡 힌트 3: 검산식으로 거꾸로 확인해 봐요! ${p.b} × (몫) + (나머지) = ${p.a}. 헷갈리면 '풀이 보기' 버튼을 눌러 세로셈을 함께 볼까요?`;
+        if (hintLevel === 1) {
+          text = `💡 힌트 1: ${p.roundingHint} ${p.a} 안에 ${p.b}이 대략 몇 번 들어갈지 생각해 봐!`;
+        } else if (hintLevel === 2) {
+          const firstStep = p.steps[0];
+          text = `💡 힌트 2: 첫 번째 단계부터 해볼까? ${firstStep.speech}`;
+        } else {
+          text = `💡 힌트 3: 검산식으로 거꾸로 확인해 봐요! ${p.b} × (몫) + (나머지) = ${p.a}. 헷갈리면 '풀이 보기' 버튼을 눌러 세로셈을 함께 볼까요?`;
+        }
       }
       fb.className = "feedback show hint";
       fb.textContent = text;
@@ -1908,6 +2112,18 @@
     function builtInTutorReply(question) {
       const p = currentProblem;
       const q = question.toLowerCase();
+      if (p.isApplied) {
+        if (/힌트|어떻게|왜|풀|설명|쉽|모르|올림|버림/.test(q)) {
+          return p.steps.map((s, i) => `${i + 1}) ${s.title}: ${s.speech}`).join("\n");
+        }
+        if (/검산|확인/.test(q)) {
+          return `핵심 식은 "${p.eq}"예요! 검산할 때는 (나누는 수 × 몫) + 나머지 = 나누어지는 수를 꼭 확인해요.`;
+        }
+        if (/나머지/.test(q)) {
+          return `나머지는 언제나 나누는 수보다 작아야 해요! 그리고 응용문제에서는 남은 양을 모두 담아야 하면 올림(+1), 부족해서 못 만들면 버림으로 판단해요.`;
+        }
+        return `(${p.categoryLabel}) ${p.customHint}\n\n차근차근 풀이:\n` + p.steps.map((s, i) => `${i + 1}) ${s.math}`).join("\n");
+      }
       const roundB = Math.round(p.b / 10) * 10 || 10;
 
       if (/어림|반올림|대략|몇십/.test(q)) {
@@ -1932,27 +2148,39 @@
       return `${p.a} ÷ ${p.b}에 대해 궁금하구나! ${p.roundingHint} 먼저 가장 큰 자리부터 ${p.b}이 몇 번 들어가는지 찾고, 곱하고, 빼고, 다음 자리를 내리면 돼. 더 궁금하면 "어림하는 법", "왜 이 몫이에요?", "검산 방법" 버튼을 눌러보거나 아래에 물어봐 줘!`;
     }
 
-    async function askGeminiTutor(question) {
+    async function askGeminiTutor(question, fullExplain = false) {
       const p = currentProblem;
-      const stepsSummary = p.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.math}`).join("\n");
+      const stepsSummary = p.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.math} (${s.speech})`).join("\n");
+      const problemBlock = p.isApplied
+        ? `  유형: ${p.categoryLabel} (난이도: ${p.difficulty})\n` +
+          `  문제: ${p.wordText}\n` +
+          `  핵심 식: ${p.eq}\n` +
+          `  정확한 정답: ${p.answerType === "qr" ? `몫 ${p.quotient}${p.qUnit}, 나머지 ${p.remainder}${p.rUnit}` : `${p.quotient}${p.unit}`}\n` +
+          `  학생 현재 입력값: ${p.answerType === "qr" ? `몫=${qInput || "미입력"}, 나머지=${rInput || "0"}` : (qInput || "미입력")}\n`
+        : `  식: ${p.a} ÷ ${p.b}\n` +
+          (p.wordText ? `  문장제: ${p.wordText}\n` : "") +
+          `  정확한 몫: ${p.quotient}, 정확한 나머지: ${p.remainder}\n` +
+          `  학생 현재 입력값: 몫=${qInput || "미입력"}, 나머지=${rInput || "0"}\n`;
+
+      const lengthRule = fullExplain
+        ? `- 초4 학생이 듣기만 해도 완전히 이해되도록 1단계, 2단계, 마지막 단계 순서로 4~6문장 안에서 쉽게, 실생활 비유를 곁들여 설명해.\n`
+        : `- 따뜻하고 친근한 해요체(선생님 말투)로 2~4문장 이내로 짧고 명확하게 답해.\n`;
+
       const systemInstruction =
-        `너는 초등학교 4학년 학생에게 나눗셈을 다정하고 쉽게 가르쳐주는 한국어 수학 선생님이야.\n` +
+        `너는 초등학교 4학년 학생에게 나눗셈과 문장제 응용문제를 다정하고 정확하게 가르쳐주는 한국어 수학 선생님이야.\n` +
         `규칙:\n` +
-        `- 반말/해요체를 섞지 말고 따뜻하고 친근한 해요체(선생님 말투)로 2~4문장 이내로 짧게 답해.\n` +
-        `- LaTeX 기호(\$, \\div, \\times)나 마크다운 별표(**)를 절대 쓰지 말고, 말로 읽기 편한 기호(÷, ×, −, +)와 쉬운 숫자로만 써.\n` +
-        `- 학생이 현재 풀고 있는 문제의 정확한 정보:\n` +
-        `  식: ${p.a} ÷ ${p.b}\n` +
-        `  정확한 몫: ${p.quotient}, 정확한 나머지: ${p.remainder}\n` +
-        `  학생 현재 입력값: 몫=${qInput || "미입력"}, 나머지=${rInput || "0"}\n` +
-        `  풀이 단계:\n${stepsSummary}\n` +
-        `- 계산을 절대 틀리지 말고, 위 정확한 숫자를 기준으로 설명해.`;
+        lengthRule +
+        `- LaTeX 기호($, \\div, \\times)나 마크다운 별표(**)를 절대 쓰지 말고, 말로 읽기 편한 기호(÷, ×, −, +)와 쉬운 한국어로만 써.\n` +
+        `- 현재 문제의 정확한 정보:\n${problemBlock}` +
+        `  검증된 풀이 단계:\n${stepsSummary}\n` +
+        `- 계산과 정답을 절대 틀리지 말고, 위 정확한 숫자를 기준으로 설명해. 나머지 올림(+1)이나 버림이 있다면 '왜' 그렇게 하는지 꼭 쉽게 알려줘.`;
 
       const payload = {
         model: "gemini-helium",
         system_instruction: systemInstruction,
         input: question,
       };
-      if (lastInteractionId) {
+      if (!fullExplain && lastInteractionId) {
         payload.previous_interaction_id = lastInteractionId;
       }
 
@@ -1966,7 +2194,7 @@
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      if (data.id) lastInteractionId = data.id;
+      if (!fullExplain && data.id) lastInteractionId = data.id;
       const outputs = (data.steps || []).filter((s) => s.type === "model_output");
       const texts = [];
       for (const o of outputs) {
@@ -1977,6 +2205,34 @@
       const reply = texts.join("").trim();
       if (!reply) throw new Error("Empty reply");
       return reply;
+    }
+
+    async function handleGeminiExplain() {
+      const box = document.getElementById("geminiExplainBox");
+      const btn = document.getElementById("geminiExplainBtn");
+      showSolution(false);
+      if (!state.apiKey || !state.apiKey.trim()) {
+        box.classList.add("show");
+        box.textContent = "💡 설정(⚙️)에서 Gemini API 키를 연결하면 제미나이 선생님이 이 문제를 더 쉽고 자세하게 설명해 줘요! 지금은 검증된 기본 풀이를 말로 읽어 드릴게요.";
+        speakAllSteps();
+        return;
+      }
+      box.classList.add("show");
+      box.textContent = "✨ 제미나이 선생님이 쉽게 설명을 준비하고 있어요...";
+      btn.classList.add("speaking");
+      try {
+        const prompt = currentProblem.isApplied
+          ? `이 ${currentProblem.categoryLabel} 문제를 초등학교 4학년 학생이 단번에 이해하도록 단계별로 친절하게 말하듯 설명해 줘.`
+          : `이 나눗셈 문제를 초등학교 4학년 학생이 단번에 이해하도록 어림부터 검산까지 말하듯 친절하게 설명해 줘.`;
+        const reply = await askGeminiTutor(prompt, true);
+        box.textContent = `✨ 제미나이 선생님 설명\n\n${reply}`;
+        await speakText(reply, btn);
+      } catch (err) {
+        box.textContent = `⚠️ 제미나이 연결에 실패했어요 (${err.message}). 대신 아래 기본 풀이를 말로 읽어 드릴게요!`;
+        speakAllSteps();
+      } finally {
+        btn.classList.remove("speaking");
+      }
     }
 
     async function handleSendQuestion(rawText) {
@@ -2344,7 +2600,18 @@
       speakText(text, e.currentTarget);
     });
 
+    document.getElementById("geminiExplainBtn").addEventListener("click", handleGeminiExplain);
     document.getElementById("speakAllBtn").addEventListener("click", speakAllSteps);
+
+    document.querySelectorAll(".sub-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".sub-pill").forEach((x) => x.classList.remove("active"));
+        pill.classList.add("active");
+        appliedSub = pill.dataset.sub;
+        appliedCursor = 0;
+        startNewProblem("applied");
+      });
+    });
     document.getElementById("stopVoiceBtn").addEventListener("click", stopVoice);
     document.getElementById("prevStepBtn").addEventListener("click", () => {
       activeStepIdx = Math.max(0, activeStepIdx - 1);
@@ -2465,7 +2732,7 @@
     // Boot
     saveState();
     setupMic();
-    startNewProblem("mix");
+    startNewProblem("applied");
   </script>
 </body>
 </html>
