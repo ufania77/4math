@@ -881,6 +881,71 @@
       justify-content: flex-end;
       margin-top: 12px;
     }
+    .topic-btn.add-custom-btn {
+      background: var(--green-bg);
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+
+    /* Custom Problem Manager */
+    .inline-eq-inputs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .inline-eq-inputs input[type="number"] {
+      width: 100%;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .field textarea {
+      width: 100%;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 70px;
+    }
+    .custom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+    .custom-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+    .custom-item-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      min-width: 0;
+      flex: 1;
+    }
+    .custom-item-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   </style>
 </head>
 <body>
@@ -907,6 +972,8 @@
     <button class="topic-btn" data-topic="threeByTwo1">③ 세 자리 ÷ 두 자리 (몫 1자리)</button>
     <button class="topic-btn" data-topic="threeByTwo2">④ 세 자리 ÷ 두 자리 (몫 2자리)</button>
     <button class="topic-btn" data-topic="word">⑤ 문장제 문제</button>
+    <button class="topic-btn" data-topic="custom" id="customTopicBtn">⭐ 내 문제장 (<span id="customCount">0</span>)</button>
+    <button class="topic-btn add-custom-btn" type="button" id="openCustomModalBtn">➕ 문제 추가</button>
   </nav>
 
   <main class="workspace">
@@ -1041,6 +1108,56 @@
     </aside>
   </main>
 
+  <!-- Custom Problem Modal -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal">
+      <h2>➕ 내 문제 추가 · 관리</h2>
+      <p>학교 숙제나 틀린 나눗셈 문제를 직접 넣어 두면, 이 앱에서 똑같이 <strong>세로셈 풀이 · 말로 설명 · 질문하기 · 손글씨 연습장</strong>으로 풀 수 있어요! (이 기기에 자동 저장됩니다.)</p>
+
+      <div class="field">
+        <label>한 문제 직접 추가</label>
+        <div class="inline-eq-inputs">
+          <input type="number" id="customDividend" min="1" max="9999" inputmode="numeric" placeholder="예: 456" />
+          <span style="font-size:22px; font-weight:900; color:var(--primary);">÷</span>
+          <input type="number" id="customDivisor" min="2" max="99" inputmode="numeric" placeholder="예: 32" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="customWordText">문장제 내용 (선택 · 비워두면 식으로 출제)</label>
+        <textarea id="customWordText" placeholder="예: 사과 456개를 상자 하나에 32개씩 담으면 몇 상자이고 몇 개가 남을까요?"></textarea>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <button type="button" class="btn-primary" style="min-height:44px; padding:10px 14px; font-size:15px;" id="addCustomBtn">➕ 추가하기</button>
+        <button type="button" class="btn-green" style="min-height:44px; padding:10px 14px; font-size:15px;" id="addAndSolveBtn">▶ 추가하고 바로 풀기</button>
+      </div>
+      <div id="customStatus" style="font-size:13px; font-weight:700; min-height:18px; margin-bottom:10px;"></div>
+
+      <hr style="border:none; border-top:1px solid var(--line); margin:12px 0;" />
+
+      <div class="field">
+        <label for="customBulkInput">여러 문제 한 번에 붙여넣기 (한 줄에 한 문제)</label>
+        <textarea id="customBulkInput" placeholder="456 ÷ 32&#10;720 / 24&#10;805 35"></textarea>
+        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+          <button type="button" class="mini-btn" id="bulkAddBtn">📥 한 번에 추가</button>
+        </div>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--line); margin:12px 0;" />
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <strong style="font-size:14px;">저장된 내 문제 (<span id="customListCount">0</span>개)</strong>
+        <button type="button" class="mini-btn" style="min-height:32px; padding:4px 9px; font-size:12px;" id="clearAllCustomBtn">전체 삭제</button>
+      </div>
+      <div class="custom-list" id="customList"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="mini-btn" id="closeCustomModalBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
@@ -1102,8 +1219,11 @@
       voiceRate: 0.93,
       apiKey: "",
       useGeminiTts: false,
+      customProblems: [],
     };
     let state = Object.assign({}, defaultPrefs, loadJson(STORAGE_KEY));
+    if (!Array.isArray(state.customProblems)) state.customProblems = [];
+    let customCursor = 0;
     let currentTopic = "mix";
     let currentProblem = null;
     let activeField = "q"; // 'q' or 'r'
@@ -1125,6 +1245,9 @@
       document.getElementById("starCount").textContent = state.stars;
       document.getElementById("streakCount").textContent = state.streak;
       document.getElementById("solvedCount").textContent = state.solved;
+      const cLen = (state.customProblems || []).length;
+      const cc = document.getElementById("customCount");
+      if (cc) cc.textContent = cLen;
       updateTutorModeLabel();
     }
 
@@ -1173,11 +1296,36 @@
       threeByTwo1: "세 자리 ÷ 두 자리 (몫 1자리)",
       threeByTwo2: "세 자리 ÷ 두 자리 (몫 2자리)",
       word: "문장제 문제",
+      custom: "⭐ 내 문제장",
     };
+
+    function makeProblemObject(a, b, topic, wordText = null) {
+      const quotient = Math.floor(a / b);
+      const remainder = a % b;
+      const roundingHint = buildRoundingHint(a, b);
+      const stepsData = buildLongDivisionSteps(a, b);
+      return {
+        a, b, quotient, remainder,
+        topic,
+        topicLabel: TOPIC_NAMES[topic] || "내 문제장",
+        wordText: wordText || null,
+        roundingHint,
+        ...stepsData,
+      };
+    }
 
     function generateProblem(topic) {
       let chosen = topic;
-      if (topic === "mix") {
+      if (topic === "custom") {
+        const list = state.customProblems || [];
+        if (list.length > 0) {
+          const item = list[customCursor % list.length];
+          customCursor = (customCursor + 1) % list.length;
+          return makeProblemObject(item.a, item.b, "custom", item.wordText || null);
+        }
+        chosen = "mix";
+      }
+      if (chosen === "mix") {
         const pool = ["tens", "twoByTwo", "threeByTwo1", "threeByTwo2", "word"];
         chosen = pool[randInt(0, pool.length - 1)];
       }
@@ -1220,19 +1368,7 @@
         wordText = tpl(a, b);
       }
 
-      const quotient = Math.floor(a / b);
-      const remainder = a % b;
-      const roundingHint = buildRoundingHint(a, b);
-      const stepsData = buildLongDivisionSteps(a, b);
-
-      return {
-        a, b, quotient, remainder,
-        topic: chosen,
-        topicLabel: TOPIC_NAMES[chosen],
-        wordText,
-        roundingHint,
-        ...stepsData,
-      };
+      return makeProblemObject(a, b, chosen, wordText);
     }
 
     function buildRoundingHint(a, b) {
@@ -2008,12 +2144,167 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    document.querySelectorAll(".topic-btn").forEach((btn) => {
+    document.querySelectorAll(".topic-btn[data-topic]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".topic-btn").forEach((b) => b.classList.remove("active"));
+        const topic = btn.dataset.topic;
+        if (topic === "custom" && (state.customProblems || []).length === 0) {
+          openCustomModal();
+          const cs = document.getElementById("customStatus");
+          cs.textContent = "먼저 아래에서 나눗셈 문제를 1개 이상 추가해 주세요!";
+          cs.style.color = "var(--amber)";
+          return;
+        }
+        document.querySelectorAll(".topic-btn[data-topic]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        startNewProblem(btn.dataset.topic);
+        startNewProblem(topic);
       });
+    });
+
+    /* Custom Problem Manager Modal */
+    const customModal = document.getElementById("customModal");
+    function setActiveTopicButton(topic) {
+      document.querySelectorAll(".topic-btn[data-topic]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.topic === topic);
+      });
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+    function renderCustomList() {
+      const list = state.customProblems || [];
+      document.getElementById("customListCount").textContent = list.length;
+      const box = document.getElementById("customList");
+      if (list.length === 0) {
+        box.innerHTML = `<div style="font-size:13px; color:var(--ink-muted); padding:10px; text-align:center;">아직 저장된 문제가 없어요. 위에서 추가해 보세요!</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      list.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "custom-item";
+        const info = document.createElement("div");
+        info.className = "custom-item-text";
+        info.innerHTML = `${item.a} ÷ ${item.b}` + (item.wordText ? `<div class="custom-item-sub">${escapeHtml(item.wordText)}</div>` : "");
+        const btns = document.createElement("div");
+        btns.style.cssText = "display:flex; gap:5px; flex-shrink:0;";
+        const solveBtn = document.createElement("button");
+        solveBtn.type = "button";
+        solveBtn.className = "mini-btn";
+        solveBtn.style.cssText = "min-height:34px; padding:4px 9px; font-size:12px;";
+        solveBtn.textContent = "풀기";
+        solveBtn.addEventListener("click", () => {
+          customCursor = idx;
+          setActiveTopicButton("custom");
+          customModal.classList.remove("show");
+          startNewProblem("custom");
+        });
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-btn";
+        delBtn.style.cssText = "min-height:34px; padding:4px 9px; font-size:12px; color:var(--rose);";
+        delBtn.textContent = "삭제";
+        delBtn.addEventListener("click", () => {
+          state.customProblems.splice(idx, 1);
+          if (customCursor >= state.customProblems.length) customCursor = 0;
+          saveState();
+          renderCustomList();
+        });
+        btns.appendChild(solveBtn);
+        btns.appendChild(delBtn);
+        row.appendChild(info);
+        row.appendChild(btns);
+        box.appendChild(row);
+      });
+    }
+    function openCustomModal() {
+      document.getElementById("customStatus").textContent = "";
+      renderCustomList();
+      customModal.classList.add("show");
+    }
+    function readSingleCustomInput() {
+      const a = Number(document.getElementById("customDividend").value);
+      const b = Number(document.getElementById("customDivisor").value);
+      const wordText = document.getElementById("customWordText").value.trim();
+      const status = document.getElementById("customStatus");
+      if (!Number.isInteger(a) || a < 1 || a > 9999) {
+        status.textContent = "나누어지는 수는 1~9999 사이 정수로 입력해 주세요.";
+        status.style.color = "var(--rose)";
+        return null;
+      }
+      if (!Number.isInteger(b) || b < 2 || b > 99) {
+        status.textContent = "나누는 수는 2~99 사이 정수로 입력해 주세요.";
+        status.style.color = "var(--rose)";
+        return null;
+      }
+      return { a, b, wordText };
+    }
+    document.getElementById("openCustomModalBtn").addEventListener("click", openCustomModal);
+    document.getElementById("closeCustomModalBtn").addEventListener("click", () => customModal.classList.remove("show"));
+    customModal.addEventListener("click", (e) => { if (e.target === customModal) customModal.classList.remove("show"); });
+    document.getElementById("addCustomBtn").addEventListener("click", () => {
+      const entry = readSingleCustomInput();
+      if (!entry) return;
+      state.customProblems.push(entry);
+      saveState();
+      renderCustomList();
+      document.getElementById("customDividend").value = "";
+      document.getElementById("customDivisor").value = "";
+      document.getElementById("customWordText").value = "";
+      const status = document.getElementById("customStatus");
+      status.textContent = `✅ ${entry.a} ÷ ${entry.b} 문제를 내 문제장에 추가했어요!`;
+      status.style.color = "var(--green)";
+    });
+    document.getElementById("addAndSolveBtn").addEventListener("click", () => {
+      const entry = readSingleCustomInput();
+      if (!entry) return;
+      state.customProblems.push(entry);
+      customCursor = state.customProblems.length - 1;
+      saveState();
+      document.getElementById("customDividend").value = "";
+      document.getElementById("customDivisor").value = "";
+      document.getElementById("customWordText").value = "";
+      setActiveTopicButton("custom");
+      customModal.classList.remove("show");
+      startNewProblem("custom");
+    });
+    document.getElementById("bulkAddBtn").addEventListener("click", () => {
+      const raw = document.getElementById("customBulkInput").value;
+      const lines = raw.split(/\r?\n/);
+      let added = 0;
+      let skipped = 0;
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        const m = trimmed.match(/^(\d{1,4})\s*(?:÷|\/|,|:|\s+)\s*(\d{1,2})$/);
+        if (!m) { skipped++; continue; }
+        const a = Number(m[1]);
+        const b = Number(m[2]);
+        if (a < 1 || a > 9999 || b < 2 || b > 99) { skipped++; continue; }
+        state.customProblems.push({ a, b, wordText: "" });
+        added++;
+      }
+      saveState();
+      renderCustomList();
+      const status = document.getElementById("customStatus");
+      if (added > 0) {
+        document.getElementById("customBulkInput").value = "";
+        status.textContent = `✅ ${added}문제 추가 완료!` + (skipped > 0 ? ` (형식이 다른 ${skipped}줄은 건너뛰었어요)` : "");
+        status.style.color = "var(--green)";
+      } else {
+        status.textContent = "추가할 수 있는 식을 못 찾았어요. 예: 456 ÷ 32 처럼 한 줄에 하나씩 적어 주세요.";
+        status.style.color = "var(--rose)";
+      }
+    });
+    document.getElementById("clearAllCustomBtn").addEventListener("click", () => {
+      if ((state.customProblems || []).length === 0) return;
+      state.customProblems = [];
+      customCursor = 0;
+      saveState();
+      renderCustomList();
+      if (currentTopic === "custom") {
+        setActiveTopicButton("mix");
+        startNewProblem("mix");
+      }
     });
 
     document.getElementById("qBox").addEventListener("click", () => { activeField = "q"; renderInputs(); });
