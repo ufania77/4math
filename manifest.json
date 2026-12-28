@@ -1,0 +1,11 @@
+{
+  "name": "초4 나눗셈 톡톡 선생님",
+  "short_name": "나눗셈 톡톡",
+  "description": "초등학교 4학년 나눗셈 문제 풀이, 세로셈 단계별 음성 설명, 손글씨 연습장, AI 질문 튜터 iPad 웹앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#3B82F6",
+  "lang": "ko",
+  "orientation": "any"
+}

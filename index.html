@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="나눗셈 톡톡" />
+  <meta name="theme-color" content="#3B82F6" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>초4 나눗셈 톡톡 선생님</title>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F7FC;
+      --ink: #1E293B;
+      --ink-muted: #64748B;
+      --line: #E2E8F0;
+      --primary: #2563EB;
+      --primary-soft: #DBEAFE;
+      --primary-dark: #1D4ED8;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --green: #059669;
+      --green-bg: #D1FAE5;
+      --rose: #E11D48;
+      --rose-bg: #FFE4E6;
+      --purple: #7C3AED;
+      --purple-bg: #EDE9FE;
+      --radius: 20px;
+      --radius-sm: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --font: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      overscroll-behavior: none;
+    }
+
+    body {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(59, 130, 246, 0.25);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-pill.stars { background: var(--amber-bg); color: #92400E; }
+    .stat-pill.streak { background: var(--green-bg); color: #065F46; }
+
+    .icon-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 40px;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+    .icon-btn.ai-on { border-color: #A78BFA; background: var(--purple-bg); color: #5B21B6; }
+
+    /* Topic Selector */
+    .topic-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 18px;
+      background: var(--bg);
+      border-bottom: 1px solid #EFECE3;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .topic-strip::-webkit-scrollbar { display: none; }
+
+    .topic-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .topic-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    /* Main Split Layout (optimized for iPad landscape) */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 16px;
+      padding: 16px 18px 20px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    /* Left Column: Problem + Answer + Solution */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .problem-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .badge.word { background: var(--purple-bg); color: #5B21B6; }
+
+    .mini-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mini-btn:active { transform: scale(0.97); }
+    .mini-btn.speaking { background: var(--amber-bg); border-color: #F59E0B; color: #92400E; }
+
+    .problem-stage {
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 18px;
+      background: #F8FAFF;
+      border: 2px dashed #BFDBFE;
+      margin-bottom: 14px;
+    }
+
+    .equation {
+      font-size: clamp(40px, 6vw, 56px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #0F172A;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .equation .op { color: var(--primary); margin: 0 8px; }
+    .equation .qmark { color: var(--amber); margin-left: 8px; }
+
+    .word-problem {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #0F172A;
+      text-align: left;
+      padding: 4px 6px;
+    }
+
+    .word-hint-eq {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--purple);
+      font-weight: 800;
+      text-align: left;
+      padding: 0 6px;
+    }
+
+    /* Inputs */
+    .answer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .input-box {
+      border: 2.5px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 14px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input-box.focused {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+      background: #F8FBFF;
+    }
+    .input-box.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+    .input-box.wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+    }
+
+    .input-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+    .input-value {
+      font-size: 34px;
+      font-weight: 900;
+      min-height: 44px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .input-value.empty { color: #CBD5E1; }
+
+    /* On-screen big iPad keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) {
+      .keypad { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .key-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      font-size: 22px;
+      font-weight: 800;
+      min-height: 50px;
+      cursor: pointer;
+      color: var(--ink);
+      user-select: none;
+    }
+    .key-btn:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      transform: scale(0.96);
+    }
+    .key-btn.util {
+      font-size: 15px;
+      background: #F1F5F9;
+      color: var(--ink-muted);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-amber, .btn-green, .btn-outline {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: 1;
+      min-width: 120px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25); }
+    .btn-primary:active { background: var(--primary-dark); transform: scale(0.98); }
+    .btn-amber { background: var(--amber-bg); color: #92400E; border: 1.5px solid #FCD34D; }
+    .btn-green { background: var(--green); color: #fff; box-shadow: 0 5px 14px rgba(5, 150, 105, 0.24); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+
+    /* Feedback Banner */
+    .feedback {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-bg); color: #065F46; border: 1.5px solid #6EE7B7; }
+    .feedback.no { background: var(--rose-bg); color: #9F1239; border: 1.5px solid #FDA4AF; }
+    .feedback.hint { background: var(--amber-bg); color: #92400E; border: 1.5px solid #FCD34D; }
+
+    /* Step-by-step Long Division Card */
+    .solution-card { display: none; }
+    .solution-card.show { display: block; }
+
+    .solution-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .solution-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .voice-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .solution-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 600px) {
+      .solution-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Visual Vertical Division Grid */
+    .long-div-box {
+      background: #FFFDF5;
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 16px 20px;
+      min-width: 190px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ld-grid {
+      display: inline-grid;
+      font-family: ui-monospace, "SF Mono", "Menlo", Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .ld-cell {
+      width: 34px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      position: relative;
+      transition: background 0.2s, color 0.2s;
+    }
+    .ld-cell.quotient-cell { color: var(--primary-dark); }
+    .ld-cell.divisor-cell { color: #7C3AED; }
+    .ld-cell.bracket-top { border-top: 3.5px solid #0F172A; }
+    .ld-cell.bracket-left {
+      border-left: 3.5px solid #0F172A;
+      border-top-left-radius: 16px;
+    }
+    .ld-cell.sub-line { border-bottom: 2.5px solid #334155; }
+    .ld-cell.minus { font-size: 22px; color: var(--rose); }
+    .ld-cell.hl {
+      background: #FEF08A;
+      color: #0F172A;
+      box-shadow: inset 0 0 0 2px #F59E0B;
+    }
+    .ld-cell.hl-rem {
+      background: #D1FAE5;
+      color: #065F46;
+      box-shadow: inset 0 0 0 2px #10B981;
+    }
+    .ld-cell.dim { opacity: 0.16; }
+
+    /* Step list */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-item {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 13px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .step-item.active {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-item.active .step-num {
+      background: #F59E0B;
+      color: #fff;
+    }
+    .step-text {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .step-math {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 2px;
+    }
+
+    .step-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .verify-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: #ECFDF5;
+      border: 1.5px solid #A7F3D0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #065F46;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Column: Tabs (AI Tutor & Pencil Scratchpad) */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      position: sticky;
+      top: 76px;
+      max-height: calc(100dvh - 96px);
+    }
+    @media (max-width: 900px) {
+      .right-col { position: static; max-height: none; }
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 14px 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-pane {
+      display: none;
+      padding: 14px;
+      flex: 1;
+      overflow: hidden;
+      flex-direction: column;
+    }
+    .tab-pane.active { display: flex; }
+
+    /* Scratchpad */
+    .pad-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .color-group { display: flex; gap: 7px; align-items: center; }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+    }
+    .swatch.active { border-color: #0F172A; transform: scale(1.08); }
+
+    .canvas-wrap {
+      position: relative;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: #FFFDF8;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
+      height: 430px;
+      touch-action: none;
+    }
+    @media (max-width: 900px) {
+      .canvas-wrap { height: 340px; }
+    }
+
+    #scratchCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .canvas-problem-watermark {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: rgba(30, 41, 59, 0.35);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .pad-tip {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Tutor Chat */
+    .tutor-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 250px;
+      max-height: 360px;
+      padding-right: 4px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .msg {
+      max-width: 90%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      font-weight: 600;
+      white-space: pre-wrap;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: #F1F5F9;
+      color: var(--ink);
+      border-bottom-left-radius: 6px;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+    }
+    .msg-speak {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .quick-chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      border: 1.5px solid #BFDBFE;
+      background: #EFF6FF;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip:active { background: #DBEAFE; }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .chat-input {
+      flex: 1;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 46px;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--primary); }
+
+    .mic-btn, .send-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .mic-btn { background: var(--purple-bg); color: #5B21B6; }
+    .mic-btn.listening {
+      background: var(--rose);
+      color: #fff;
+      animation: pulse 1.1s infinite;
+    }
+    .send-btn { background: var(--primary); color: #fff; }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+    }
+
+    /* Settings Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .modal h2 { margin: 0 0 6px; font-size: 20px; font-weight: 900; }
+    .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
+    .field input[type="password"], .field input[type="text"], .field select {
+      width: 100%;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .toggle-row input { width: 20px; height: 20px; accent-color: var(--primary); }
+
+    .warn-note {
+      background: var(--amber-bg);
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">÷</div>
+      <div>
+        <div class="brand-title">나눗셈 톡톡 선생님</div>
+        <div class="brand-sub">초등 4학년 · 말로 배우는 나눗셈</div>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill stars">⭐ 별 <span id="starCount">0</span></div>
+      <div class="stat-pill streak">🔥 연속 <span id="streakCount">0</span></div>
+      <div class="stat-pill">✅ <span id="solvedCount">0</span>문제</div>
+      <button class="icon-btn" id="openSettingsBtn">⚙️ 설정</button>
+    </div>
+  </header>
+
+  <nav class="topic-strip" aria-label="나눗셈 유형 선택">
+    <button class="topic-btn active" data-topic="mix">🎲 섞어서 도전</button>
+    <button class="topic-btn" data-topic="tens">① 몇십으로 나누기</button>
+    <button class="topic-btn" data-topic="twoByTwo">② 두 자리 ÷ 두 자리</button>
+    <button class="topic-btn" data-topic="threeByTwo1">③ 세 자리 ÷ 두 자리 (몫 1자리)</button>
+    <button class="topic-btn" data-topic="threeByTwo2">④ 세 자리 ÷ 두 자리 (몫 2자리)</button>
+    <button class="topic-btn" data-topic="word">⑤ 문장제 문제</button>
+  </nav>
+
+  <main class="workspace">
+    <!-- Left Column -->
+    <section class="left-col">
+      <div class="card">
+        <div class="problem-header">
+          <span class="badge" id="topicBadge">섞어서 도전</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="mini-btn" id="readProblemBtn">🔊 문제 듣기</button>
+            <button class="mini-btn" id="newProblemBtn">🔄 새 문제</button>
+          </div>
+        </div>
+
+        <div class="problem-stage" id="problemStage"></div>
+
+        <div class="answer-row">
+          <div class="input-box focused" id="qBox" role="button" tabindex="0">
+            <span class="input-label">몫</span>
+            <span class="input-value empty" id="qVal">?</span>
+          </div>
+          <div class="input-box" id="rBox" role="button" tabindex="0">
+            <span class="input-label">나머지 (없으면 0)</span>
+            <span class="input-value empty" id="rVal">0</span>
+          </div>
+        </div>
+
+        <div class="keypad" aria-label="숫자 키패드">
+          <button class="key-btn" data-key="1">1</button>
+          <button class="key-btn" data-key="2">2</button>
+          <button class="key-btn" data-key="3">3</button>
+          <button class="key-btn" data-key="4">4</button>
+          <button class="key-btn" data-key="5">5</button>
+          <button class="key-btn util" data-key="back">⌫</button>
+          <button class="key-btn" data-key="6">6</button>
+          <button class="key-btn" data-key="7">7</button>
+          <button class="key-btn" data-key="8">8</button>
+          <button class="key-btn" data-key="9">9</button>
+          <button class="key-btn" data-key="0">0</button>
+          <button class="key-btn util" data-key="switch">몫/나머지</button>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="checkBtn">✅ 정답 확인</button>
+          <button class="btn-amber" id="hintBtn">💡 힌트</button>
+          <button class="btn-outline" id="showSolBtn">📖 풀이 보기</button>
+        </div>
+
+        <div class="feedback" id="feedbackBox"></div>
+      </div>
+
+      <!-- Step-by-step Long Division Solution -->
+      <div class="card solution-card" id="solutionCard">
+        <div class="solution-top">
+          <div class="solution-title">📐 세로셈 단계별 풀이</div>
+          <div class="voice-controls">
+            <button class="mini-btn" id="speakAllBtn">🔊 전체 말로 듣기</button>
+            <button class="mini-btn" id="stopVoiceBtn">⏹ 멈춤</button>
+          </div>
+        </div>
+
+        <div class="solution-grid">
+          <div class="long-div-box">
+            <div class="ld-grid" id="longDivGrid"></div>
+          </div>
+          <div>
+            <div class="steps-list" id="stepsList"></div>
+            <div class="step-nav">
+              <button class="mini-btn" id="prevStepBtn">◀ 이전 단계</button>
+              <button class="mini-btn" id="nextStepBtn">다음 단계 ▶</button>
+              <button class="mini-btn" id="speakStepBtn">🔊 이 단계 듣기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="verify-box" id="verifyBox"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Scratchpad & AI Tutor -->
+    <aside class="card right-col">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tutor">🗣️ 질문하기 (선생님)</button>
+        <button class="tab-btn" data-tab="pad">✏️ 손글씨 연습장</button>
+      </div>
+
+      <!-- Tutor Tab -->
+      <div class="tab-pane active" id="tab-tutor">
+        <div class="tutor-mode-bar">
+          <span id="tutorModeLabel">💬 기본 선생님 모드 (무료 · 오프라인 가능)</span>
+          <button class="mini-btn" style="min-height:30px; padding:4px 9px; font-size:12px;" id="quickSettingsBtn">AI 연결</button>
+        </div>
+
+        <div class="chat-log" id="chatLog"></div>
+
+        <div class="quick-chips">
+          <button class="chip" data-q="어림하는 법 알려줘">어림하는 법</button>
+          <button class="chip" data-q="왜 몫이 그 숫자예요?">왜 이 몫이에요?</button>
+          <button class="chip" data-q="검산은 어떻게 해요?">검산 방법</button>
+          <button class="chip" data-q="나머지 규칙 알려줘">나머지 규칙</button>
+          <button class="chip" data-q="더 쉽게 설명해줘">더 쉽게 설명</button>
+        </div>
+
+        <div class="chat-input-row">
+          <button class="mic-btn" id="micBtn" title="말로 질문하기">🎤</button>
+          <input class="chat-input" id="chatInput" type="text" placeholder="궁금한 걸 물어봐! (예: 왜 2를 내렸어?)" />
+          <button class="send-btn" id="sendBtn" title="질문 보내기">➤</button>
+        </div>
+      </div>
+
+      <!-- Scratchpad Tab -->
+      <div class="tab-pane" id="tab-pad">
+        <div class="pad-tools">
+          <div class="color-group">
+            <button class="swatch active" data-color="#1E293B" style="background:#1E293B;" title="검정 펜"></button>
+            <button class="swatch" data-color="#2563EB" style="background:#2563EB;" title="파랑 펜"></button>
+            <button class="swatch" data-color="#E11D48" style="background:#E11D48;" title="빨강 펜"></button>
+            <button class="swatch" data-color="#059669" style="background:#059669;" title="초록 펜"></button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-btn" id="eraserBtn">🧽 지우개</button>
+            <button class="mini-btn" id="undoPadBtn">↩ 되돌리기</button>
+            <button class="mini-btn" id="clearPadBtn">🗑 다 지우기</button>
+          </div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="canvas-problem-watermark" id="padWatermark"></div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <div class="pad-tip">💡 아이패드에서 애플펜슬이나 손가락으로 자유롭게 세로셈을 써보세요!</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>⚙️ 선생님 · 음성 설정</h2>
+      <p>API 키가 없어도 모든 문제, 세로셈 풀이, 기본 한국어 음성, 기본 질문 답변이 무료로 작동합니다.</p>
+
+      <div class="toggle-row">
+        <span>답변이 나오면 자동으로 말로 읽어주기</span>
+        <input type="checkbox" id="autoSpeakToggle" checked />
+      </div>
+
+      <div class="field">
+        <label for="voiceRate">말하기 속도</label>
+        <select id="voiceRate">
+          <option value="0.82">아주 천천히 (0.82배)</option>
+          <option value="0.93" selected>듣기 좋게 천천히 (0.93배)</option>
+          <option value="1.05">보통 (1.05배)</option>
+        </select>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--line); margin:16px 0;" />
+
+      <div class="field">
+        <label for="apiKeyInput">Gemini API 키 (선택 · 자유 대화 AI 선생님 연결)</label>
+        <input type="password" id="apiKeyInput" placeholder="AIza... 또는 발급받은 Gemini API 키" autocomplete="off" />
+        <div style="display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <button type="button" class="mini-btn" id="testKeyBtn">🔌 연결 테스트</button>
+          <span id="testKeyStatus" style="font-size:12.5px; font-weight:700; color:var(--ink-muted);"></span>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <span>자연스러운 Gemini TTS 음성도 사용 (gemini-3.8-flash-lite-tts)</span>
+        <input type="checkbox" id="geminiTtsToggle" />
+      </div>
+
+      <div class="warn-note">
+        🔒 입력한 API 키는 이 기기(아이패드 브라우저 localStorage)에만 저장됩니다. 개인 가정 학습용으로만 사용하고, 인터넷에 공개 공유할 때는 API 키를 서버(프록시) 뒤에 두세요.
+      </div>
+
+      <div class="modal-actions">
+        <button class="mini-btn" id="clearKeyBtn">키 삭제</button>
+        <button class="mini-btn" id="closeSettingsBtn">닫기</button>
+        <button class="btn-primary" style="flex:0 0 auto; min-width:100px; min-height:44px; padding:10px 18px;" id="saveSettingsBtn">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. State & Storage
+    ===================================================================== */
+    const STORAGE_KEY = "grade4_div_tutor_v1";
+    const defaultPrefs = {
+      stars: 0,
+      streak: 0,
+      solved: 0,
+      autoSpeak: true,
+      voiceRate: 0.93,
+      apiKey: "",
+      useGeminiTts: false,
+    };
+    let state = Object.assign({}, defaultPrefs, loadJson(STORAGE_KEY));
+    let currentTopic = "mix";
+    let currentProblem = null;
+    let activeField = "q"; // 'q' or 'r'
+    let qInput = "";
+    let rInput = "0";
+    let rTouched = false;
+    let hintLevel = 0;
+    let solvedThis = false;
+    let activeStepIdx = 0;
+    let lastInteractionId = null;
+    let currentAudio = null;
+    let speechSeqToken = 0;
+
+    function loadJson(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      document.getElementById("starCount").textContent = state.stars;
+      document.getElementById("streakCount").textContent = state.streak;
+      document.getElementById("solvedCount").textContent = state.solved;
+      updateTutorModeLabel();
+    }
+
+    function updateTutorModeLabel() {
+      const lbl = document.getElementById("tutorModeLabel");
+      const topBtn = document.getElementById("openSettingsBtn");
+      if (state.apiKey && state.apiKey.trim()) {
+        lbl.textContent = "✨ Gemini AI 선생님 연결됨 (gemini-helium)";
+        topBtn.classList.add("ai-on");
+      } else {
+        lbl.textContent = "💬 기본 선생님 모드 (무료 · 오프라인 가능)";
+        topBtn.classList.remove("ai-on");
+      }
+    }
+
+    /* =====================================================================
+       2. Exact Math Engine: Problem Generator & Long Division Step Builder
+    ===================================================================== */
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+    function hasBatchim(num) {
+      const last = Math.abs(Math.floor(Number(num))) % 10;
+      return [0, 1, 3, 6, 7, 8].includes(last);
+    }
+    const eul = (n) => `${n}${hasBatchim(n) ? "을" : "를"}`;
+    const iGa = (n) => `${n}${hasBatchim(n) ? "이" : "가"}`;
+    const eun = (n) => `${n}${hasBatchim(n) ? "은" : "는"}`;
+    const ieyo = (n) => `${n}${hasBatchim(n) ? "이에요" : "예요"}`;
+    const euro = (n) => {
+      const last = Math.abs(Math.floor(Number(n))) % 10;
+      return `${n}${last === 2 || last === 4 || last === 5 || last === 9 || last === 1 || last === 7 || last === 8 ? "로" : "으로"}`;
+    };
+
+    const WORD_TEMPLATES = [
+      (a, b) => `귤 ${a}개를 한 봉지에 ${b}개씩 똑같이 담으려고 합니다. 몇 봉지에 담을 수 있고, 몇 개가 남을까요?`,
+      (a, b) => `색종이 ${a}장을 한 모둠에 ${b}장씩 똑같이 나누어 주려고 합니다. 몇 모둠에 줄 수 있고, 몇 장이 남을까요?`,
+      (a, b) => `연필 ${a}자루를 한 상자에 ${b}자루씩 묶으려고 합니다. 가득 채운 상자는 몇 상자이고, 남는 연필은 몇 자루일까요?`,
+      (a, b) => `체험 학습에 가는 학생 ${a}명이 ${b}인승 버스에 나누어 타려고 합니다. 가득 차는 버스는 몇 대이고, 남는 학생은 몇 명일까요?`,
+      (a, b) => `사탕 ${a}개를 친구들에게 ${b}개씩 똑같이 나누어 주려 합니다. 몇 명에게 줄 수 있고, 몇 개가 남을까요?`,
+    ];
+
+    const TOPIC_NAMES = {
+      mix: "섞어서 도전",
+      tens: "몇십으로 나누기",
+      twoByTwo: "두 자리 ÷ 두 자리",
+      threeByTwo1: "세 자리 ÷ 두 자리 (몫 1자리)",
+      threeByTwo2: "세 자리 ÷ 두 자리 (몫 2자리)",
+      word: "문장제 문제",
+    };
+
+    function generateProblem(topic) {
+      let chosen = topic;
+      if (topic === "mix") {
+        const pool = ["tens", "twoByTwo", "threeByTwo1", "threeByTwo2", "word"];
+        chosen = pool[randInt(0, pool.length - 1)];
+      }
+
+      let a = 120, b = 30, wordText = null;
+      if (chosen === "tens") {
+        b = randInt(2, 9) * 10;
+        const q = randInt(2, 9);
+        const rem = Math.random() < 0.55 ? 0 : randInt(1, b - 1);
+        a = b * q + rem;
+        if (a >= 1000) { a = b * Math.floor(950 / b); }
+      } else if (chosen === "twoByTwo") {
+        b = randInt(12, 45);
+        const maxQ = Math.floor(99 / b);
+        const q = randInt(2, Math.max(2, maxQ));
+        const rem = Math.random() < 0.4 ? 0 : randInt(1, Math.min(b - 1, 99 - b * q));
+        a = b * q + rem;
+      } else if (chosen === "threeByTwo1") {
+        for (let i = 0; i < 40; i++) {
+          b = randInt(16, 89);
+          const q = randInt(2, 9);
+          const rem = Math.random() < 0.35 ? 0 : randInt(1, b - 1);
+          a = b * q + rem;
+          if (a >= 100 && a <= 999 && Math.floor(a / 10) < b) break;
+        }
+      } else if (chosen === "threeByTwo2") {
+        for (let i = 0; i < 40; i++) {
+          b = randInt(12, 48);
+          const q = randInt(11, Math.min(45, Math.floor(999 / b)));
+          const rem = Math.random() < 0.35 ? 0 : randInt(1, b - 1);
+          a = b * q + rem;
+          if (a >= 100 && a <= 999 && Math.floor(a / 10) >= b) break;
+        }
+      } else if (chosen === "word") {
+        b = randInt(12, 36);
+        const q = randInt(3, Math.min(25, Math.floor(500 / b)));
+        const rem = randInt(0, b - 1);
+        a = b * q + rem;
+        const tpl = WORD_TEMPLATES[randInt(0, WORD_TEMPLATES.length - 1)];
+        wordText = tpl(a, b);
+      }
+
+      const quotient = Math.floor(a / b);
+      const remainder = a % b;
+      const roundingHint = buildRoundingHint(a, b);
+      const stepsData = buildLongDivisionSteps(a, b);
+
+      return {
+        a, b, quotient, remainder,
+        topic: chosen,
+        topicLabel: TOPIC_NAMES[chosen],
+        wordText,
+        roundingHint,
+        ...stepsData,
+      };
+    }
+
+    function buildRoundingHint(a, b) {
+      const tens = Math.round(b / 10) * 10 || 10;
+      return `나누는 수 ${eul(b)} 어림하면 약 ${ieyo(tens)}.`;
+    }
+
+    function buildLongDivisionSteps(dividend, divisor) {
+      const aStr = String(dividend);
+      const bStr = String(divisor);
+      const aLen = aStr.length;
+      const bLen = bStr.length;
+      // Grid columns: divisor (bLen) + 1 bracket col + dividend (aLen)
+      // Wait: place minus sign inside col bLen or extra left? We'll allocate bLen + 1 (sign/gap) + aLen.
+      const startCol = bLen + 1;
+      const totalCols = bLen + 1 + aLen;
+
+      const rows = [];
+      // Row 0: quotient
+      rows.push({ kind: "quotient", cells: {} });
+      // Row 1: divisor ) dividend
+      const headerCells = {};
+      for (let i = 0; i < bLen; i++) headerCells[i] = { ch: bStr[i], cls: "divisor-cell" };
+      for (let i = 0; i < aLen; i++) {
+        headerCells[startCol + i] = {
+          ch: aStr[i],
+          cls: i === 0 ? "bracket-top bracket-left" : "bracket-top",
+        };
+      }
+      rows.push({ kind: "header", cells: headerCells });
+
+      const steps = [];
+      let curVal = 0;
+      let started = false;
+      let qStr = "";
+      let lastRemRow = 1;
+      let lastRemCols = [];
+
+      const putNumber = (rowObj, text, endColIdx, extraCls = "") => {
+        for (let k = 0; k < text.length; k++) {
+          const c = endColIdx - (text.length - 1 - k);
+          rowObj.cells[c] = { ch: text[k], cls: extraCls };
+        }
+      };
+
+      const roundB = Math.round(divisor / 10) * 10 || 10;
+
+      for (let i = 0; i < aLen; i++) {
+        const digit = Number(aStr[i]);
+        curVal = curVal * 10 + digit;
+
+        if (!started && curVal < divisor) {
+          if (i < aLen - 1) continue;
+        }
+
+        const qDigit = Math.floor(curVal / divisor);
+        const prod = qDigit * divisor;
+        const newRem = curVal - prod;
+        const endCol = startCol + i;
+        started = true;
+        qStr += String(qDigit);
+
+        // Place quotient digit
+        rows[0].cells[endCol] = { ch: String(qDigit), cls: "quotient-cell" };
+
+        const prodRowIdx = rows.length;
+        const prodRow = { kind: "prod", cells: {} };
+        const prodStr = String(prod);
+        putNumber(prodRow, prodStr, endCol, "sub-line");
+        // Extend underline to cover curVal digits if curVal wider than prod
+        const curStr = String(curVal);
+        for (let c = endCol - Math.max(curStr.length, prodStr.length) + 1; c <= endCol; c++) {
+          if (!prodRow.cells[c]) prodRow.cells[c] = { ch: "", cls: "sub-line" };
+          else prodRow.cells[c].cls = (prodRow.cells[c].cls + " sub-line").trim();
+        }
+        const minusCol = endCol - Math.max(curStr.length, prodStr.length);
+        if (minusCol >= bLen) prodRow.cells[minusCol] = { ch: "−", cls: "minus" };
+        rows.push(prodRow);
+
+        const remRowIdx = rows.length;
+        const remRow = { kind: "rem", cells: {} };
+        const remStr = String(newRem);
+        putNumber(remRow, remStr, endCol, "");
+        rows.push(remRow);
+
+        const qPosLabel = i === aLen - 1 ? "일의 자리" : (i === aLen - 2 ? "십의 자리" : "백의 자리");
+        const prodHighlight = [];
+        for (let c = endCol - prodStr.length + 1; c <= endCol; c++) prodHighlight.push([prodRowIdx, c]);
+        const remHighlight = [];
+        for (let c = endCol - remStr.length + 1; c <= endCol; c++) remHighlight.push([remRowIdx, c]);
+
+        // Step: estimate quotient & multiply
+        const stepSpeech1 = qDigit === 0
+          ? `${curVal} 안에는 ${iGa(divisor)} 한 번도 들어가지 않아요. 그래서 ${qPosLabel} 몫에 0을 써요. ${divisor} 곱하기 0은 0이에요.`
+          : `${curVal} 안에 ${iGa(divisor)} 몇 번 들어갈까요? ${eul(divisor)} 약 ${euro(roundB)} 어림해 보면 ${qDigit}번 들어가요! 그래서 ${qPosLabel} 몫에 ${eul(qDigit)} 써요. ${divisor} 곱하기 ${eun(qDigit)} ${ieyo(prod)}.`;
+
+        const step1Math = qDigit === 0
+          ? `${curVal} ÷ ${divisor} → 몫 0 (${divisor} × 0 = 0)`
+          : `${divisor} × ${qDigit} = ${prod}`;
+
+        steps.push({
+          title: `${qPosLabel} 몫 구하고 곱하기`,
+          math: step1Math,
+          speech: stepSpeech1,
+          revealMaxRow: prodRowIdx,
+          highlight: [[0, endCol], ...prodHighlight],
+          remHighlight: [],
+        });
+
+        // Step: subtract (& bring down next digit if any)
+        const hasNext = i < aLen - 1;
+        let step2Speech = `${curVal}에서 ${eul(prod)} 빼면 ${iGa(newRem)} 남아요.`;
+        let step2Math = `${curVal} − ${prod} = ${newRem}`;
+        const extraBring = [];
+        if (hasNext) {
+          const nextDigit = aStr[i + 1];
+          remRow.cells[endCol + 1] = { ch: nextDigit, cls: "" };
+          extraBring.push([remRowIdx, endCol + 1]);
+          step2Speech += ` 이제 다음 자리 숫자 ${eul(nextDigit)} 아래로 내려서 ${eul(newRem * 10 + Number(nextDigit))} 만들어 이어서 나눠요.`;
+          step2Math += ` → ${nextDigit} 내리면 ${newRem * 10 + Number(nextDigit)}`;
+        } else {
+          step2Speech += newRem === 0
+            ? ` 더 내릴 숫자가 없고 0이 되었어요! 나누어떨어졌습니다. 몫은 ${Number(qStr)}, 나머지는 없어요.`
+            : ` 더 내릴 숫자가 없어요! ${eun(newRem)} 나누는 수 ${divisor}보다 작으니까 나머지예요. 몫은 ${Number(qStr)}, 나머지는 ${ieyo(newRem)}.`;
+          step2Math += ` → 몫 ${Number(qStr)}, 나머지 ${newRem}`;
+        }
+
+        steps.push({
+          title: hasNext ? "빼고 다음 자리 내리기" : "빼고 나머지 확인하기",
+          math: step2Math,
+          speech: step2Speech,
+          revealMaxRow: remRowIdx,
+          highlight: hasNext ? [...remHighlight, ...extraBring] : [],
+          remHighlight: hasNext ? [] : remHighlight,
+        });
+
+        curVal = newRem;
+        lastRemRow = remRowIdx;
+        lastRemCols = remHighlight;
+      }
+
+      // Final verification step
+      const qNum = Math.floor(dividend / divisor);
+      const rNum = dividend % divisor;
+      const checkMath = rNum === 0
+        ? `${divisor} × ${qNum} = ${dividend}`
+        : `${divisor} × ${qNum} + ${rNum} = ${dividend}`;
+      const checkSpeech = rNum === 0
+        ? `잘 풀었는지 검산해 봐요. ${divisor} 곱하기 ${eun(qNum)} ${dividend}! 원래 수와 똑같으니까 완벽해요.`
+        : `잘 풀었는지 검산해 봐요. ${divisor} 곱하기 ${eun(qNum)} ${divisor * qNum}, 여기에 나머지 ${eul(rNum)} 더하면 ${dividend}! 그리고 나머지 ${eun(rNum)} ${divisor}보다 작으니 완벽해요.`;
+
+      steps.push({
+        title: "검산으로 확인하기",
+        math: checkMath,
+        speech: checkSpeech,
+        revealMaxRow: lastRemRow,
+        highlight: [],
+        remHighlight: lastRemCols,
+      });
+
+      return { totalCols, gridRows: rows, steps };
+    }
+
+    /* =====================================================================
+       3. Rendering: Problem, Inputs, Long Division Grid
+    ===================================================================== */
+    function renderProblem() {
+      const p = currentProblem;
+      document.getElementById("topicBadge").textContent = p.topicLabel;
+      document.getElementById("topicBadge").className = "badge" + (p.topic === "word" ? " word" : "");
+      const stage = document.getElementById("problemStage");
+      if (p.wordText) {
+        stage.innerHTML = `<div class="word-problem">${p.wordText}</div><div class="word-hint-eq">식: ${p.a} ÷ ${p.b} = ?</div>`;
+      } else {
+        stage.innerHTML = `<div class="equation">${p.a}<span class="op">÷</span>${p.b}<span class="op">=</span><span class="qmark">?</span></div>`;
+      }
+      document.getElementById("padWatermark").textContent = `${p.a} ÷ ${p.b}`;
+      renderInputs();
+      renderVerifyBox();
+    }
+
+    function renderInputs() {
+      const qBox = document.getElementById("qBox");
+      const rBox = document.getElementById("rBox");
+      const qVal = document.getElementById("qVal");
+      const rVal = document.getElementById("rVal");
+
+      qBox.classList.toggle("focused", activeField === "q");
+      rBox.classList.toggle("focused", activeField === "r");
+
+      if (qInput === "") {
+        qVal.textContent = "?";
+        qVal.classList.add("empty");
+      } else {
+        qVal.textContent = qInput;
+        qVal.classList.remove("empty");
+      }
+      if (!rTouched && rInput === "0") {
+        rVal.textContent = "0";
+        rVal.classList.add("empty");
+      } else {
+        rVal.textContent = rInput === "" ? "0" : rInput;
+        rVal.classList.remove("empty");
+      }
+    }
+
+    function clearInputMarks() {
+      document.getElementById("qBox").classList.remove("correct", "wrong");
+      document.getElementById("rBox").classList.remove("correct", "wrong");
+    }
+
+    function renderLongDivision(stepIdx) {
+      const p = currentProblem;
+      const step = p.steps[stepIdx] || p.steps[p.steps.length - 1];
+      const grid = document.getElementById("longDivGrid");
+      grid.style.gridTemplateColumns = `repeat(${p.totalCols}, 34px)`;
+      grid.innerHTML = "";
+
+      const hlSet = new Set((step.highlight || []).map(([r, c]) => `${r},${c}`));
+      const remSet = new Set((step.remHighlight || []).map(([r, c]) => `${r},${c}`));
+
+      p.gridRows.forEach((row, rIdx) => {
+        for (let cIdx = 0; cIdx < p.totalCols; cIdx++) {
+          const cellData = row.cells[cIdx];
+          const div = document.createElement("div");
+          div.className = "ld-cell";
+          if (cellData) {
+            div.textContent = cellData.ch;
+            if (cellData.cls) cellData.cls.split(" ").forEach((k) => k && div.classList.add(k));
+          }
+          const isHeaderOrDivisor = rIdx === 1;
+          const isQuotientShown = rIdx === 0 && (stepIdx === p.steps.length - 1 || hlSet.has(`${rIdx},${cIdx}`) || p.steps.slice(0, stepIdx).some(s => (s.highlight || []).some(([hr, hc]) => hr === 0 && hc === cIdx)));
+          if (!isHeaderOrDivisor && rIdx === 0 && cellData && !isQuotientShown) {
+            div.classList.add("dim");
+          }
+          if (!isHeaderOrDivisor && rIdx > 1 && rIdx > step.revealMaxRow) {
+            div.classList.add("dim");
+          }
+          if (hlSet.has(`${rIdx},${cIdx}`)) div.classList.add("hl");
+          if (remSet.has(`${rIdx},${cIdx}`)) div.classList.add("hl-rem");
+          grid.appendChild(div);
+        }
+      });
+
+      const list = document.getElementById("stepsList");
+      list.innerHTML = "";
+      p.steps.forEach((s, idx) => {
+        const el = document.createElement("div");
+        el.className = "step-item" + (idx === stepIdx ? " active" : "");
+        el.innerHTML = `
+          <div class="step-num">${idx + 1}</div>
+          <div>
+            <div class="step-text"><strong>${s.title}</strong> — ${s.speech}</div>
+            <div class="step-math">${s.math}</div>
+          </div>
+        `;
+        el.addEventListener("click", () => {
+          activeStepIdx = idx;
+          renderLongDivision(idx);
+          speakText(s.speech);
+        });
+        list.appendChild(el);
+      });
+    }
+
+    function renderVerifyBox() {
+      const p = currentProblem;
+      const box = document.getElementById("verifyBox");
+      if (p.remainder === 0) {
+        box.innerHTML = `<span>검산식: ${p.b} × ${p.quotient} = ${p.a}</span><span>나머지 없음 ✓</span>`;
+      } else {
+        box.innerHTML = `<span>검산식: ${p.b} × ${p.quotient} + ${p.remainder} = ${p.a}</span><span>${p.remainder} &lt; ${p.b} ✓</span>`;
+      }
+    }
+
+    function showSolution(autoSpeak = false) {
+      document.getElementById("solutionCard").classList.add("show");
+      renderLongDivision(activeStepIdx);
+      if (autoSpeak) speakAllSteps();
+    }
+
+    function startNewProblem(topic = currentTopic) {
+      stopVoice();
+      currentTopic = topic;
+      currentProblem = generateProblem(topic);
+      qInput = "";
+      rInput = "0";
+      rTouched = false;
+      activeField = "q";
+      hintLevel = 0;
+      solvedThis = false;
+      activeStepIdx = 0;
+      lastInteractionId = null;
+
+      clearInputMarks();
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback";
+      fb.textContent = "";
+      document.getElementById("solutionCard").classList.remove("show");
+
+      renderProblem();
+      clearCanvas();
+
+      // Greet softly in chat for this problem
+      const chatLog = document.getElementById("chatLog");
+      chatLog.innerHTML = "";
+      addChatMessage(
+        "bot",
+        `새 문제야! ${currentProblem.a} ÷ ${currentProblem.b} 풀어볼까? 막히면 힌트나 풀이 보기를 누르거나, 여기다 말로 물어봐!`,
+        false
+      );
+    }
+
+    /* =====================================================================
+       4. Voice Engine (Browser Korean TTS + Optional Gemini 3.8 Flash-Lite TTS)
+    ===================================================================== */
+    let koVoices = [];
+    function refreshVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      koVoices = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
+    }
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function stopVoice() {
+      speechSeqToken++;
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio = null; } catch {}
+      }
+      document.querySelectorAll(".speaking").forEach((el) => el.classList.remove("speaking"));
+    }
+
+    async function speakWithGeminiTts(text) {
+      const apiKey = state.apiKey.trim();
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": apiKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "gemini-3.8-flash-lite-tts",
+          input: [{
+            type: "user_input",
+            content: [{
+              type: "text",
+              text,
+              annotations: [{
+                type: "speech_metadata",
+                style: "warm, encouraging, clear Korean elementary school math teacher",
+              }],
+            }],
+          }],
+          response_format: { type: "audio" },
+          generation_config: { speech_config: [{ voice: "Kore" }] },
+        }),
+      });
+      if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
+      const data = await res.json();
+      const outputs = (data.steps || []).filter((s) => s.type === "model_output");
+      let audioBlock = null;
+      for (const o of outputs) {
+        for (const c of (o.content || [])) {
+          if (c.type === "audio" && c.data) audioBlock = c;
+        }
+      }
+      if (!audioBlock) throw new Error("No audio data");
+      const mime = audioBlock.mime_type || "audio/wav";
+      const src = `data:${mime};base64,${audioBlock.data}`;
+      return new Promise((resolve, reject) => {
+        const audio = new Audio(src);
+        currentAudio = audio;
+        audio.onended = () => { currentAudio = null; resolve(); };
+        audio.onerror = (e) => { currentAudio = null; reject(e); };
+        audio.play().catch(reject);
+      });
+    }
+
+    function speakWithBrowserTts(text, token) {
+      return new Promise((resolve) => {
+        if (!("speechSynthesis" in window)) return resolve();
+        if (token !== speechSeqToken) return resolve();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ko-KR";
+        utter.rate = Number(state.voiceRate) || 0.93;
+        utter.pitch = 1.04;
+        if (koVoices.length > 0) {
+          const preferred = koVoices.find((v) => /yuna|sora|heami|korean/i.test(v.name)) || koVoices[0];
+          utter.voice = preferred;
+        }
+        utter.onend = () => resolve();
+        utter.onerror = () => resolve();
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    async function speakText(text, btnEl = null) {
+      stopVoice();
+      const token = speechSeqToken;
+      if (btnEl) btnEl.classList.add("speaking");
+      try {
+        if (state.useGeminiTts && state.apiKey.trim()) {
+          try {
+            await speakWithGeminiTts(text);
+            return;
+          } catch (err) {
+            console.warn("Gemini TTS fallback to browser TTS:", err);
+          }
+        }
+        await speakWithBrowserTts(text, token);
+      } finally {
+        if (btnEl && token === speechSeqToken) btnEl.classList.remove("speaking");
+      }
+    }
+
+    async function speakAllSteps() {
+      stopVoice();
+      const token = speechSeqToken;
+      const btn = document.getElementById("speakAllBtn");
+      btn.classList.add("speaking");
+      try {
+        for (let i = 0; i < currentProblem.steps.length; i++) {
+          if (token !== speechSeqToken) break;
+          activeStepIdx = i;
+          renderLongDivision(i);
+          const text = currentProblem.steps[i].speech;
+          if (state.useGeminiTts && state.apiKey.trim()) {
+            try { await speakWithGeminiTts(text); continue; } catch {}
+          }
+          await speakWithBrowserTts(text, token);
+        }
+      } finally {
+        if (token === speechSeqToken) btn.classList.remove("speaking");
+      }
+    }
+
+    /* =====================================================================
+       5. Answer Check, Hint & Speech Tutor
+    ===================================================================== */
+    function checkAnswer() {
+      clearInputMarks();
+      const fb = document.getElementById("feedbackBox");
+      if (qInput === "") {
+        fb.className = "feedback show hint";
+        fb.textContent = "먼저 몫을 입력해 줘! 숫자 버튼을 누르면 돼요.";
+        return;
+      }
+      const userQ = Number(qInput);
+      const userR = Number(rInput === "" ? "0" : rInput);
+      const p = currentProblem;
+
+      const qOk = userQ === p.quotient;
+      const rOk = userR === p.remainder;
+
+      document.getElementById("qBox").classList.add(qOk ? "correct" : "wrong");
+      document.getElementById("rBox").classList.add(rOk ? "correct" : "wrong");
+
+      if (qOk && rOk) {
+        if (!solvedThis) {
+          solvedThis = true;
+          state.stars += 1;
+          state.streak += 1;
+          state.solved += 1;
+          saveState();
+        }
+        const msg = p.remainder === 0
+          ? `정답이에요! 훌륭해! ${p.a} 나누기 ${p.b}의 몫은 ${p.quotient}, 나머지는 0이에요.`
+          : `정답이에요! 멋지다! 몫은 ${p.quotient}, 나머지는 ${p.remainder}예요. 검산하면 ${p.b} 곱하기 ${p.quotient} 더하기 ${p.remainder}는 ${p.a}!`;
+        fb.className = "feedback show ok";
+        fb.innerHTML = `🎉 ${msg} <div style="margin-top:8px;"><button class="mini-btn" onclick="startNewProblem()">다음 문제 도전 ▶</button></div>`;
+        showSolution(false);
+        activeStepIdx = p.steps.length - 1;
+        renderLongDivision(activeStepIdx);
+        if (state.autoSpeak) speakText(msg);
+      } else {
+        state.streak = 0;
+        saveState();
+        let coach = "";
+        if (!qOk && userR >= p.b) {
+          coach = `나머지(${userR})가 나누는 수(${p.b})보다 크거나 같아! 몫을 더 키울 수 있어.`;
+        } else if (!qOk && userQ < p.quotient) {
+          coach = `아쉬워요! 몫 ${userQ}보다 조금 더 큰 숫자를 넣어볼까?`;
+        } else if (!qOk && userQ > p.quotient) {
+          coach = `아쉬워요! 몫 ${userQ}은 조금 커요. ${p.b} × ${userQ} = ${p.b * userQ}라서 ${p.a}을 넘어버려!`;
+        } else if (qOk && !rOk) {
+          coach = `몫 ${userQ}은 맞았어! 나머지 계산만 다시 해볼까? ${p.a} − ${p.b * p.quotient}를 구해보자.`;
+        }
+        fb.className = "feedback show no";
+        fb.textContent = `❌ ${coach}`;
+        if (state.autoSpeak) speakText(coach);
+      }
+    }
+
+    function giveHint() {
+      const p = currentProblem;
+      hintLevel++;
+      const fb = document.getElementById("feedbackBox");
+      let text = "";
+      if (hintLevel === 1) {
+        text = `💡 힌트 1: ${p.roundingHint} ${p.a} 안에 ${p.b}이 대략 몇 번 들어갈지 생각해 봐!`;
+      } else if (hintLevel === 2) {
+        const firstStep = p.steps[0];
+        text = `💡 힌트 2: 첫 번째 단계부터 해볼까? ${firstStep.speech}`;
+      } else {
+        text = `💡 힌트 3: 검산식으로 거꾸로 확인해 봐요! ${p.b} × (몫) + (나머지) = ${p.a}. 헷갈리면 '풀이 보기' 버튼을 눌러 세로셈을 함께 볼까요?`;
+      }
+      fb.className = "feedback show hint";
+      fb.textContent = text;
+      if (state.autoSpeak) speakText(text);
+    }
+
+    /* Chat Tutor: Built-in Rule-based + Optional Gemini API (gemini-helium) */
+    function addChatMessage(role, text, allowSpeakBtn = true) {
+      const log = document.getElementById("chatLog");
+      const wrap = document.createElement("div");
+      wrap.className = "msg " + role;
+      wrap.textContent = text;
+      if (role === "bot" && allowSpeakBtn) {
+        const sp = document.createElement("button");
+        sp.className = "msg-speak";
+        sp.textContent = "🔊 말로 듣기";
+        sp.addEventListener("click", () => speakText(text, sp));
+        wrap.appendChild(document.createElement("br"));
+        wrap.appendChild(sp);
+      }
+      log.appendChild(wrap);
+      log.scrollTop = log.scrollHeight;
+      return wrap;
+    }
+
+    function builtInTutorReply(question) {
+      const p = currentProblem;
+      const q = question.toLowerCase();
+      const roundB = Math.round(p.b / 10) * 10 || 10;
+
+      if (/어림|반올림|대략|몇십/.test(q)) {
+        return `좋은 질문이야! 나누는 수 ${p.b}을 일의 자리에서 반올림하면 약 ${roundB}이야. ${p.a} ÷ ${roundB}처럼 생각하면 몫을 훨씬 쉽게 짐작할 수 있어!`;
+      }
+      if (/검산|확인|맞았|틀렸/.test(q)) {
+        return p.remainder === 0
+          ? `검산은 나누는 수 × 몫이 나누어지는 수와 같은지 보는 거야! 여기선 ${p.b} × ${p.quotient} = ${p.a}니까 딱 맞지!`
+          : `검산은 (나누는 수 × 몫) + 나머지 = 나누어지는 수! 여기선 ${p.b} × ${p.quotient} + ${p.remainder} = ${p.b * p.quotient} + ${p.remainder} = ${p.a}야. 그리고 나머지 ${p.remainder}가 ${p.b}보다 작은지도 꼭 확인해!`;
+      }
+      if (/나머지|크면|작아/.test(q)) {
+        return `나머지는 언제나 나누는 수(${p.b})보다 작아야 해! 만약 나머지가 ${p.b}보다 크거나 같다면, 한 번 더 나눌 수 있다는 뜻이니까 몫을 1 키워야 해. 이 문제의 나머지는 ${p.remainder}야.`;
+      }
+      if (/왜|몫|어떻게|숫자|계산|쉽/.test(q)) {
+        const s0 = p.steps[0];
+        const summary = p.steps.slice(0, -1).map((s, i) => `${i + 1}) ${s.math}`).join("\n");
+        return `차근차근 같이 볼까?\n${s0.speech}\n\n정리하면:\n${summary}\n그래서 몫은 ${p.quotient}, 나머지는 ${p.remainder}야!`;
+      }
+      if (/내리|내려|다음/.test(q)) {
+        return `빼고 나서 숫자가 남으면, 나누어지는 수 오른쪽의 다음 숫자를 그대로 아래로 내려서 붙여 주는 거야! 그러면 큰 수를 한 번에 안 나누고 한 자리씩 쉽게 나눌 수 있어.`;
+      }
+      return `${p.a} ÷ ${p.b}에 대해 궁금하구나! ${p.roundingHint} 먼저 가장 큰 자리부터 ${p.b}이 몇 번 들어가는지 찾고, 곱하고, 빼고, 다음 자리를 내리면 돼. 더 궁금하면 "어림하는 법", "왜 이 몫이에요?", "검산 방법" 버튼을 눌러보거나 아래에 물어봐 줘!`;
+    }
+
+    async function askGeminiTutor(question) {
+      const p = currentProblem;
+      const stepsSummary = p.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.math}`).join("\n");
+      const systemInstruction =
+        `너는 초등학교 4학년 학생에게 나눗셈을 다정하고 쉽게 가르쳐주는 한국어 수학 선생님이야.\n` +
+        `규칙:\n` +
+        `- 반말/해요체를 섞지 말고 따뜻하고 친근한 해요체(선생님 말투)로 2~4문장 이내로 짧게 답해.\n` +
+        `- LaTeX 기호(\$, \\div, \\times)나 마크다운 별표(**)를 절대 쓰지 말고, 말로 읽기 편한 기호(÷, ×, −, +)와 쉬운 숫자로만 써.\n` +
+        `- 학생이 현재 풀고 있는 문제의 정확한 정보:\n` +
+        `  식: ${p.a} ÷ ${p.b}\n` +
+        `  정확한 몫: ${p.quotient}, 정확한 나머지: ${p.remainder}\n` +
+        `  학생 현재 입력값: 몫=${qInput || "미입력"}, 나머지=${rInput || "0"}\n` +
+        `  풀이 단계:\n${stepsSummary}\n` +
+        `- 계산을 절대 틀리지 말고, 위 정확한 숫자를 기준으로 설명해.`;
+
+      const payload = {
+        model: "gemini-helium",
+        system_instruction: systemInstruction,
+        input: question,
+      };
+      if (lastInteractionId) {
+        payload.previous_interaction_id = lastInteractionId;
+      }
+
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": state.apiKey.trim(),
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data.id) lastInteractionId = data.id;
+      const outputs = (data.steps || []).filter((s) => s.type === "model_output");
+      const texts = [];
+      for (const o of outputs) {
+        for (const c of (o.content || [])) {
+          if (c.type === "text" && c.text) texts.push(c.text);
+        }
+      }
+      const reply = texts.join("").trim();
+      if (!reply) throw new Error("Empty reply");
+      return reply;
+    }
+
+    async function handleSendQuestion(rawText) {
+      const q = (rawText || "").trim();
+      if (!q) return;
+      document.getElementById("chatInput").value = "";
+      // Make sure tutor tab is visible
+      switchTab("tutor");
+      addChatMessage("user", q, false);
+
+      let reply = "";
+      if (state.apiKey && state.apiKey.trim()) {
+        const thinking = addChatMessage("bot", "선생님이 생각하고 있어요... 🤔", false);
+        try {
+          reply = await askGeminiTutor(q);
+          thinking.remove();
+        } catch (err) {
+          console.warn("Gemini API error, falling back:", err);
+          thinking.remove();
+          reply = builtInTutorReply(q) + "\n(※ Gemini 연결에 실패해서 기본 선생님이 답했어요. 설정의 API 키를 확인해 주세요.)";
+        }
+      } else {
+        reply = builtInTutorReply(q);
+      }
+      addChatMessage("bot", reply, true);
+      if (state.autoSpeak) speakText(reply);
+    }
+
+    /* Voice Input (STT via Web Speech Recognition) */
+    let recognition = null;
+    let listening = false;
+    function setupMic() {
+      const micBtn = document.getElementById("micBtn");
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        micBtn.addEventListener("click", () => {
+          addChatMessage("bot", "이 브라우저에서는 마이크 음성 인식을 지원하지 않아. 키보드 마이크 버튼이나 글자 입력으로 물어봐 줘!", false);
+        });
+        return;
+      }
+      micBtn.addEventListener("click", () => {
+        stopVoice();
+        if (listening && recognition) {
+          recognition.stop();
+          return;
+        }
+        try {
+          recognition = new SR();
+          recognition.lang = "ko-KR";
+          recognition.interimResults = false;
+          recognition.maxAlternatives = 1;
+          recognition.onstart = () => {
+            listening = true;
+            micBtn.classList.add("listening");
+            document.getElementById("chatInput").placeholder = "듣고 있어요... 말해 주세요!";
+          };
+          recognition.onresult = (e) => {
+            const transcript = e.results?.[0]?.[0]?.transcript || "";
+            if (transcript) handleSendQuestion(transcript);
+          };
+          recognition.onerror = (e) => {
+            addChatMessage("bot", `마이크 듣기에 실패했어 (${e.error}). HTTPS 환경이거나 마이크 권한을 허용하면 말로 질문할 수 있어!`, false);
+          };
+          recognition.onend = () => {
+            listening = false;
+            micBtn.classList.remove("listening");
+            document.getElementById("chatInput").placeholder = "궁금한 걸 물어봐! (예: 왜 2를 내렸어?)";
+          };
+          recognition.start();
+        } catch (err) {
+          listening = false;
+          micBtn.classList.remove("listening");
+        }
+      });
+    }
+
+    /* =====================================================================
+       6. Apple Pencil / Touch Scratchpad Canvas
+    ===================================================================== */
+    const canvas = document.getElementById("scratchCanvas");
+    const ctx = canvas.getContext("2d");
+    let penColor = "#1E293B";
+    let isEraser = false;
+    let drawing = false;
+    let strokes = [];
+    let currentStroke = null;
+
+    function resizeCanvas() {
+      const wrap = document.getElementById("canvasWrap");
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawCanvas();
+    }
+
+    function redrawCanvas() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      for (const s of strokes) {
+        if (s.pts.length === 0) continue;
+        ctx.save();
+        if (s.eraser) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = 22;
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 3.2;
+        }
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length; i++) {
+          ctx.lineTo(s.pts[i].x, s.pts[i].y);
+        }
+        if (s.pts.length === 1) ctx.lineTo(s.pts[0].x + 0.1, s.pts[0].y + 0.1);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function clearCanvas() {
+      strokes = [];
+      redrawCanvas();
+    }
+
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      currentStroke = { color: penColor, eraser: isEraser, pts: [getPt(e)] };
+      strokes.push(currentStroke);
+      redrawCanvas();
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing || !currentStroke) return;
+      e.preventDefault();
+      currentStroke.pts.push(getPt(e));
+      redrawCanvas();
+    });
+    const endDraw = () => { drawing = false; currentStroke = null; };
+    canvas.addEventListener("pointerup", endDraw);
+    canvas.addEventListener("pointercancel", endDraw);
+
+    /* =====================================================================
+       7. UI Wiring
+    ===================================================================== */
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+      if (tabName === "pad") setTimeout(resizeCanvas, 20);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".topic-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".topic-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startNewProblem(btn.dataset.topic);
+      });
+    });
+
+    document.getElementById("qBox").addEventListener("click", () => { activeField = "q"; renderInputs(); });
+    document.getElementById("rBox").addEventListener("click", () => { activeField = "r"; renderInputs(); });
+
+    document.querySelectorAll(".key-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.key;
+        clearInputMarks();
+        if (k === "switch") {
+          activeField = activeField === "q" ? "r" : "q";
+        } else if (k === "back") {
+          if (activeField === "q") qInput = qInput.slice(0, -1);
+          else { rTouched = true; rInput = rInput.slice(0, -1) || "0"; }
+        } else {
+          if (activeField === "q") {
+            if (qInput.length < 4) qInput = (qInput === "0" ? k : qInput + k);
+          } else {
+            if (!rTouched) { rInput = k; rTouched = true; }
+            else if (rInput.length < 3) rInput = (rInput === "0" ? k : rInput + k);
+          }
+        }
+        renderInputs();
+      });
+    });
+
+    document.getElementById("checkBtn").addEventListener("click", checkAnswer);
+    document.getElementById("hintBtn").addEventListener("click", giveHint);
+    document.getElementById("showSolBtn").addEventListener("click", () => showSolution(true));
+    document.getElementById("newProblemBtn").addEventListener("click", () => startNewProblem());
+
+    document.getElementById("readProblemBtn").addEventListener("click", (e) => {
+      const p = currentProblem;
+      const text = p.wordText
+        ? p.wordText
+        : `${p.a} 나누기 ${p.b}는 얼마일까요? 몫과 나머지를 구해 보세요.`;
+      speakText(text, e.currentTarget);
+    });
+
+    document.getElementById("speakAllBtn").addEventListener("click", speakAllSteps);
+    document.getElementById("stopVoiceBtn").addEventListener("click", stopVoice);
+    document.getElementById("prevStepBtn").addEventListener("click", () => {
+      activeStepIdx = Math.max(0, activeStepIdx - 1);
+      renderLongDivision(activeStepIdx);
+      speakText(currentProblem.steps[activeStepIdx].speech);
+    });
+    document.getElementById("nextStepBtn").addEventListener("click", () => {
+      activeStepIdx = Math.min(currentProblem.steps.length - 1, activeStepIdx + 1);
+      renderLongDivision(activeStepIdx);
+      speakText(currentProblem.steps[activeStepIdx].speech);
+    });
+    document.getElementById("speakStepBtn").addEventListener("click", (e) => {
+      speakText(currentProblem.steps[activeStepIdx].speech, e.currentTarget);
+    });
+
+    document.querySelectorAll(".chip").forEach((c) => {
+      c.addEventListener("click", () => handleSendQuestion(c.dataset.q));
+    });
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      handleSendQuestion(document.getElementById("chatInput").value);
+    });
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleSendQuestion(e.currentTarget.value);
+    });
+
+    // Scratchpad controls
+    document.querySelectorAll(".swatch").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        isEraser = false;
+        document.getElementById("eraserBtn").classList.remove("speaking");
+        penColor = sw.dataset.color;
+        document.querySelectorAll(".swatch").forEach((x) => x.classList.remove("active"));
+        sw.classList.add("active");
+      });
+    });
+    document.getElementById("eraserBtn").addEventListener("click", (e) => {
+      isEraser = !isEraser;
+      e.currentTarget.classList.toggle("speaking", isEraser);
+    });
+    document.getElementById("undoPadBtn").addEventListener("click", () => {
+      strokes.pop();
+      redrawCanvas();
+    });
+    document.getElementById("clearPadBtn").addEventListener("click", clearCanvas);
+    window.addEventListener("resize", () => {
+      if (document.getElementById("tab-pad").classList.contains("active")) resizeCanvas();
+    });
+
+    // Settings Modal
+    const modal = document.getElementById("settingsModal");
+    const openSettings = () => {
+      document.getElementById("autoSpeakToggle").checked = !!state.autoSpeak;
+      document.getElementById("voiceRate").value = String(state.voiceRate || 0.93);
+      document.getElementById("apiKeyInput").value = state.apiKey || "";
+      document.getElementById("geminiTtsToggle").checked = !!state.useGeminiTts;
+      document.getElementById("testKeyStatus").textContent = "";
+      modal.classList.add("show");
+    };
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
+    document.getElementById("quickSettingsBtn").addEventListener("click", openSettings);
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+    document.getElementById("clearKeyBtn").addEventListener("click", () => {
+      document.getElementById("apiKeyInput").value = "";
+      document.getElementById("geminiTtsToggle").checked = false;
+      const statusEl = document.getElementById("testKeyStatus");
+      statusEl.textContent = "입력칸을 비웠어요. '저장'을 누르면 키가 삭제됩니다.";
+      statusEl.style.color = "var(--ink-muted)";
+    });
+    document.getElementById("testKeyBtn").addEventListener("click", async () => {
+      const key = document.getElementById("apiKeyInput").value.trim();
+      const statusEl = document.getElementById("testKeyStatus");
+      if (!key) {
+        statusEl.textContent = "먼저 API 키를 입력해 주세요.";
+        statusEl.style.color = "var(--rose)";
+        return;
+      }
+      statusEl.textContent = "연결 확인 중...";
+      statusEl.style.color = "var(--ink-muted)";
+      try {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+          method: "POST",
+          headers: {
+            "x-goog-api-key": key,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            model: "gemini-helium",
+            input: "안녕! 초4 나눗셈 선생님 연결 확인용이야. 한 문장으로 짧게 인사해 줘.",
+          }),
+        });
+        if (!res.ok) {
+          const hint =
+            res.status === 400 ? "키 오타 또는 요청 형식 확인"
+            : res.status === 403 ? "키 권한/도메인 제한 확인"
+            : res.status === 429 ? "호출 한도 초과"
+            : `오류 코드 ${res.status}`;
+          throw new Error(hint);
+        }
+        statusEl.textContent = "✅ 연결 성공! 아래 '저장' 버튼을 눌러 주세요.";
+        statusEl.style.color = "var(--green)";
+      } catch (err) {
+        statusEl.textContent = `❌ 연결 실패 (${err.message || "네트워크 오류"})`;
+        statusEl.style.color = "var(--rose)";
+      }
+    });
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      state.autoSpeak = document.getElementById("autoSpeakToggle").checked;
+      state.voiceRate = Number(document.getElementById("voiceRate").value) || 0.93;
+      state.apiKey = document.getElementById("apiKeyInput").value.trim();
+      state.useGeminiTts = document.getElementById("geminiTtsToggle").checked;
+      saveState();
+      document.getElementById("testKeyStatus").textContent = "";
+      modal.classList.remove("show");
+      addChatMessage("bot", state.apiKey ? "Gemini AI 선생님이 연결됐어! 이제 어떤 질문이든 자유롭게 해줘!" : "기본 선생님 모드로 저장했어!", false);
+    });
+
+    // Boot
+    saveState();
+    setupMic();
+    startNewProblem("mix");
+  </script>
+</body>
+</html>
