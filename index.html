@@ -5,361 +5,260 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="초4 공부방" />
-  <meta name="theme-color" content="#2563EB" />
-  <link rel="manifest" href="./manifest.json" />
-  <title>초4 공부방</title>
+  <meta name="apple-mobile-web-app-title" content="나정이 학습노트" />
+  <meta name="theme-color" content="#254061" />
+  <title>나정이 학습노트 · 초4 5과목 공부방</title>
   <style>
     :root {
-      --bg: #FFFDF7;
-      --surface: #FFFFFF;
-      --surface-soft: #F4F7FC;
-      --ink: #1E293B;
-      --ink-muted: #64748B;
-      --line: #E2E8F0;
-      --primary: #2563EB;
-      --primary-soft: #DBEAFE;
-      --green: #059669;
-      --green-bg: #D1FAE5;
-      --amber: #D97706;
-      --amber-bg: #FEF3C7;
-      --purple: #7C3AED;
-      --purple-bg: #EDE9FE;
-      --rose: #E11D48;
-      --rose-bg: #FFE4E6;
-      --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
-      --font: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      /* 📓 아이패드 학습노트 팔레트 (모든 과목과 같은 색) */
+      --paper: #F6F2E8;
+      --card: #FFFDF8;
+      --card-soft: #FBF8F0;
+      --line: #E2D9C8;
+      --line-strong: #CFC3AC;
+      --grid: #E5DEC9;
+      --ink: #22201E;
+      --ink-muted: #6E6659;
+      --navy: #254061;
+      --navy-dark: #1B3049;
+      --navy-soft: #E6ECF3;
+      --terra: #C25539;
+      --terra-dark: #9E3F27;
+      --terra-bg: #FBECE7;
+      --sage: #3F7D58;
+      --sage-dark: #2F6344;
+      --sage-bg: #E8F2EB;
+      --amber: #D99A26;
+      --amber-dark: #8A5F12;
+      --amber-bg: #FBF2DE;
+      --radius: 22px;
+      --shadow: 0 4px 16px rgba(34, 32, 30, 0.05);
+      --shadow-soft: 0 1px 3px rgba(34, 32, 30, 0.04);
+      --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: var(--bg);
+      margin: 0; padding: 0; min-height: 100%;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.85), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(246, 240, 226, 0.9), transparent 46%);
       color: var(--ink);
       font-family: var(--font);
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
     }
     body {
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      display: flex;
-      flex-direction: column;
-      min-height: 100dvh;
+      display: flex; flex-direction: column; min-height: 100dvh;
     }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { touch-action: manipulation; }
+    *[hidden] { display: none !important; }
 
-    button { font-family: inherit; }
-
+    /* ---------- Header ---------- */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
-      background: var(--surface);
-      border-bottom: 1.5px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 22px; background: var(--card); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(34, 32, 30, 0.035);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #2563EB, #7C3AED);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.24);
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 13px; background: var(--navy); color: #FFFDF8;
+      display: grid; place-items: center; font-size: 21px; font-weight: 800; flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(37, 64, 97, 0.22);
     }
-    .brand-title { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 700; }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
+    .brand-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
 
     .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      background: var(--surface-soft);
-      color: var(--ink);
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 8px 13px;
+      border-radius: 999px; background: var(--card-soft); border: 1px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap;
     }
-    .pill.stars { background: var(--amber-bg); color: #92400E; }
-    .pill.ai-on { background: var(--purple-bg); color: #5B21B6; }
-
+    .stat-pill.stars { background: var(--amber-bg); border-color: #EBD5A3; color: var(--amber-dark); }
+    .stat-pill.ai-on { background: var(--navy-soft); border-color: #C6D4E3; color: var(--navy); }
     .icon-btn {
-      border: 1.5px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 8px 13px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 40px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 13px;
+      padding: 9px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
     }
+    .icon-btn:hover { background: var(--card-soft); border-color: var(--line-strong); }
     .icon-btn:active { transform: scale(0.97); }
-    .icon-btn.ai-on { border-color: #C4B5FD; background: var(--purple-bg); color: #5B21B6; }
 
+    /* ---------- Hero ---------- */
     .container {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 30px 20px 40px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      width: 100%; max-width: 1160px; margin: 0 auto; padding: 28px 22px 40px;
+      flex: 1; display: flex; flex-direction: column;
     }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+    .hero { text-align: center; margin-bottom: 24px; }
     .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 12px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+      background: var(--navy-soft); color: var(--navy); font-size: 13px; font-weight: 800; margin-bottom: 12px;
     }
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(28px, 4.5vw, 40px);
-      font-weight: 900;
-      letter-spacing: -0.03em;
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 4.2vw, 36px); font-weight: 800; letter-spacing: -0.03em; }
+    .hero p { margin: 0; font-size: 15.5px; color: var(--ink-muted); font-weight: 600; line-height: 1.55; }
+    .day-note {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 8px 15px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--ink);
     }
-    .hero p {
-      margin: 0;
-      font-size: 16px;
-      color: var(--ink-muted);
-      font-weight: 600;
+    .day-note.weekend { background: var(--sage-bg); border-color: #C6DCCD; color: var(--sage-dark); }
+
+    /* ---------- 🏠 가족 학습관 (커버 페이지 고르기) ---------- */
+    .family-hub {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      padding: 12px 16px; margin: 0 0 20px; box-shadow: var(--shadow-soft);
+    }
+    .family-head { min-width: 170px; }
+    .family-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
+    .family-sub { font-size: 12px; color: var(--ink-muted); font-weight: 600; margin-top: 2px; line-height: 1.4; }
+    .family-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; justify-content: flex-end; flex: 1 1 auto; }
+    .family-chip {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 7px 13px 7px 9px;
+      border-radius: 14px; border: 1.5px solid var(--line); background: var(--card-soft); color: var(--ink);
+      cursor: pointer; text-align: left; font-family: inherit; text-decoration: none; transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .family-chip .fc-icon {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      font-size: 19px; background: #EFE8D8; flex-shrink: 0;
+    }
+    .family-chip .fc-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .family-chip .fc-name { font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+    .family-chip .fc-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; line-height: 1.25; white-space: nowrap; }
+    .family-chip .fc-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+      background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #EBD5A3;
+    }
+    .family-chip.current { border-color: var(--navy); background: var(--navy-soft); }
+    .family-chip.current .fc-badge { background: var(--navy); color: #FFFDF8; border-color: var(--navy); }
+    .family-chip.current .fc-icon { background: #FFFDF8; }
+    .family-chip.open { border-color: var(--line-strong); background: var(--card); }
+    .family-chip.open .fc-badge { background: var(--sage-bg); color: var(--sage-dark); border-color: #C6DCCD; }
+    .family-chip.open:hover, .family-chip.open:focus-visible { background: var(--navy-soft); border-color: var(--navy); }
+    .family-chip:active { transform: scale(0.98); }
+    @media (max-width: 640px) {
+      .family-hub { padding: 12px; }
+      .family-row { justify-content: flex-start; }
+      .family-chip { flex: 1 1 100%; }
     }
 
+    /* ---------- 5과목 바인더 카드 ---------- */
     .subject-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
     }
-    @media (max-width: 820px) {
-      .subject-grid { grid-template-columns: 1fr; }
-      .container { justify-content: flex-start; padding-top: 22px; }
-    }
+    @media (max-width: 980px) { .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .subject-grid { grid-template-columns: 1fr; } }
 
     .subject-card {
-      background: var(--surface);
-      border: 2px solid var(--line);
-      border-radius: 26px;
-      padding: 24px 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+      padding: 22px 20px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+      text-decoration: none; color: inherit; cursor: pointer; position: relative; overflow: hidden;
       transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
-      position: relative;
-      overflow: hidden;
     }
-    .subject-card.ready:hover, .subject-card.ready:active {
-      transform: translateY(-4px);
-      border-color: #60A5FA;
-      box-shadow: 0 18px 34px rgba(37, 99, 235, 0.14);
-    }
-    .subject-card.soon {
-      background: #FAF9F5;
-      border-style: dashed;
+    .subject-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent, var(--navy));
       opacity: 0.9;
     }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+    .subject-card:hover, .subject-card:active {
+      transform: translateY(-3px); border-color: var(--line-strong);
+      box-shadow: 0 16px 32px rgba(34, 32, 30, 0.1);
     }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .subject-icon {
-      width: 66px;
-      height: 66px;
-      border-radius: 20px;
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      font-weight: 900;
-      flex-shrink: 0;
+      width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center;
+      font-size: 28px; font-weight: 800; color: #FFFDF8; flex-shrink: 0;
+      background: var(--accent, var(--navy)); box-shadow: 0 4px 10px rgba(34, 32, 30, 0.14);
     }
-    .subject-icon.math { background: linear-gradient(135deg, #3B82F6, #6366F1); color: #fff; }
-    .subject-icon.eng { background: linear-gradient(135deg, #10B981, #06B6D4); color: #fff; }
-    .subject-icon.kor { background: linear-gradient(135deg, #F59E0B, #F97316); color: #fff; }
-
-    .status-badge {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .status-badge.live { background: var(--green-bg); color: #065F46; }
-    .status-badge.soon { background: #E2E8F0; color: #475569; }
-
-    .subject-name {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-    .subject-desc {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-      font-weight: 600;
-      line-height: 1.5;
-    }
-    .topic-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .subject-name { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 0; }
+    .subject-meta { font-size: 13.5px; font-weight: 800; color: var(--accent-dark, var(--navy)); }
+    .subject-desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); font-weight: 600; line-height: 1.55; }
+    .topic-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: #334155;
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--card-soft); border: 1px solid var(--line); color: var(--ink-muted);
     }
+
+    .goal-badge {
+      margin-top: 2px; padding: 10px 12px; border-radius: 14px; background: var(--card-soft);
+      border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px;
+    }
+    .goal-badge .goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+    .goal-badge .goal-top .goal-label { color: var(--ink-muted); font-weight: 700; }
+    .goal-track { height: 8px; border-radius: 999px; background: #EFE8D8; border: 1px solid var(--line); overflow: hidden; }
+    .goal-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3E6692, var(--navy)); }
+    .goal-badge.done { background: var(--sage-bg); border-color: #BFD9C7; }
+    .goal-badge.done .goal-fill { background: linear-gradient(90deg, var(--sage), var(--amber)); }
+    .goal-badge.done .goal-top { color: var(--sage-dark); }
 
     .card-cta {
-      margin-top: auto;
-      padding: 13px 16px;
-      border-radius: 16px;
-      font-size: 15.5px;
-      font-weight: 800;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      margin-top: auto; padding: 13px 16px; border-radius: 15px; font-size: 15px; font-weight: 800;
+      text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--accent, var(--navy)); color: #FFFDF8; box-shadow: 0 4px 12px rgba(34, 32, 30, 0.12);
     }
-    .card-cta.math { background: var(--primary); color: #fff; }
-    .card-cta.soon { background: #E2E8F0; color: #475569; }
 
-    .math-stats {
-      font-size: 13px;
-      font-weight: 800;
-      color: #1D4ED8;
-      background: #EFF6FF;
-      border-radius: 12px;
-      padding: 8px 12px;
-      display: inline-flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .footer-note {
+      margin-top: 24px; text-align: center; font-size: 13px; color: var(--ink-muted); font-weight: 600; line-height: 1.6;
     }
+
+    /* ---------- Modals ---------- */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(34, 32, 30, 0.42); display: none;
+      align-items: center; justify-content: center; padding: 18px; z-index: 60;
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; max-width: 520px;
+      width: 100%; padding: 24px; box-shadow: 0 24px 60px rgba(34, 32, 30, 0.22);
+      max-height: 90dvh; overflow-y: auto;
+    }
+    .modal h2 { margin: 0 0 6px; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .log-head h2 { margin: 0; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
+    .field input[type="password"] {
+      width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      font-size: 14.5px; background: var(--card);
+    }
+    .warn-note {
+      background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #E4C98E;
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5;
+      font-weight: 600; margin: 12px 0;
+    }
+    .mini-btn {
+      border: 1px solid var(--line); background: var(--card-soft); color: var(--ink);
+      border-radius: 12px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 44px;
+    }
+    .btn-primary {
+      border: none; background: var(--navy); color: #FFFDF8; border-radius: 13px;
+      padding: 10px 18px; font-size: 15px; font-weight: 800; cursor: pointer; min-height: 46px;
+      box-shadow: 0 4px 12px rgba(37, 64, 97, 0.22);
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%) translateY(20px);
-      background: #0F172A;
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-size: 14.5px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 60;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+      background: var(--navy-dark); color: #FFFDF8; padding: 12px 20px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s; z-index: 70; box-shadow: 0 10px 26px rgba(34, 32, 30, 0.25);
       white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .footer-note {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--ink-muted);
-      font-weight: 600;
+    @media (max-width: 620px) {
+      .topbar { padding: 12px 14px; }
+      .container { padding: 20px 14px 32px; }
+      .brand-title { font-size: 17px; }
+      .subject-name { font-size: 22px; }
+      .modal { padding: 18px; }
     }
-
-    /* Shared Settings Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: 22px;
-      max-width: 500px;
-      width: 100%;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
-    }
-    .modal h2 { margin: 0 0 6px; font-size: 20px; font-weight: 900; }
-    .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; }
-    .field label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
-    .field input[type="password"] {
-      width: 100%;
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14.5px;
-    }
-    .warn-note {
-      background: var(--amber-bg);
-      color: #92400E;
-      border: 1px solid #FCD34D;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      font-weight: 600;
-      margin: 12px 0;
-    }
-    .mini-btn {
-      border: 1.5px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 40px;
-    }
-    .btn-primary {
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      border-radius: 12px;
-      padding: 10px 18px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 42px;
-    }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -677,39 +576,53 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">🎒</div>
+      <div class="brand-badge">📓</div>
       <div>
-        <div class="brand-title">초4 공부방</div>
-        <div class="brand-sub">말로 배우고 질문하는 AI 공부 앱</div>
+        <div class="brand-title">나정이 학습노트</div>
+        <div class="brand-sub">초4 5과목 공부방 · 매일 조금씩, 꾸준히</div>
       </div>
     </div>
     <div class="top-actions">
-      <div class="pill stars">⭐ 총 별 <span id="totalStars">0</span></div>
-      <div class="pill" id="aiPill">💬 기본 선생님</div>
-      <button class="icon-btn" id="openSettingsBtn">⚙️ AI 설정</button>
-      <button class="icon-btn" id="lockNowBtn" title="다시 잠그기" aria-label="다시 잠그기">🔒 잠금</button>
+      <div class="stat-pill stars">⭐ 총 별 <span id="totalStars">0</span></div>
+      <div class="stat-pill" id="aiPill">💬 기본 선생님</div>
+      <button type="button" class="icon-btn" id="openSettingsBtn">⚙️ AI 설정</button>
+      <button type="button" class="icon-btn" id="lockNowBtn" title="다시 잠그기" aria-label="다시 잠그기">🔒 잠금</button>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="hero-tag">초등학교 4학년</div>
+      <div class="hero-tag">초등학교 4학년 · 5과목 학습노트</div>
       <h1>오늘은 어떤 과목을 공부할까요?</h1>
-      <p>과목을 고르면 문제 풀이, 말로 설명, 질문하기까지 바로 시작할 수 있어요.</p>
+      <p>과목을 고르면 오늘의 문제·풀이·음성 설명이 바로 시작돼요.</p>
+      <div class="day-note" id="dayNote"></div>
     </section>
 
-    <section class="subject-grid" id="subjectGrid"></section>
+    <!-- 🏠 가족 학습관 — 커버 페이지 고르기 (초4 · 초1 · 엄마 한국어) -->
+    <section class="family-hub" id="familyHub" aria-label="가족 학습관 커버 고르기">
+      <div class="family-head">
+        <div class="family-title">🏠 가족 학습관</div>
+        <div class="family-sub">커버 페이지 고르기 · 초4 · 초1 · 엄마 한국어</div>
+      </div>
+      <div class="family-row" id="familyRow" role="group" aria-label="가족 학습관 커버"></div>
+    </section>
+
+    <section class="subject-grid" id="subjectGrid" aria-label="과목 선택"></section>
 
     <div class="footer-note">
-      💡 영어·국어는 곧 같은 공부방에 하나씩 추가될 예정이에요. Safari에서 <strong>홈 화면에 추가</strong>해 두시면 과목 선택 화면이 바로 열립니다!
+      🗓️ 평일에는 🎯 오늘의 공부 30문제, 토·일요일에는 🗓️ 주말 보강 20문제가 자동으로 열려요.<br>
+      💡 Safari에서 <strong>홈 화면에 추가</strong>해 두시면 학습노트가 앱처럼 바로 열립니다!
     </div>
   </main>
 
   <!-- Shared Gemini API Key Modal (shared localStorage across all subjects) -->
   <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <h2>⚙️ 공통 AI 선생님 설정</h2>
-      <p>여기서 Gemini API 키를 한 번 저장하면 <strong>수학·영어·국어</strong> 모든 과목에서 함께 쓸 수 있어요.</p>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="공통 AI 선생님 설정">
+      <div class="log-head">
+        <h2>⚙️ 공통 AI 선생님 설정</h2>
+        <button type="button" class="mini-btn" id="closeSettingsBtn">닫기</button>
+      </div>
+      <p>여기서 Gemini API 키를 한 번 저장하면 <strong>수학·국어·영어·과학·사회</strong> 모든 과목에서 함께 쓸 수 있어요.</p>
       <div class="field">
         <label for="apiKeyInput">Gemini API 키</label>
         <input type="password" id="apiKeyInput" placeholder="AIza... 또는 발급받은 Gemini API 키" autocomplete="off" />
@@ -723,190 +636,360 @@
       </div>
       <div class="modal-actions">
         <button type="button" class="mini-btn" id="clearKeyBtn">키 삭제</button>
-        <button type="button" class="mini-btn" id="closeSettingsBtn">닫기</button>
         <button type="button" class="btn-primary" id="saveSettingsBtn">저장</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = "grade4_div_tutor_v1";
+  (function () {
+    "use strict";
+
+    const STORAGE_KEY = "grade4_div_tutor_v1";   // 수학 학습노트와 같은 공통 설정 키 (별·Gemini 키)
     const GEMINI_MODEL_CANDIDATES = [
       "gemini-4-hydrogen",
       "gemini-3.5-flash-lite",
       "gemini-3.8-flash",
-      "gemini-helium",
+      "gemini-helium"
     ];
 
-    /* 새 과목 추가할 때는 ready: true, href: "./english.html" 처럼만 바꾸면 됩니다! */
+    /* 5과목 — 각 과목 학습노트와 같은 순서·이름·색을 써서 한 바인더처럼 보이게 */
     const SUBJECTS = [
       {
         id: "math",
         name: "수학",
-        subtitle: "나눗셈 집중 · 응용·서술형 60문제, 세로셈 단계별 음성 설명, 손글씨 연습장",
         icon: "÷",
-        iconClass: "math",
-        tags: ["응용·서술형 60", "세로셈", "손글씨", "음성 설명"],
-        ready: true,
+        accent: "#254061",
+        accentDark: "#254061",
+        meta: "13단원 · 1,320문제 · 하루 30문제",
+        desc: "큰 수·곱셈·나눗셈·분수·소수·규칙·각도·도형이동·그래프까지 13단원을 한 번에",
+        tags: ["13단원", "1,320문제", "하루 30문제", "세로셈 풀이"],
         href: "./math.html",
-        ctaText: "수학 공부 시작하기 ▶",
+        cta: "수학 공부 시작하기 ▶",
+        logKey: "najeong_math_daily_log_v1",
+        prefsKey: "grade4_div_tutor_v1"
       },
       {
-        id: "eng",
-        name: "영어",
-        subtitle: "초등 4학년 필수 단어·표현 듣기, 따라 말하기, AI 영어 대화 연습",
-        icon: "A",
-        iconClass: "eng",
-        tags: ["필수 단어", "듣기·말하기", "문장 퀴즈"],
-        ready: false,
-        href: "./english.html",
-        ctaText: "곧 오픈 예정",
-      },
-      {
-        id: "kor",
+        id: "korean",
         name: "국어",
-        subtitle: "짧은 글 독해, 중심 문장 찾기, 맞춤법·어휘, 서술형 질문 연습",
         icon: "가",
-        iconClass: "kor",
-        tags: ["글 독해", "맞춤법·어휘", "서술형"],
-        ready: false,
+        accent: "#C25539",
+        accentDark: "#9E3F27",
+        meta: "4영역 · 400문제 · 하루 30문제",
+        desc: "맞춤법·띄어쓰기, 어휘, 속담·관용표현, 독해와 추론까지 4영역",
+        tags: ["4영역", "400문제", "하루 30문제", "받아쓰기 연습장"],
         href: "./korean.html",
-        ctaText: "곧 오픈 예정",
+        cta: "국어 공부 시작하기 ▶",
+        logKey: "najeong_ko_daily_log_v1",
+        prefsKey: "najeong_ko_prefs_v1"
       },
+      {
+        id: "english",
+        name: "영어",
+        icon: "A",
+        accent: "#3F7D58",
+        accentDark: "#2F6344",
+        meta: "4영역 · 400문제 · 단어장 포함",
+        desc: "필수 단어·듣기·생활 표현·기초 문법을 듣고 말하며 익히는 단어장 포함",
+        tags: ["4영역", "400문제", "단어장", "듣기 TTS"],
+        href: "./english.html",
+        cta: "영어 공부 시작하기 ▶",
+        logKey: "najeong_en_daily_log_v1",
+        prefsKey: "najeong_en_prefs_v1"
+      },
+      {
+        id: "science",
+        name: "과학",
+        icon: "🔬",
+        accent: "#B27A12",
+        accentDark: "#8A5F12",
+        meta: "6단원 · 300문제 · 하루 30문제",
+        desc: "지층과 화석, 식물의 한살이, 무게 재기, 혼합물 분리, 물의 상태 변화, 빛과 그림자",
+        tags: ["6단원", "300문제", "하루 30문제"],
+        href: "./science.html",
+        cta: "과학 공부 시작하기 ▶",
+        logKey: "najeong_sci_daily_log_v1",
+        prefsKey: "najeong_sci_prefs_v1"
+      },
+      {
+        id: "social",
+        name: "사회",
+        icon: "🌏",
+        accent: "#7A5230",
+        accentDark: "#5E3E22",
+        meta: "6단원 · 300문제 · 하루 30문제",
+        desc: "지역의 위치와 지도, 문화유산, 경제활동, 촌락과 도시, 사회 변화까지 6단원",
+        tags: ["6단원", "300문제", "하루 30문제"],
+        href: "./social.html",
+        cta: "사회 공부 시작하기 ▶",
+        logKey: "najeong_soc_daily_log_v1",
+        prefsKey: "najeong_soc_prefs_v1"
+      }
     ];
 
+    /* 🏠 가족 학습관 — 커버 페이지 고르기 (초4 · 초1 · 엄마 한국어 모두 열림) */
+    const FAMILY_TRACKS = [
+      {
+        id: "grade4",
+        icon: "🎒",
+        name: "초4 학습노트",
+        sub: "수학 · 국어 · 영어 · 과학 · 사회",
+        badge: "지금 공부 중",
+        state: "current",
+        href: "#subjectGrid"
+      },
+      {
+        id: "grade1",
+        icon: "🐣",
+        name: "초1 학습노트",
+        sub: "국어 · 영어 · 수학",
+        badge: "열기 →",
+        state: "open",
+        href: "./g1/index.html"
+      },
+      {
+        id: "korean-vn",
+        icon: "🇻🇳",
+        name: "Học tiếng Hàn",
+        sub: "엄마 한국어 · 완전 기초",
+        badge: "열기 →",
+        state: "open",
+        href: "./korean-vn.html"
+      }
+    ];
+
+    /* ---------- 날짜 도우미 ---------- */
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function dateKeyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+    function todayKey() { return dateKeyOf(new Date()); }
+    function weekdayKo(key) {
+      const p = String(key).split("-").map(Number);
+      return "일월화수목금토".charAt(new Date(p[0], p[1] - 1, p[2]).getDay());
+    }
+    function isWeekendKey(key) {
+      const p = String(key).split("-").map(Number);
+      const day = new Date(p[0], p[1] - 1, p[2]).getDay();
+      return day === 0 || day === 6;
+    }
+    function goalOfToday() { return isWeekendKey(todayKey()) ? 20 : 30; }
+
+    /* ---------- 저장소 (읽기 전용으로 과목별 기록을 살짝 엿봄) ---------- */
     function loadState() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) { return {}; }
     }
     function saveState(obj) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+    function readJson(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null || raw === undefined) return null;
+        return JSON.parse(raw);
+      } catch (e) { return null; }
+    }
+    function readTodayLog(logKey) {
+      const log = readJson(logKey);
+      if (!log || typeof log !== "object") return null;
+      const rec = log[todayKey()];
+      if (!rec) return null;
+      return { solved: Number(rec.solved) || 0, correct: Number(rec.correct) || 0 };
+    }
+    function readTotalStars() {
+      let total = 0;
+      SUBJECTS.forEach(function (sub) {
+        const p = readJson(sub.prefsKey);
+        if (p && typeof p.stars === "number") total += p.stars;
+      });
+      return total;
     }
 
     let state = loadState();
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
     }
 
     function renderHeader() {
-      document.getElementById("totalStars").textContent = state.stars || 0;
+      const ts = document.getElementById("totalStars");
+      if (ts) ts.textContent = String(readTotalStars());
       const aiPill = document.getElementById("aiPill");
       const btn = document.getElementById("openSettingsBtn");
-      if (state.apiKey && state.apiKey.trim()) {
-        aiPill.textContent = `✨ Gemini 연결됨`;
-        aiPill.classList.add("ai-on");
-        btn.classList.add("ai-on");
+      if (state.apiKey && String(state.apiKey).trim()) {
+        if (aiPill) { aiPill.textContent = "✨ Gemini 연결됨"; aiPill.classList.add("ai-on"); }
+        if (btn) btn.classList.add("ai-on");
       } else {
-        aiPill.textContent = `💬 기본 선생님`;
-        aiPill.classList.remove("ai-on");
-        btn.classList.remove("ai-on");
+        if (aiPill) { aiPill.textContent = "💬 기본 선생님"; aiPill.classList.remove("ai-on"); }
+        if (btn) btn.classList.remove("ai-on");
       }
+    }
+
+    function renderDayNote() {
+      const el = document.getElementById("dayNote");
+      if (!el) return;
+      const today = todayKey();
+      const weekend = isWeekendKey(today);
+      el.className = "day-note" + (weekend ? " weekend" : "");
+      el.textContent = weekend
+        ? "🗓️ 오늘은 " + today + " " + weekdayKo(today) + "요일 — 주말 보강 20문제가 열려요!"
+        : "🎯 오늘은 " + today + " " + weekdayKo(today) + "요일 — 오늘의 공부 30문제가 열려요!";
+    }
+
+    function goalBadgeHtml(sub) {
+      const goal = goalOfToday();
+      const rec = readTodayLog(sub.logKey);
+      const solved = rec ? rec.solved : 0;
+      const shown = Math.min(solved, goal);
+      const pct = Math.max(0, Math.min(100, Math.round((solved / goal) * 100)));
+      const done = solved >= goal;
+      const label = done
+        ? "🎉 오늘 목표 달성!"
+        : (solved > 0 ? "오늘 " + shown + " / " + goal + "문제 · " + (goal - solved) + "개 더!" : "오늘 0 / " + goal + "문제 · 아직 시작 전");
+      return '<div class="goal-badge' + (done ? " done" : "") + '" data-goal-subject="' + sub.id + '">' +
+        '<div class="goal-top"><span class="goal-label">오늘의 목표</span><span class="goal-count">' + shown + " / " + goal + "문제</span></div>" +
+        '<div class="goal-track"><div class="goal-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="goal-top"><span class="goal-label" style="font-weight:700;">' + label + "</span></div>" +
+        "</div>";
     }
 
     function renderSubjects() {
       const grid = document.getElementById("subjectGrid");
+      if (!grid) return;
       grid.innerHTML = "";
-      SUBJECTS.forEach((sub) => {
-        const card = document.createElement(sub.ready ? "a" : "button");
-        card.type = sub.ready ? undefined : "button";
-        if (sub.ready) card.href = sub.href;
-        card.className = "subject-card " + (sub.ready ? "ready" : "soon");
-
-        const statsHtml = sub.id === "math"
-          ? `<div class="math-stats"><span>⭐ 별 ${state.stars || 0}</span><span>✅ 푼 문제 ${state.solved || 0}</span><span>🔥 연속 ${state.streak || 0}</span></div>`
-          : "";
-
-        card.innerHTML = `
-          <div class="card-top">
-            <div class="subject-icon ${sub.iconClass}">${sub.icon}</div>
-            <span class="status-badge ${sub.ready ? "live" : "soon"}">${sub.ready ? "학습 가능" : "준비 중"}</span>
-          </div>
-          <h2 class="subject-name">${sub.name}</h2>
-          <p class="subject-desc">${sub.subtitle}</p>
-          <div class="topic-tags">${sub.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-          ${statsHtml}
-          <div class="card-cta ${sub.ready ? "math" : "soon"}">${sub.ctaText}</div>
-        `;
-
-        if (!sub.ready) {
-          card.addEventListener("click", () => {
-            showToast(`"${sub.name}" 과목은 곧 만들어서 추가할 예정이에요!`);
-          });
-        }
+      SUBJECTS.forEach(function (sub) {
+        const card = document.createElement("a");
+        card.className = "subject-card ready";
+        card.href = sub.href;
+        card.setAttribute("data-subject", sub.id);
+        card.style.setProperty("--accent", sub.accent);
+        card.style.setProperty("--accent-dark", sub.accentDark);
+        card.innerHTML =
+          '<div class="card-top"><div class="subject-icon">' + sub.icon + "</div></div>" +
+          '<div><h2 class="subject-name">' + sub.name + '</h2><div class="subject-meta">' + sub.meta + "</div></div>" +
+          '<p class="subject-desc">' + sub.desc + "</p>" +
+          '<div class="topic-tags">' + sub.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</div>" +
+          goalBadgeHtml(sub) +
+          '<div class="card-cta">' + sub.cta + "</div>";
         grid.appendChild(card);
       });
     }
 
-    /* Shared API Key Settings */
+    function renderFamily() {
+      const row = document.getElementById("familyRow");
+      if (!row) return;
+      row.innerHTML = "";
+      FAMILY_TRACKS.forEach(function (tr) {
+        const chip = document.createElement("a");
+        chip.setAttribute("href", tr.href);
+        chip.setAttribute("data-family", tr.id);
+        chip.className = "family-chip " + (tr.state === "current" ? "current" : "open");
+        if (tr.state === "current") {
+          chip.setAttribute("aria-current", "true");
+          chip.setAttribute("aria-label", tr.name + " · " + tr.badge);
+          chip.addEventListener("click", function (ev) {
+            const grid = document.getElementById("subjectGrid");
+            if (grid && grid.scrollIntoView) {
+              ev.preventDefault();
+              grid.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            showToast("🎒 지금은 초4 학습노트를 공부 중이에요. 아래에서 과목을 골라 주세요!");
+          });
+        } else {
+          chip.setAttribute("aria-label", tr.name + " · " + tr.sub + " · " + tr.badge);
+        }
+        chip.innerHTML =
+          '<span class="fc-icon" aria-hidden="true">' + tr.icon + "</span>" +
+          '<span class="fc-text"><span class="fc-name">' + tr.name + '</span><span class="fc-sub">' + tr.sub + "</span></span>" +
+          '<span class="fc-badge">' + tr.badge + "</span>";
+        row.appendChild(chip);
+      });
+    }
+
+    /* ---------- Shared API Key Settings (기존 index.html에서 이어짐) ---------- */
     const modal = document.getElementById("settingsModal");
-    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+    const openBtn = document.getElementById("openSettingsBtn");
+    if (openBtn) openBtn.addEventListener("click", function () {
       state = loadState();
-      document.getElementById("apiKeyInput").value = state.apiKey || "";
-      document.getElementById("testKeyStatus").textContent = "";
-      modal.classList.add("show");
-    });
-    document.getElementById("closeSettingsBtn").addEventListener("click", () => modal.classList.remove("show"));
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
-    document.getElementById("clearKeyBtn").addEventListener("click", () => {
-      document.getElementById("apiKeyInput").value = "";
+      const keyInput = document.getElementById("apiKeyInput");
+      if (keyInput) keyInput.value = state.apiKey || "";
       const st = document.getElementById("testKeyStatus");
-      st.textContent = "입력칸을 비웠어요. '저장'을 누르면 삭제됩니다.";
-      st.style.color = "var(--ink-muted)";
+      if (st) st.textContent = "";
+      if (modal) modal.classList.add("show");
     });
-    document.getElementById("testKeyBtn").addEventListener("click", async () => {
-      const key = document.getElementById("apiKeyInput").value.trim();
+    const closeBtn = document.getElementById("closeSettingsBtn");
+    if (closeBtn) closeBtn.addEventListener("click", function () { if (modal) modal.classList.remove("show"); });
+    if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("show"); });
+    const clearBtn = document.getElementById("clearKeyBtn");
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      const keyInput = document.getElementById("apiKeyInput");
+      if (keyInput) keyInput.value = "";
       const st = document.getElementById("testKeyStatus");
+      if (st) { st.textContent = "입력칸을 비웠어요. '저장'을 누르면 삭제됩니다."; st.style.color = "var(--ink-muted)"; }
+    });
+    const testBtn = document.getElementById("testKeyBtn");
+    if (testBtn) testBtn.addEventListener("click", async function () {
+      const keyInput = document.getElementById("apiKeyInput");
+      const st = document.getElementById("testKeyStatus");
+      const key = keyInput ? keyInput.value.trim() : "";
       if (!key) {
-        st.textContent = "먼저 API 키를 입력해 주세요.";
-        st.style.color = "var(--rose)";
+        if (st) { st.textContent = "먼저 API 키를 입력해 주세요."; st.style.color = "var(--terra)"; }
         return;
       }
-      st.textContent = "연결 확인 중...";
-      st.style.color = "var(--ink-muted)";
+      if (st) { st.textContent = "연결 확인 중..."; st.style.color = "var(--ink-muted)"; }
       let lastErr = null;
       for (const model of GEMINI_MODEL_CANDIDATES) {
         try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(key)}`, {
+          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions?key=" + encodeURIComponent(key), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ model, input: "안녕! 연결 확인이야. 짧게 인사해 줘." }),
+            body: JSON.stringify({ model: model, input: "안녕! 연결 확인이야. 짧게 인사해 줘." })
           });
           if (res.ok) {
             state.activeModel = model;
-            st.textContent = `✅ 연결 성공! (${model}) '저장'을 눌러 주세요.`;
-            st.style.color = "var(--green)";
+            if (st) { st.textContent = "✅ 연결 성공! (" + model + ") '저장'을 눌러 주세요."; st.style.color = "var(--sage)"; }
             return;
           }
           let errMsg = "";
-          try { const j = await res.json(); errMsg = j?.error?.message || ""; } catch {}
-          lastErr = `[${res.status} · ${model}] ${errMsg || res.statusText}`;
+          try { const j = await res.json(); errMsg = (j && j.error && j.error.message) || ""; } catch (e) {}
+          lastErr = "[" + res.status + " · " + model + "] " + (errMsg || res.statusText);
           if (res.status === 403 || /api[_ ]?key/i.test(errMsg)) break;
         } catch (err) {
-          lastErr = `네트워크/차단 오류: ${err.message || err}`;
+          lastErr = "네트워크/차단 오류: " + (err && err.message ? err.message : err);
           break;
         }
       }
-      st.textContent = `❌ 연결 실패: ${lastErr || "알 수 없는 오류"}`;
-      st.style.color = "var(--rose)";
+      if (st) { st.textContent = "❌ 연결 실패: " + (lastErr || "알 수 없는 오류"); st.style.color = "var(--terra)"; }
     });
-    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+    const saveBtn = document.getElementById("saveSettingsBtn");
+    if (saveBtn) saveBtn.addEventListener("click", function () {
       state = loadState();
-      state.apiKey = document.getElementById("apiKeyInput").value.trim();
+      const keyInput = document.getElementById("apiKeyInput");
+      state.apiKey = keyInput ? keyInput.value.trim() : "";
       if (!state.apiKey) delete state.activeModel;
       saveState(state);
       renderHeader();
-      modal.classList.remove("show");
+      if (modal) modal.classList.remove("show");
       showToast(state.apiKey ? "Gemini AI 키를 저장했어요!" : "기본 선생님 모드로 전환했어요.");
     });
 
-    renderHeader();
-    renderSubjects();
+    /* ---------- Boot ---------- */
+    function renderAll() {
+      renderHeader();
+      renderDayNote();
+      renderFamily();
+      renderSubjects();
+    }
+    renderAll();
+    // 과목 공부를 마치고 돌아오면 오늘의 목표 배지를 새로 읽음
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) renderAll(); });
+    window.addEventListener("pageshow", function () { renderAll(); });
+  })();
   </script>
 </body>
 </html>
