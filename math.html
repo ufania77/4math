@@ -11,38 +11,47 @@
   <title>초4 나눗셈 톡톡 선생님</title>
   <style>
     :root {
-      --bg: #FFFDF7;
-      --surface: #FFFFFF;
-      --surface-soft: #F4F7FC;
-      --ink: #1E293B;
-      --ink-muted: #64748B;
-      --line: #E2E8F0;
-      --primary: #2563EB;
-      --primary-soft: #DBEAFE;
-      --primary-dark: #1D4ED8;
-      --amber: #D97706;
-      --amber-bg: #FEF3C7;
-      --green: #059669;
-      --green-bg: #D1FAE5;
-      --rose: #E11D48;
-      --rose-bg: #FFE4E6;
-      --purple: #7C3AED;
-      --purple-bg: #EDE9FE;
+      /* 📓 아이패드 학습노트 팔레트: 따뜻한 종이 톤 + 실제 모눈종이 감성 */
+      --paper: #F6F2E8;
+      --card: #FFFDF8;
+      --card-soft: #FBF8F0;
+      --line: #E2D9C8;
+      --line-strong: #CFC3AC;
+      --grid: #E5DEC9;
+      --ink: #22201E;
+      --ink-muted: #6E6659;
+      --navy: #254061;
+      --navy-dark: #1B3049;
+      --navy-soft: #E6ECF3;
+      --terra: #C25539;
+      --terra-dark: #9E3F27;
+      --terra-bg: #FBECE7;
+      --sage: #3F7D58;
+      --sage-dark: #2F6344;
+      --sage-bg: #E8F2EB;
+      --amber: #D99A26;
+      --amber-dark: #8A5F12;
+      --amber-bg: #FBF2DE;
       --radius: 20px;
       --radius-sm: 14px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --font: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      --shadow: 0 4px 16px rgba(34, 32, 30, 0.05);
+      --shadow-soft: 0 1px 3px rgba(34, 32, 30, 0.04);
+      --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
-      background: var(--bg);
+      min-height: 100%;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.85), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(246, 240, 226, 0.9), transparent 46%);
       color: var(--ink);
       font-family: var(--font);
       overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
@@ -52,106 +61,93 @@
       min-height: 100dvh;
     }
 
-    button, input, select {
-      font-family: inherit;
-      font-size: inherit;
-    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { touch-action: manipulation; }
 
-    /* Header */
+    /* ---------- Header (binder top) ---------- */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: var(--surface);
-      border-bottom: 1.5px solid var(--line);
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 22px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(34, 32, 30, 0.035);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
     .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #3B82F6, #6366F1);
-      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--navy);
+      color: #FFFDF8;
       display: grid;
       place-items: center;
       font-size: 22px;
       font-weight: 800;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(59, 130, 246, 0.25);
+      box-shadow: 0 3px 8px rgba(37, 64, 97, 0.22);
     }
 
-    .brand-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
+    .brand-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
-    .stats-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
+    .stats-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
     .stat-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 7px 12px;
+      min-height: 40px;
+      padding: 8px 13px;
       border-radius: 999px;
-      background: var(--surface-soft);
+      background: var(--card-soft);
+      border: 1px solid var(--line);
       font-size: 13px;
       font-weight: 700;
       color: var(--ink);
+      white-space: nowrap;
     }
-
-    .stat-pill.stars { background: var(--amber-bg); color: #92400E; }
-    .stat-pill.streak { background: var(--green-bg); color: #065F46; }
+    .stat-pill.stars { background: var(--amber-bg); border-color: #EBD5A3; color: var(--amber-dark); }
+    .stat-pill.streak { background: var(--sage-bg); border-color: #C6DCCD; color: var(--sage-dark); }
 
     .icon-btn {
-      border: 1.5px solid var(--line);
-      background: var(--surface);
+      border: 1px solid var(--line);
+      background: var(--card);
       color: var(--ink);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 13px;
+      border-radius: 13px;
+      padding: 9px 14px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      min-height: 40px;
+      gap: 6px;
+      min-height: 44px;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
     }
+    .icon-btn:hover { background: var(--card-soft); border-color: var(--line-strong); }
     .icon-btn:active { transform: scale(0.97); }
-    .icon-btn.ai-on { border-color: #A78BFA; background: var(--purple-bg); color: #5B21B6; }
+    .icon-btn.ai-on { border-color: #D9C2A6; background: var(--amber-bg); color: var(--amber-dark); }
+    .icon-btn.log-btn { background: var(--navy); border-color: var(--navy); color: #FFFDF8; box-shadow: 0 3px 9px rgba(37, 64, 97, 0.2); }
+    .icon-btn.log-btn:hover { background: var(--navy-dark); }
 
-    /* Topic Selector */
+    /* ---------- Topic binder tabs ---------- */
     .topic-strip {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 10px 18px;
-      background: var(--bg);
-      border-bottom: 1px solid #EFECE3;
+      padding: 12px 22px 0;
+      background: transparent;
+      border-bottom: 1px solid var(--line);
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -159,305 +155,403 @@
 
     .topic-btn {
       flex: 0 0 auto;
-      border: 1.5px solid var(--line);
-      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: none;
+      background: var(--card-soft);
       color: var(--ink-muted);
-      padding: 10px 15px;
-      border-radius: 999px;
+      padding: 11px 18px;
+      border-radius: 16px 16px 0 0;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      min-height: 44px;
+      min-height: 46px;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
+    .topic-btn:hover { background: var(--card); color: var(--ink); }
     .topic-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+      background: var(--card);
+      border-color: var(--line-strong);
+      color: var(--navy);
+      box-shadow: inset 0 3px 0 var(--navy);
+      font-weight: 800;
     }
+    .topic-btn.add-custom-btn { background: var(--sage-bg); border-color: #C6DCCD; color: var(--sage-dark); }
 
-    /* Main Split Layout (optimized for iPad landscape) */
+    /* ---------- Daily 20 goal strip ---------- */
+    .daily-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 22px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .daily-label { font-size: 14px; font-weight: 800; color: var(--ink); white-space: nowrap; letter-spacing: -0.01em; }
+    .daily-label b { color: var(--navy); font-size: 17px; font-variant-numeric: tabular-nums; }
+    .daily-track {
+      flex: 1 1 220px;
+      min-width: 160px;
+      height: 14px;
+      border-radius: 999px;
+      background: #EFE8D8;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .daily-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3E6692, var(--navy));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+    }
+    .daily-msg { font-size: 13px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+    .daily-strip.done { background: linear-gradient(180deg, #F3F8F2, var(--card)); }
+    .daily-strip.done .daily-fill { background: linear-gradient(90deg, var(--sage), #5FA377, var(--amber)); }
+    .daily-strip.done .daily-msg { color: var(--sage-dark); font-weight: 800; }
+    .daily-strip.done .daily-label b { color: var(--sage-dark); }
+
+    /* ---------- Main split ---------- */
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: 16px;
-      padding: 16px 18px 20px;
-      max-width: 1400px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px;
+      padding: 18px 22px 28px;
+      max-width: 1420px;
       width: 100%;
       margin: 0 auto;
       align-items: start;
     }
-
-    @media (max-width: 900px) {
-      .workspace {
-        grid-template-columns: 1fr;
-        padding: 12px;
-      }
+    @media (max-width: 940px) {
+      .workspace { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
     }
 
     .card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 18px;
+      padding: 20px;
     }
 
-    /* Left Column: Problem + Answer + Solution */
-    .left-col {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .left-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
     .problem-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
+      background: var(--navy-soft);
+      color: var(--navy);
       font-size: 13px;
       font-weight: 800;
+      white-space: nowrap;
     }
-
-    .badge.word { background: var(--purple-bg); color: #5B21B6; }
+    .badge.word { background: var(--navy-soft); color: var(--navy); }
 
     .mini-btn {
-      border: 1.5px solid var(--line);
-      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      background: var(--card-soft);
       color: var(--ink);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .mini-btn:hover { background: #F4EEE0; border-color: var(--line-strong); }
+    .mini-btn:active { transform: scale(0.97); }
+    .mini-btn.speaking { background: var(--amber-bg); border-color: #E4C98E; color: var(--amber-dark); }
+
+    /* ---------- Level selector (단계별) ---------- */
+    .level-bar {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+    }
+    .level-bar.show { display: flex; }
+
+    .level-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .level-pill .lv-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: #EFE8D8;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .level-pill .lv-count { font-size: 12px; font-weight: 700; opacity: 0.72; }
+    .level-pill:hover { background: #F2ECDD; color: var(--ink); }
+    .level-pill.active { background: var(--navy); color: #FFFDF8; box-shadow: 0 3px 10px rgba(37, 64, 97, 0.2); }
+    .level-pill.active .lv-num { background: rgba(255, 253, 248, 0.22); color: #FFFDF8; }
+    .level-pill.active .lv-count { opacity: 0.85; }
+    .level-pill[data-level="4"].active { background: var(--terra); box-shadow: 0 3px 10px rgba(194, 85, 57, 0.22); }
+
+    .applied-filter-bar {
+      display: none;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .applied-filter-bar.show { display: flex; }
+    .sub-pill {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 8px 13px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       min-height: 40px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .sub-pill:hover { background: var(--card-soft); color: var(--ink); }
+    .sub-pill.active { background: var(--navy-soft); border-color: #BFD0E2; color: var(--navy); font-weight: 800; }
+
+    .diff-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-dark);
+      border: 1px solid #EBD5A3;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .diff-badge.hard { background: var(--terra-bg); color: var(--terra-dark); border-color: #EBC3B7; }
+    .diff-badge.twin { background: var(--terra-bg); color: var(--terra-dark); border-color: #EBC3B7; }
+
+    /* ---------- Next-level banner ---------- */
+    .next-level-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      background: var(--sage-bg);
+      border: 1px solid #C6DCCD;
+      color: var(--sage-dark);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .next-level-banner.show { display: flex; }
+    .next-level-banner .grow { flex: 1 1 200px; }
+    .btn-sage {
+      border: none;
+      border-radius: 13px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 46px;
+      background: var(--sage);
+      color: #FFFDF8;
+      box-shadow: 0 3px 9px rgba(63, 125, 88, 0.24);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
-    .mini-btn:active { transform: scale(0.97); }
-    .mini-btn.speaking { background: var(--amber-bg); border-color: #F59E0B; color: #92400E; }
+    .btn-sage:active { transform: scale(0.98); }
 
+    /* ---------- Problem stage (sticky note) ---------- */
     .problem-stage {
       text-align: center;
-      padding: 18px 12px;
+      padding: 24px 16px;
       border-radius: 18px;
-      background: #F8FAFF;
-      border: 2px dashed #BFDBFE;
-      margin-bottom: 14px;
+      background:
+        linear-gradient(180deg, rgba(251, 246, 233, 0.9), rgba(255, 253, 248, 0.9));
+      border: 1.5px dashed #D8C9AC;
+      margin-bottom: 16px;
     }
 
     .equation {
       font-size: clamp(40px, 6vw, 56px);
       font-weight: 900;
       letter-spacing: 0.03em;
-      color: #0F172A;
+      color: var(--ink);
       font-variant-numeric: tabular-nums;
       line-height: 1.15;
     }
-    .equation .op { color: var(--primary); margin: 0 8px; }
-    .equation .qmark { color: var(--amber); margin-left: 8px; }
+    .equation .op { color: var(--navy); margin: 0 8px; }
+    .equation .qmark { color: var(--terra); margin-left: 8px; }
 
     .word-problem {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
-      line-height: 1.55;
-      color: #0F172A;
+      line-height: 1.62;
+      color: var(--ink);
       text-align: left;
-      padding: 4px 6px;
+      padding: 2px 6px;
+      letter-spacing: -0.005em;
     }
 
     .word-hint-eq {
       margin-top: 10px;
       font-size: 15px;
-      color: var(--purple);
+      color: var(--navy);
       font-weight: 800;
       text-align: left;
       padding: 0 6px;
     }
 
-    /* Inputs */
-    .answer-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    /* ---------- Answer inputs ---------- */
+    .answer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .answer-row.single { grid-template-columns: 1fr; }
 
     .input-box {
-      border: 2.5px solid var(--line);
+      border: 2px solid var(--line);
       border-radius: 16px;
       padding: 10px 14px;
-      background: #fff;
+      background: var(--card);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
-    .input-box.focused {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
-      background: #F8FBFF;
-    }
-    .input-box.correct {
-      border-color: var(--green);
-      background: var(--green-bg);
-    }
-    .input-box.wrong {
-      border-color: var(--rose);
-      background: var(--rose-bg);
-    }
+    .input-box.focused { border-color: var(--navy); box-shadow: 0 0 0 4px rgba(37, 64, 97, 0.11); background: #FBFAF4; }
+    .input-box.correct { border-color: var(--sage); background: var(--sage-bg); }
+    .input-box.wrong { border-color: var(--terra); background: var(--terra-bg); }
 
-    .input-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--ink-muted);
-    }
-    .input-value {
-      font-size: 34px;
-      font-weight: 900;
-      min-height: 44px;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-    }
-    .input-value.empty { color: #CBD5E1; }
+    .input-label { font-size: 13px; font-weight: 800; color: var(--ink-muted); }
+    .input-value { font-size: 36px; font-weight: 900; min-height: 46px; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .input-value.empty { color: #C9BEA8; }
 
-    /* On-screen big iPad keypad */
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 560px) {
-      .keypad { grid-template-columns: repeat(4, 1fr); }
-    }
+    /* ---------- Big iPad keypad ---------- */
+    .keypad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; margin-bottom: 14px; }
+    @media (max-width: 560px) { .keypad { grid-template-columns: repeat(4, 1fr); } }
 
     .key-btn {
-      border: 1.5px solid var(--line);
-      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      background: var(--card-soft);
       border-radius: 14px;
       font-size: 22px;
       font-weight: 800;
-      min-height: 50px;
+      min-height: 54px;
       cursor: pointer;
       color: var(--ink);
       user-select: none;
+      box-shadow: 0 1px 0 rgba(34, 32, 30, 0.05);
+      transition: background 0.1s, transform 0.06s, border-color 0.1s;
     }
-    .key-btn:active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      transform: scale(0.96);
-    }
-    .key-btn.util {
-      font-size: 15px;
-      background: #F1F5F9;
-      color: var(--ink-muted);
-    }
+    .key-btn:active { background: var(--navy-soft); border-color: #A9BDD2; transform: scale(0.96); }
+    .key-btn.util { font-size: 15px; background: #F3EEE2; color: var(--ink-muted); }
 
-    .action-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .btn-primary, .btn-amber, .btn-green, .btn-outline {
       border: none;
-      border-radius: 16px;
+      border-radius: 15px;
       padding: 13px 18px;
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
-      min-height: 52px;
+      min-height: 54px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       flex: 1;
       min-width: 120px;
+      transition: transform 0.08s, background 0.15s;
     }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25); }
-    .btn-primary:active { background: var(--primary-dark); transform: scale(0.98); }
-    .btn-amber { background: var(--amber-bg); color: #92400E; border: 1.5px solid #FCD34D; }
-    .btn-green { background: var(--green); color: #fff; box-shadow: 0 5px 14px rgba(5, 150, 105, 0.24); }
-    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+    .btn-primary { background: var(--navy); color: #FFFDF8; box-shadow: 0 4px 12px rgba(37, 64, 97, 0.22); }
+    .btn-primary:active { background: var(--navy-dark); transform: scale(0.98); }
+    .btn-amber { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #E4C98E; }
+    .btn-amber:active { transform: scale(0.98); }
+    .btn-green { background: var(--sage); color: #FFFDF8; box-shadow: 0 4px 12px rgba(63, 125, 88, 0.22); }
+    .btn-outline { background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); }
+    .btn-outline:active { transform: scale(0.98); }
 
-    /* Feedback Banner */
+    /* ---------- Feedback ---------- */
     .feedback {
-      margin-top: 12px;
-      padding: 13px 15px;
+      margin-top: 14px;
+      padding: 14px 16px;
       border-radius: 15px;
       font-size: 15px;
       font-weight: 700;
-      line-height: 1.5;
+      line-height: 1.55;
       display: none;
     }
     .feedback.show { display: block; }
-    .feedback.ok { background: var(--green-bg); color: #065F46; border: 1.5px solid #6EE7B7; }
-    .feedback.no { background: var(--rose-bg); color: #9F1239; border: 1.5px solid #FDA4AF; }
-    .feedback.hint { background: var(--amber-bg); color: #92400E; border: 1.5px solid #FCD34D; }
+    .feedback.ok { background: var(--sage-bg); color: var(--sage-dark); border: 1px solid #B9D5C2; }
+    .feedback.no { background: var(--terra-bg); color: var(--terra-dark); border: 1px solid #E7BDAF; }
+    .feedback.hint { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #E4C98E; }
 
-    /* Step-by-step Long Division Card */
+    /* ---------- Solution card ---------- */
     .solution-card { display: none; }
     .solution-card.show { display: block; }
 
-    .solution-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .solution-title {
-      font-size: 17px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .solution-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .solution-title { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 7px; color: var(--ink); }
 
-    .voice-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .voice-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .solution-grid {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 600px) {
-      .solution-grid { grid-template-columns: 1fr; }
-    }
+    .solution-grid { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+    .solution-grid.no-grid { grid-template-columns: 1fr; }
+    @media (max-width: 640px) { .solution-grid { grid-template-columns: 1fr; } }
 
-    /* Visual Vertical Division Grid */
+    /* Vertical long division on grid paper */
     .long-div-box {
-      background: #FFFDF5;
-      border: 2px solid #FDE68A;
+      background-color: #FFFDF7;
+      background-image:
+        linear-gradient(to right, rgba(229, 222, 201, 0.65) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 222, 201, 0.65) 1px, transparent 1px);
+      background-size: 17px 17px;
+      border: 1px solid var(--line-strong);
       border-radius: 16px;
       padding: 16px 20px;
-      min-width: 190px;
+      min-width: 200px;
       display: flex;
       justify-content: center;
+      box-shadow: var(--shadow-soft);
     }
 
     .ld-grid {
@@ -469,103 +563,51 @@
       line-height: 1.2;
     }
 
-    .ld-cell {
-      width: 34px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      position: relative;
-      transition: background 0.2s, color 0.2s;
-    }
-    .ld-cell.quotient-cell { color: var(--primary-dark); }
-    .ld-cell.divisor-cell { color: #7C3AED; }
-    .ld-cell.bracket-top { border-top: 3.5px solid #0F172A; }
-    .ld-cell.bracket-left {
-      border-left: 3.5px solid #0F172A;
-      border-top-left-radius: 16px;
-    }
-    .ld-cell.sub-line { border-bottom: 2.5px solid #334155; }
-    .ld-cell.minus { font-size: 22px; color: var(--rose); }
-    .ld-cell.hl {
-      background: #FEF08A;
-      color: #0F172A;
-      box-shadow: inset 0 0 0 2px #F59E0B;
-    }
-    .ld-cell.hl-rem {
-      background: #D1FAE5;
-      color: #065F46;
-      box-shadow: inset 0 0 0 2px #10B981;
-    }
+    .ld-cell { width: 34px; height: 40px; display: grid; place-items: center; border-radius: 8px; position: relative; transition: background 0.2s, color 0.2s; }
+    .ld-cell.quotient-cell { color: var(--navy); }
+    .ld-cell.divisor-cell { color: var(--terra); }
+    .ld-cell.bracket-top { border-top: 3.5px solid var(--ink); }
+    .ld-cell.bracket-left { border-left: 3.5px solid var(--ink); border-top-left-radius: 16px; }
+    .ld-cell.sub-line { border-bottom: 2.5px solid #4A443B; }
+    .ld-cell.minus { font-size: 22px; color: var(--terra); }
+    .ld-cell.hl { background: #FBEFC8; color: var(--ink); box-shadow: inset 0 0 0 2px var(--amber); }
+    .ld-cell.hl-rem { background: #DCEFE2; color: var(--sage-dark); box-shadow: inset 0 0 0 2px var(--sage); }
     .ld-cell.dim { opacity: 0.16; }
 
-    /* Step list */
-    .steps-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .steps-list { display: flex; flex-direction: column; gap: 9px; }
 
     .step-item {
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 11px 13px;
-      background: #fff;
+      padding: 12px 14px;
+      background: var(--card);
       cursor: pointer;
       display: flex;
       gap: 10px;
       align-items: flex-start;
       transition: border-color 0.15s, background 0.15s;
     }
-    .step-item.active {
-      border-color: #F59E0B;
-      background: #FFFBEB;
-    }
+    .step-item:hover { background: var(--card-soft); }
+    .step-item.active { border-color: #DFC489; background: #FDF7E8; }
     .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 1px;
+      width: 27px; height: 27px; border-radius: 999px; background: #F0EADA; color: var(--ink);
+      font-size: 13px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
     }
-    .step-item.active .step-num {
-      background: #F59E0B;
-      color: #fff;
-    }
-    .step-text {
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--ink);
-    }
-    .step-math {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-top: 2px;
-    }
+    .step-item.active .step-num { background: var(--amber); color: #FFFDF8; }
+    .step-text { font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--ink); }
+    .step-math { font-size: 13px; font-weight: 800; color: var(--navy); margin-top: 3px; }
 
-    .step-nav {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .step-nav { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 
     .verify-box {
-      margin-top: 12px;
-      padding: 11px 14px;
+      margin-top: 14px;
+      padding: 12px 15px;
       border-radius: 13px;
-      background: #ECFDF5;
-      border: 1.5px solid #A7F3D0;
+      background: var(--sage-bg);
+      border: 1px solid #BFD9C7;
       font-size: 15px;
       font-weight: 800;
-      color: #065F46;
+      color: var(--sage-dark);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -573,7 +615,7 @@
       flex-wrap: wrap;
     }
 
-    /* Right Column: Tabs (AI Tutor & Pencil Scratchpad) */
+    /* ---------- Right column: notebook tabs ---------- */
     .right-col {
       display: flex;
       flex-direction: column;
@@ -581,24 +623,17 @@
       padding: 0;
       overflow: hidden;
       position: sticky;
-      top: 76px;
-      max-height: calc(100dvh - 96px);
+      top: 86px;
+      max-height: calc(100dvh - 104px);
     }
-    @media (max-width: 900px) {
-      .right-col { position: static; max-height: none; }
-    }
+    @media (max-width: 940px) { .right-col { position: static; max-height: none; } }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface-soft);
-      border-bottom: 1.5px solid var(--line);
-    }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--card-soft); border-bottom: 1px solid var(--line); }
 
     .tab-btn {
       border: none;
       background: transparent;
-      padding: 14px 12px;
+      padding: 15px 12px;
       font-size: 15px;
       font-weight: 800;
       color: var(--ink-muted);
@@ -608,420 +643,304 @@
       justify-content: center;
       gap: 6px;
       border-bottom: 3px solid transparent;
+      min-height: 50px;
     }
-    .tab-btn.active {
-      background: var(--surface);
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
+    .tab-btn.active { background: var(--card); color: var(--navy); border-bottom-color: var(--navy); }
 
-    .tab-pane {
-      display: none;
-      padding: 14px;
-      flex: 1;
-      overflow: hidden;
-      flex-direction: column;
-    }
+    .tab-pane { display: none; padding: 15px; flex: 1; overflow: hidden; flex-direction: column; }
     .tab-pane.active { display: flex; }
 
-    /* Scratchpad */
-    .pad-tools {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .color-group { display: flex; gap: 7px; align-items: center; }
-    .swatch {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 2.5px solid transparent;
-      cursor: pointer;
-    }
-    .swatch.active { border-color: #0F172A; transform: scale(1.08); }
+    /* Scratchpad = real graph paper notebook */
+    .pad-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .color-group { display: flex; gap: 8px; align-items: center; }
+    .swatch { width: 36px; height: 36px; border-radius: 999px; border: 2.5px solid transparent; cursor: pointer; box-shadow: var(--shadow-soft); }
+    .swatch.active { border-color: var(--ink); transform: scale(1.08); }
 
     .canvas-wrap {
       position: relative;
-      border: 2px solid var(--line);
+      border: 1.5px solid var(--line-strong);
       border-radius: 16px;
       overflow: hidden;
-      background-color: #FFFDF8;
+      background-color: #FFFDF7;
       background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
       background-size: 28px 28px;
-      height: 430px;
+      height: 440px;
       touch-action: none;
+      box-shadow: inset 0 0 0 6px rgba(255, 253, 248, 0.5);
     }
-    @media (max-width: 900px) {
-      .canvas-wrap { height: 340px; }
-    }
+    @media (max-width: 940px) { .canvas-wrap { height: 360px; } }
 
-    #scratchCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: none;
-      cursor: crosshair;
-    }
+    #scratchCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
 
     .canvas-problem-watermark {
       position: absolute;
       top: 10px;
       left: 14px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      color: rgba(30, 41, 59, 0.35);
+      color: rgba(110, 102, 89, 0.5);
       pointer-events: none;
       user-select: none;
+      background: rgba(255, 253, 247, 0.72);
+      padding: 2px 8px;
+      border-radius: 8px;
     }
 
-    .pad-tip {
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
+    .pad-tip { margin-top: 10px; font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
 
-    /* Tutor Chat */
+    /* Tutor chat */
     .tutor-mode-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--line);
+      margin-bottom: 12px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted);
     }
 
     .chat-log {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 250px;
-      max-height: 360px;
-      padding-right: 4px;
-      margin-bottom: 10px;
-      -webkit-overflow-scrolling: touch;
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      min-height: 240px; max-height: 360px; padding-right: 4px; margin-bottom: 12px; -webkit-overflow-scrolling: touch;
     }
 
-    .msg {
-      max-width: 90%;
-      padding: 11px 14px;
-      border-radius: 16px;
-      font-size: 14.5px;
-      line-height: 1.55;
-      font-weight: 600;
-      white-space: pre-wrap;
-    }
-    .msg.bot {
-      align-self: flex-start;
-      background: #F1F5F9;
-      color: var(--ink);
-      border-bottom-left-radius: 6px;
-    }
-    .msg.user {
-      align-self: flex-end;
-      background: var(--primary);
-      color: #fff;
-      border-bottom-right-radius: 6px;
-    }
+    .msg { max-width: 90%; padding: 12px 14px; border-radius: 16px; font-size: 14.5px; line-height: 1.6; font-weight: 600; white-space: pre-wrap; }
+    .msg.bot { align-self: flex-start; background: #F4EFE3; color: var(--ink); border-bottom-left-radius: 6px; }
+    .msg.user { align-self: flex-end; background: var(--navy); color: #FFFDF8; border-bottom-right-radius: 6px; }
     .msg-speak {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 6px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--primary-dark);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 5px 10px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--navy);
+      font-size: 12px; font-weight: 800; cursor: pointer;
     }
 
-    .quick-chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
+    .quick-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .quick-chips::-webkit-scrollbar { display: none; }
-
     .chip {
-      flex: 0 0 auto;
-      border: 1.5px solid #BFDBFE;
-      background: #EFF6FF;
-      color: var(--primary-dark);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      flex: 0 0 auto; border: 1px solid #C6D4E3; background: var(--navy-soft); color: var(--navy);
+      border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 38px;
     }
-    .chip:active { background: #DBEAFE; }
+    .chip:active { background: #D7E2ED; }
 
-    .chat-input-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .chat-input-row { display: flex; gap: 8px; align-items: center; }
     .chat-input {
-      flex: 1;
-      border: 2px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 15px;
-      font-weight: 600;
-      min-height: 46px;
-      outline: none;
+      flex: 1; border: 2px solid var(--line); border-radius: 14px; padding: 11px 13px; font-size: 15px;
+      font-weight: 600; min-height: 48px; outline: none; background: var(--card);
     }
-    .chat-input:focus { border-color: var(--primary); }
+    .chat-input:focus { border-color: var(--navy); }
 
     .mic-btn, .send-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      border: none;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      flex-shrink: 0;
+      width: 48px; height: 48px; border-radius: 14px; border: none; cursor: pointer;
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
     }
-    .mic-btn { background: var(--purple-bg); color: #5B21B6; }
-    .mic-btn.listening {
-      background: var(--rose);
-      color: #fff;
-      animation: pulse 1.1s infinite;
-    }
-    .send-btn { background: var(--primary); color: #fff; }
+    .mic-btn { background: var(--navy-soft); color: var(--navy); }
+    .mic-btn.listening { background: var(--terra); color: #FFFDF8; animation: pulse 1.1s infinite; }
+    .send-btn { background: var(--navy); color: #FFFDF8; }
 
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
-      50% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(194, 85, 57, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(194, 85, 57, 0); }
     }
 
-    /* Settings Modal */
+    /* ---------- Modals ---------- */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(34, 32, 30, 0.42);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60;
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
     }
     .modal-backdrop.show { display: flex; }
 
     .modal {
-      background: var(--surface);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 22px;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(34, 32, 30, 0.22);
       max-height: 90dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
+    .modal.wide { max-width: 820px; }
 
-    .modal h2 { margin: 0 0 6px; font-size: 20px; font-weight: 900; }
-    .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; }
+    .modal h2 { margin: 0 0 6px; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
     .field input[type="password"], .field input[type="text"], .field select {
-      width: 100%;
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14.5px;
+      width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; background: var(--card);
     }
     .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      margin-bottom: 10px;
-      font-size: 14px;
-      font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--line);
+      margin-bottom: 10px; font-size: 14px; font-weight: 700;
     }
-    .toggle-row input { width: 20px; height: 20px; accent-color: var(--primary); }
+    .toggle-row input { width: 20px; height: 20px; accent-color: var(--navy); }
 
     .warn-note {
-      background: var(--amber-bg);
-      color: #92400E;
-      border: 1px solid #FCD34D;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      font-weight: 600;
-      margin-bottom: 14px;
+      background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #E4C98E;
+      border-radius: 12px; padding: 11px 13px; font-size: 12.5px; line-height: 1.5; font-weight: 600; margin-bottom: 14px;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      margin-top: 12px;
-    }
-    .applied-filter-bar {
-      display: none;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .applied-filter-bar.show { display: flex; }
-    .sub-pill {
-      border: 1.5px solid var(--line);
-      background: #fff;
-      color: var(--ink-muted);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .sub-pill.active {
-      background: var(--purple);
-      border-color: var(--purple);
-      color: #fff;
-    }
-    .diff-badge {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--amber-bg);
-      color: #92400E;
-    }
-    .diff-badge.hard {
-      background: var(--rose-bg);
-      color: #9F1239;
-    }
-    .answer-row.single {
-      grid-template-columns: 1fr;
-    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+
     .gemini-explain-box {
-      display: none;
-      margin-top: 12px;
-      padding: 13px 15px;
-      border-radius: 15px;
-      background: var(--purple-bg);
-      border: 1.5px solid #C4B5FD;
-      color: #3B0764;
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.6;
-      white-space: pre-wrap;
+      display: none; margin-top: 14px; padding: 14px 15px; border-radius: 15px;
+      background: var(--navy-soft); border: 1px solid #C6D4E3; color: #1E3350;
+      font-size: 14.5px; font-weight: 600; line-height: 1.65; white-space: pre-wrap;
     }
     .gemini-explain-box.show { display: block; }
-    .solution-grid.no-grid {
-      grid-template-columns: 1fr;
-    }
-    .topic-btn.add-custom-btn {
-      background: var(--green-bg);
-      border-color: #6EE7B7;
-      color: #065F46;
-    }
 
-    /* Custom Problem Manager */
-    .inline-eq-inputs {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 8px;
-      align-items: center;
-    }
+    /* ---------- Custom problem manager ---------- */
+    .inline-eq-inputs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
     .inline-eq-inputs input[type="number"] {
-      width: 100%;
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 18px;
-      font-weight: 800;
-      text-align: center;
+      width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      font-size: 18px; font-weight: 800; text-align: center; background: var(--card);
     }
     .field textarea {
-      width: 100%;
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
-      resize: vertical;
-      min-height: 70px;
+      width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px;
+      font-family: inherit; resize: vertical; min-height: 70px; background: var(--card);
     }
-    .custom-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 200px;
-      overflow-y: auto;
-      margin-top: 8px;
-    }
+    .custom-list { display: flex; flex-direction: column; gap: 7px; max-height: 200px; overflow-y: auto; margin-top: 8px; }
     .custom-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--line);
     }
-    .custom-item-text {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--ink);
-      min-width: 0;
-      flex: 1;
+    .custom-item-text { font-size: 14.5px; font-weight: 800; color: var(--ink); min-width: 0; flex: 1; }
+    .custom-item-sub { font-size: 12px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ---------- 📅 학습 기록 (study log) modal ---------- */
+    .log-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .log-head h2 { margin: 0; }
+    .log-section { margin-top: 22px; }
+    .log-section h3 { margin: 0 0 10px; font-size: 16px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .log-section h3 .hint-txt { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+
+    .sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .sum-card {
+      border: 1px solid var(--line); border-radius: 15px; padding: 13px 14px; background: var(--card-soft);
+      display: flex; flex-direction: column; gap: 4px; min-height: 88px;
     }
-    .custom-item-sub {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .sum-card .k { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
+    .sum-card .v { font-size: 25px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .sum-card .v small { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+    .sum-card .sub { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+    .sum-card.today { background: var(--navy-soft); border-color: #C6D4E3; }
+    .sum-card.today .v { color: var(--navy); }
+    .sum-card.goal-done { background: var(--sage-bg); border-color: #BFD9C7; }
+    .sum-card.goal-done .v { color: var(--sage-dark); }
+    .score-band { font-weight: 800; }
+
+    .chart-wrap {
+      border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 8px; background: var(--card-soft);
+      overflow-x: auto;
+    }
+    .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 108px; min-width: 520px; }
+    .chart-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 28px; height: 100%; justify-content: flex-end; }
+    .chart-count { font-size: 11px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .chart-bar { width: 78%; border-radius: 7px 7px 3px 3px; background: #B9C9DB; min-height: 4px; transition: height 0.3s; }
+    .chart-col.done .chart-bar { background: linear-gradient(180deg, var(--amber), var(--sage)); }
+    .chart-col.some .chart-bar { background: #8FA9C4; }
+    .chart-col.today .chart-bar { box-shadow: 0 0 0 2px var(--navy); }
+    .chart-day { font-size: 11px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+
+    .day-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .day-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 11px 13px; border-radius: 14px; border: 1px solid var(--line); background: var(--card);
+      font-size: 13.5px; font-weight: 700;
+    }
+    .day-row.today { border-color: #C6D4E3; background: #FAFBFD; }
+    .day-date { font-weight: 900; color: var(--ink); min-width: 110px; font-variant-numeric: tabular-nums; }
+    .day-meta { color: var(--ink-muted); }
+    .day-score { font-weight: 900; color: var(--navy); }
+    .day-lv { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+    .badge-goal {
+      margin-left: auto; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+      background: var(--sage-bg); color: var(--sage-dark); border: 1px solid #BFD9C7; white-space: nowrap;
+    }
+    .badge-miss { margin-left: auto; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: var(--card-soft); color: var(--ink-muted); border: 1px solid var(--line); white-space: nowrap; }
+    .empty-note { font-size: 13.5px; color: var(--ink-muted); font-weight: 600; padding: 10px 2px; }
+
+    /* Weak-area diagnostics */
+    .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 700px) { .diag-grid { grid-template-columns: 1fr; } }
+    .diag-box { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: var(--card-soft); }
+    .diag-box h4 { margin: 0 0 10px; font-size: 13.5px; font-weight: 800; color: var(--ink-muted); }
+    .diag-row { padding: 9px 10px; border-radius: 12px; margin-bottom: 6px; background: var(--card); border: 1px solid var(--line); }
+    .diag-row.weak { border-color: #E7BDAF; background: var(--terra-bg); }
+    .diag-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; flex-wrap: wrap; }
+    .diag-track { height: 9px; border-radius: 999px; background: #EDE6D6; overflow: hidden; }
+    .diag-fill { height: 100%; border-radius: 999px; background: var(--sage); transition: width 0.4s; }
+    .diag-fill.mid { background: var(--amber); }
+    .diag-fill.low { background: var(--terra); }
+    .diag-sub { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-top: 5px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .weak-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px; background: var(--terra); color: #FFFDF8; white-space: nowrap; }
+    .weak-cta {
+      margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; border: none; border-radius: 11px;
+      background: var(--terra); color: #FFFDF8; font-size: 13px; font-weight: 800; padding: 9px 13px; cursor: pointer; min-height: 42px;
+    }
+    .weak-cta:active { transform: scale(0.98); }
+    .diag-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn-terra {
+      border: none; border-radius: 13px; padding: 12px 16px; font-size: 14px; font-weight: 800; cursor: pointer; min-height: 48px;
+      background: var(--terra); color: #FFFDF8; box-shadow: 0 3px 9px rgba(194, 85, 57, 0.22); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-terra:active { transform: scale(0.98); }
+
+    /* Wrong-answer review list */
+    .wrong-list { display: flex; flex-direction: column; gap: 8px; }
+    .wrong-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 13px; border-radius: 14px; border: 1px solid #E7BDAF; background: var(--terra-bg);
+    }
+    .wrong-main { flex: 1 1 240px; min-width: 0; }
+    .wrong-prompt { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+    .wrong-sub { font-size: 12px; font-weight: 700; color: var(--terra-dark); margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .wrong-count { font-weight: 800; }
+
+    /* Reset area */
+    .reset-zone { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--line-strong); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .danger-btn {
+      border: 1px solid #E7BDAF; background: var(--card); color: var(--terra-dark); border-radius: 12px;
+      padding: 10px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; min-height: 44px;
+    }
+    .danger-btn.armed { background: var(--terra); border-color: var(--terra); color: #FFFDF8; }
+    .reset-status { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+
+    /* Tutor quick button inside study log */
+    .link-btn { border: none; background: none; color: var(--navy); font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: underline; padding: 4px; }
+
+    /* Small screens */
+    @media (max-width: 620px) {
+      .topbar { padding: 12px 14px; }
+      .topic-strip { padding: 10px 14px 0; }
+      .daily-strip { padding: 10px 14px; }
+      .brand-title { font-size: 17px; }
+      .modal { padding: 18px; }
+      .word-problem { font-size: 19px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <a href="./index.html" class="icon-btn" style="text-decoration:none; padding:8px 11px; min-height:40px;" title="과목 선택 첫 화면으로">🏠</a>
+      <a href="./index.html" class="icon-btn" style="padding:8px 11px;" title="과목 선택 첫 화면으로">🏠</a>
       <div class="brand-badge">÷</div>
       <div>
         <div class="brand-title">나눗셈 톡톡 선생님</div>
-        <div class="brand-sub">초등 4학년 · 말로 배우는 나눗셈</div>
+        <div class="brand-sub">초등 4학년 · 단계별 400문제 학습노트</div>
       </div>
     </div>
     <div class="stats-bar">
       <div class="stat-pill stars">⭐ 별 <span id="starCount">0</span></div>
       <div class="stat-pill streak">🔥 연속 <span id="streakCount">0</span></div>
       <div class="stat-pill">✅ <span id="solvedCount">0</span>문제</div>
+      <button class="icon-btn log-btn" id="openStudyLogBtn">📅 학습 기록</button>
       <button class="icon-btn" id="openSettingsBtn">⚙️ 설정</button>
     </div>
   </header>
 
   <nav class="topic-strip" aria-label="나눗셈 유형 선택">
-    <button class="topic-btn active" data-topic="applied">🔥 응용·서술형 (60)</button>
+    <button class="topic-btn active" data-topic="applied" id="appliedTopicBtn">🔥 단계별 응용 (400)</button>
     <button class="topic-btn" data-topic="mix">🎲 섞어서 도전</button>
     <button class="topic-btn" data-topic="tens">① 몇십으로 나누기</button>
     <button class="topic-btn" data-topic="twoByTwo">② 두 자리 ÷ 두 자리</button>
@@ -1031,6 +950,13 @@
     <button class="topic-btn" data-topic="custom" id="customTopicBtn">⭐ 내 문제장 (<span id="customCount">0</span>)</button>
     <button class="topic-btn add-custom-btn" type="button" id="openCustomModalBtn">➕ 문제 추가</button>
   </nav>
+
+  <section class="daily-strip" id="dailyStrip" aria-label="오늘의 목표 20문제">
+    <span class="daily-label">오늘 <b id="todaySolvedNum">0</b> / 20문제</span>
+    <div class="daily-track" id="dailyTrack" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div class="daily-fill" id="dailyFill"></div></div>
+    <span class="daily-msg" id="dailyMessage">오늘의 목표: 20문제</span>
+    <button class="mini-btn" id="openStudyLogBtn2" type="button">📅 기록 보기</button>
+  </section>
 
   <main class="workspace">
     <!-- Left Column -->
@@ -1047,14 +973,13 @@
           </div>
         </div>
 
-        <div class="applied-filter-bar" id="appliedFilterBar">
-          <button type="button" class="sub-pill active" data-sub="all">전체 (60)</button>
-          <button type="button" class="sub-pill" data-sub="roundup">나머지 올림 (10)</button>
-          <button type="button" class="sub-pill" data-sub="rounddown">나머지 버림 (10)</button>
-          <button type="button" class="sub-pill" data-sub="reverse">어떤 수 구하기 (10)</button>
-          <button type="button" class="sub-pill" data-sub="remprop">나머지 성질 (10)</button>
-          <button type="button" class="sub-pill" data-sub="multistep">복합 응용 (10)</button>
-          <button type="button" class="sub-pill" data-sub="basicword">기본 문장제 (10)</button>
+        <div class="level-bar show" id="levelBar" aria-label="단계 선택"></div>
+        <div class="applied-filter-bar" id="appliedFilterBar"></div>
+
+        <div class="next-level-banner" id="nextLevelBanner">
+          <span class="grow" id="nextLevelText"></span>
+          <button type="button" class="btn-sage" id="goNextLevelBtn">다음 단계로 도전하기 →</button>
+          <button type="button" class="mini-btn" id="dismissNextLevelBtn">나중에</button>
         </div>
 
         <div class="problem-stage" id="problemStage"></div>
@@ -1277,6 +1202,17 @@
     </div>
   </div>
 
+  <!-- 📅 학습 기록 Modal -->
+  <div class="modal-backdrop" id="studyLogModal">
+    <div class="modal wide" role="dialog" aria-modal="true" aria-label="학습 기록">
+      <div class="log-head">
+        <h2>📅 학습 기록</h2>
+        <button type="button" class="mini-btn" id="closeStudyLogBtn">닫기</button>
+      </div>
+      <div id="studyLogBody"></div>
+    </div>
+  </div>
+
   <script src="./applied-bank.js"></script>
   <script>
     /* =====================================================================
@@ -1324,6 +1260,1261 @@
       if (cc) cc.textContent = cLen;
       updateTutorModeLabel();
     }
+
+    /* =====================================================================
+       1-b. 단계별 학습 · 하루 20문제 목표 · 날짜별 기록 · 점수 · 취약 진단 · 오답 노트 · 쌍둥이 문제
+    ===================================================================== */
+    const GOAL_PER_DAY = 20;
+    const DAILY_KEY = "najeong_math_daily_log_v1";
+    const SOLVED_KEY = "najeong_math_solved_v1";
+    const LEVEL_KEY = "najeong_math_level_v1";
+    const WEAK_KEY = "najeong_math_weak_stats_v1";
+    const WRONG_KEY = "najeong_math_wrong_list_v1";
+    const LEVEL_LABELS = { 1: "초급", 2: "중급", 3: "응용", 4: "심화" };
+    const CAT_META = [
+      { key: "roundup", label: "나머지 올림" },
+      { key: "rounddown", label: "나머지 버림" },
+      { key: "reverse", label: "어떤 수 구하기" },
+      { key: "remprop", label: "나머지 성질" },
+      { key: "multistep", label: "복합 응용" },
+      { key: "basicword", label: "기본 문장제" },
+    ];
+
+    let currentLevel = "1";      // "1" ~ "4" | "all"
+    let twinMode = false;        // 🔁 취약 유형 계속 풀기 (무한 생성) 모드
+    let twinTargetCat = null;
+    let twinTargetLevel = null;
+    let bannerDismissedFor = null;
+    let resetArmed = false;
+    let currentAppliedPos = { idx: 0, total: 0 };
+    let lastPickedAppliedId = null;
+    try {
+      const savedLevel = localStorage.getItem(LEVEL_KEY);
+      if (savedLevel === "all" || ["1", "2", "3", "4"].indexOf(String(savedLevel)) >= 0) currentLevel = String(savedLevel);
+    } catch (e) {}
+
+    function loadStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null || raw === undefined) return fallback;
+        const v = JSON.parse(raw);
+        return v === null || v === undefined ? fallback : v;
+      } catch (e) { return fallback; }
+    }
+    function saveStore(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function dateKeyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+    function todayKey() { return dateKeyOf(new Date()); }
+    function dateKeyDaysAgo(n) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return dateKeyOf(d); }
+    function weekdayKo(key) {
+      const parts = key.split("-").map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return "일월화수목금토".charAt(d.getDay());
+    }
+    function persistLevel() {
+      try { localStorage.setItem(LEVEL_KEY, currentLevel); } catch (e) {}
+    }
+    function getBank() { return Array.isArray(window.APPLIED_DIVISION_BANK) ? window.APPLIED_DIVISION_BANK : []; }
+
+    /* ---------- 필터(단계·유형) UI ---------- */
+    function syncFilterUI() {
+      const bank = getBank();
+      const appBtn = document.getElementById("appliedTopicBtn");
+      if (appBtn) appBtn.textContent = "🔥 단계별 응용 (" + bank.length + ")";
+      const bar = document.getElementById("levelBar");
+      if (bar) {
+        const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        bank.forEach((it) => { if (counts[it.level] !== undefined) counts[it.level]++; });
+        const defs = [["1", "1단계", "초급"], ["2", "2단계", "중급"], ["3", "3단계", "응용"], ["4", "4단계", "심화"]];
+        let html = "";
+        for (const d of defs) {
+          html += '<button type="button" class="level-pill' + (currentLevel === d[0] ? " active" : "") + '" data-level="' + d[0] + '">' + d[1] + " " + d[2] + ' <span class="lv-count">(' + counts[Number(d[0])] + ")</span></button>";
+        }
+        html += '<button type="button" class="level-pill' + (currentLevel === "all" ? " active" : "") + '" data-level="all">전체 <span class="lv-count">(' + bank.length + ")</span></button>";
+        bar.innerHTML = html;
+      }
+      const fbar = document.getElementById("appliedFilterBar");
+      if (fbar) {
+        const scoped = currentLevel === "all" ? bank : bank.filter((it) => String(it.level) === String(currentLevel));
+        const catCounts = {};
+        scoped.forEach((it) => { catCounts[it.category] = (catCounts[it.category] || 0) + 1; });
+        let fhtml = '<button type="button" class="sub-pill' + (appliedSub === "all" ? " active" : "") + '" data-sub="all">전체 (' + scoped.length + ")</button>";
+        for (const c of CAT_META) {
+          fhtml += '<button type="button" class="sub-pill' + (appliedSub === c.key ? " active" : "") + '" data-sub="' + c.key + '">' + c.label + " (" + (catCounts[c.key] || 0) + ")</button>";
+        }
+        fbar.innerHTML = fhtml;
+      }
+    }
+
+    function setLevel(v) {
+      currentLevel = (v === "all" || ["1", "2", "3", "4"].indexOf(String(v)) >= 0) ? String(v) : "1";
+      persistLevel();
+      twinMode = false;
+      appliedCursor = 0;
+      bannerDismissedFor = null;
+      syncFilterUI();
+      setActiveTopicButton("applied");
+      startNewProblem("applied");
+    }
+    function setSub(cat) {
+      appliedSub = cat || "all";
+      twinMode = false;
+      appliedCursor = 0;
+      syncFilterUI();
+      startNewProblem("applied");
+    }
+
+    /* ---------- 다음 문제 고르기: 안 푼 문제 우선 → 다 풀면 쌍둥이 문제 자동 생성 ---------- */
+    function pickRandomCat() {
+      return CAT_META[Math.floor(Math.random() * CAT_META.length)].key;
+    }
+    function weakestCategoryKey() {
+      const weak = loadStore(WEAK_KEY, { byCat: {}, byLevel: {} });
+      const byCat = weak.byCat || {};
+      let best = null;
+      for (const c of CAT_META) {
+        const s = byCat[c.key];
+        if (!s || !s.solved) continue;
+        const acc = s.correct / s.solved;
+        if (!best || acc < best.acc || (acc === best.acc && (s.solved - s.correct) > best.wrong)) {
+          best = { cat: c.key, acc: acc, wrong: s.solved - s.correct };
+        }
+      }
+      if (!best || best.acc >= 1) return null;
+      return best.cat;
+    }
+    function weakestLevelNumber() {
+      const weak = loadStore(WEAK_KEY, { byCat: {}, byLevel: {} });
+      const byLevel = weak.byLevel || {};
+      let best = null;
+      for (const L of ["1", "2", "3", "4"]) {
+        const s = byLevel[L];
+        if (!s || !s.solved) continue;
+        const acc = s.correct / s.solved;
+        if (!best || acc < best.acc || (acc === best.acc && (s.solved - s.correct) > best.wrong)) {
+          best = { lv: Number(L), acc: acc, wrong: s.solved - s.correct };
+        }
+      }
+      if (!best || best.acc >= 1) return null;
+      return best.lv;
+    }
+
+    function pickNextApplied() {
+      const bank = getBank();
+      if (bank.length === 0) return null;
+      if (twinMode) {
+        const cat = appliedSub !== "all" ? appliedSub : (twinTargetCat || weakestCategoryKey() || pickRandomCat());
+        const lvl = currentLevel !== "all" ? Number(currentLevel) : (twinTargetLevel || weakestLevelNumber() || randInt(1, 4));
+        const raw = TwinFactory.generate(cat, lvl);
+        const list = getFilteredApplied();
+        currentAppliedPos = { idx: 0, total: list.length };
+        return makeAppliedProblemObject(raw);
+      }
+      const list = getFilteredApplied();
+      const solvedMap = loadStore(SOLVED_KEY, {});
+      const unsolved = list.filter((it) => !solvedMap[it.id]);
+      if (unsolved.length > 0) {
+        // 안 푼 문제를 순서대로: 방금 낸 문제의 바로 다음 안 푼 문제
+        let pos = unsolved.findIndex((it) => it.id === lastPickedAppliedId);
+        let item;
+        if (pos >= 0) item = unsolved[(pos + 1) % unsolved.length];
+        else item = unsolved[0];
+        lastPickedAppliedId = item.id;
+        appliedCursor = (appliedCursor + 1) % 100000;
+        currentAppliedPos = { idx: list.findIndex((it) => it.id === item.id) + 1, total: list.length };
+        return makeAppliedProblemObject(item);
+      }
+      if (list.length > 0) {
+        // 이 단계·유형을 모두 풀었어요 → 새로운 쌍둥이 문제를 자동으로 만들어 계속 연습!
+        const cat = appliedSub !== "all" ? appliedSub : (weakestCategoryKey() || pickRandomCat());
+        const lvl = currentLevel !== "all" ? Number(currentLevel) : randInt(1, 4);
+        const raw = TwinFactory.generate(cat, lvl);
+        currentAppliedPos = { idx: list.length, total: list.length };
+        return makeAppliedProblemObject(raw);
+      }
+      return null;
+    }
+
+    /* 무한 보강 모드: 지정한 유형·단계의 쌍둥이 문제를 계속 생성 */
+    function startWeakPractice(cat, level) {
+      twinTargetCat = cat || null;
+      twinTargetLevel = level ? Number(level) : null;
+      if (cat) appliedSub = cat;
+      if (level) currentLevel = String(level);
+      if (currentLevel !== "all" && ["1", "2", "3", "4"].indexOf(currentLevel) < 0) currentLevel = "1";
+      persistLevel();
+      twinMode = true;
+      appliedCursor = 0;
+      bannerDismissedFor = null;
+      closeStudyLog();
+      setActiveTopicButton("applied");
+      syncFilterUI();
+      startNewProblem("applied");
+    }
+
+    /* ---------- 학습 기록(attempt) 저장 ---------- */
+    function recordLearning(correct) {
+      const p = currentProblem;
+      if (!p) return;
+      const today = todayKey();
+      const log = loadStore(DAILY_KEY, {});
+      const day = log[today] || { solved: 0, correct: 0, byLevel: {}, byCat: {} };
+      if (!day.byLevel) day.byLevel = {};
+      if (!day.byCat) day.byCat = {};
+      const weak = loadStore(WEAK_KEY, { byCat: {}, byLevel: {} });
+      if (!weak.byCat) weak.byCat = {};
+      if (!weak.byLevel) weak.byLevel = {};
+      const isApplied = !!p.isApplied && !!p.category;
+      const cat = p.category;
+      const lvl = p.level ? String(p.level) : null;
+      const firstSolve = !p.__countedSolved;
+      const firstCorrect = correct && !p.__countedCorrect;
+
+      if (firstSolve) {
+        p.__countedSolved = true;
+        day.solved = (day.solved || 0) + 1;
+        if (isApplied) {
+          day.byCat[cat] = day.byCat[cat] || { solved: 0, correct: 0 };
+          day.byCat[cat].solved = (day.byCat[cat].solved || 0) + 1;
+          weak.byCat[cat] = weak.byCat[cat] || { solved: 0, correct: 0 };
+          weak.byCat[cat].solved = (weak.byCat[cat].solved || 0) + 1;
+          if (lvl) {
+            day.byLevel[lvl] = day.byLevel[lvl] || { solved: 0, correct: 0 };
+            day.byLevel[lvl].solved = (day.byLevel[lvl].solved || 0) + 1;
+            weak.byLevel[lvl] = weak.byLevel[lvl] || { solved: 0, correct: 0 };
+            weak.byLevel[lvl].solved = (weak.byLevel[lvl].solved || 0) + 1;
+          }
+        }
+      }
+      if (firstCorrect) {
+        p.__countedCorrect = true;
+        day.correct = (day.correct || 0) + 1;
+        if (isApplied) {
+          day.byCat[cat].correct = (day.byCat[cat].correct || 0) + 1;
+          weak.byCat[cat].correct = (weak.byCat[cat].correct || 0) + 1;
+          if (lvl) {
+            day.byLevel[lvl].correct = (day.byLevel[lvl].correct || 0) + 1;
+            weak.byLevel[lvl].correct = (weak.byLevel[lvl].correct || 0) + 1;
+          }
+        }
+      }
+      log[today] = day;
+      saveStore(DAILY_KEY, log);
+
+      // 푼 문제 ID (은행 문제만) → 같은 단계에서 안 푼 문제를 먼저 내주기 위해
+      if (isApplied && /^\d+$/.test(String(p.id))) {
+        const solvedMap = loadStore(SOLVED_KEY, {});
+        const rec = solvedMap[p.id] || { correct: false, attempts: 0 };
+        if (firstSolve) rec.attempts = (rec.attempts || 0) + 1;
+        if (correct) rec.correct = true;
+        rec.lastAt = today;
+        solvedMap[p.id] = rec;
+        saveStore(SOLVED_KEY, solvedMap);
+      }
+
+      // 오답 노트
+      const wrongs = loadStore(WRONG_KEY, []);
+      const list = Array.isArray(wrongs) ? wrongs : [];
+      if (!correct) {
+        if (!p.__wrongLogged) {
+          p.__wrongLogged = true;
+          let entry = list.find((w) => String(w.id) === String(p.id));
+          if (!entry) {
+            entry = {
+              id: p.id,
+              prompt: (p.wordText || (p.a + " ÷ " + p.b)),
+              date: today,
+              category: p.category || null,
+              categoryLabel: p.categoryLabel || "",
+              level: p.level || null,
+              wrongCount: 0,
+              twin: !!p.twin,
+            };
+            list.unshift(entry);
+          }
+          entry.wrongCount = (entry.wrongCount || 0) + 1;
+          entry.date = today;
+          entry.lastAt = today;
+          entry.prompt = (p.wordText || entry.prompt);
+        }
+      } else {
+        const idx = list.findIndex((w) => String(w.id) === String(p.id));
+        if (idx >= 0) list.splice(idx, 1);
+      }
+      saveStore(WRONG_KEY, list.slice(0, 200));
+      saveStore(WEAK_KEY, weak);
+
+      renderDailyStrip();
+      updateNextLevelBanner();
+    }
+
+    /* ---------- 하루 20문제 진행 막대 ---------- */
+    function renderDailyStrip() {
+      const numEl = document.getElementById("todaySolvedNum");
+      if (!numEl) return;
+      const log = loadStore(DAILY_KEY, {});
+      const today = log[todayKey()] || { solved: 0, correct: 0 };
+      const solved = today.solved || 0;
+      const pct = Math.min(100, Math.round((solved / GOAL_PER_DAY) * 100));
+      numEl.textContent = String(solved);
+      const fill = document.getElementById("dailyFill");
+      if (fill) fill.style.width = pct + "%";
+      const track = document.getElementById("dailyTrack");
+      if (track) track.setAttribute("aria-valuenow", String(Math.min(GOAL_PER_DAY, solved)));
+      const strip = document.getElementById("dailyStrip");
+      const done = solved >= GOAL_PER_DAY;
+      if (strip) strip.classList.toggle("done", done);
+      const msg = document.getElementById("dailyMessage");
+      if (msg) {
+        if (done) msg.textContent = "🎉 오늘 목표 20문제 달성!";
+        else if (solved > 0) msg.textContent = (GOAL_PER_DAY - solved) + "문제 더 풀면 오늘 목표 달성!";
+        else msg.textContent = "오늘의 목표: 20문제";
+      }
+    }
+
+    /* ---------- 다음 단계 도전 배너 ---------- */
+    function updateNextLevelBanner() {
+      const banner = document.getElementById("nextLevelBanner");
+      if (!banner) return;
+      if (currentTopic !== "applied" || currentLevel === "all" || twinMode) { banner.classList.remove("show"); return; }
+      const L = Number(currentLevel);
+      if (!(L >= 1 && L <= 3)) { banner.classList.remove("show"); return; }
+      if (bannerDismissedFor === currentLevel) { banner.classList.remove("show"); return; }
+      const items = getBank().filter((it) => it.level === L);
+      const solvedMap = loadStore(SOLVED_KEY, {});
+      const solvedIn = items.filter((it) => solvedMap[it.id]);
+      const correctIn = solvedIn.filter((it) => solvedMap[it.id] && solvedMap[it.id].correct);
+      const acc = solvedIn.length ? correctIn.length / solvedIn.length : 0;
+      const allDone = items.length > 0 && solvedIn.length >= items.length;
+      const ready = allDone || (solvedIn.length >= 10 && acc >= 0.7);
+      if (!ready) { banner.classList.remove("show"); return; }
+      const txt = document.getElementById("nextLevelText");
+      if (txt) {
+        txt.textContent = allDone
+          ? "🎉 " + L + "단계 " + LEVEL_LABELS[L] + " 문제를 모두 풀었어요! 이제 " + (L + 1) + "단계 " + LEVEL_LABELS[L + 1] + "에 도전해 볼까요?"
+          : "👏 " + L + "단계에서 " + solvedIn.length + "문제를 풀었어요! (정답률 " + Math.round(acc * 100) + "%) 다음 단계에 도전해 볼까요?";
+      }
+      const btn = document.getElementById("goNextLevelBtn");
+      if (btn) btn.textContent = (L + 1) + "단계 " + LEVEL_LABELS[L + 1] + "로 도전하기 →";
+      banner.classList.add("show");
+    }
+
+    /* ---------- 📅 학습 기록 모달 ---------- */
+    function openStudyLog() {
+      resetArmed = false;
+      renderStudyLog();
+      const m = document.getElementById("studyLogModal");
+      if (m) m.classList.add("show");
+    }
+    function closeStudyLog() {
+      const m = document.getElementById("studyLogModal");
+      if (m) m.classList.remove("show");
+    }
+    function pctOf(s) { return s && s.solved ? Math.round((s.correct / s.solved) * 100) : null; }
+    function scoreClass(p) { return p === null ? "" : p >= 90 ? "" : p >= 70 ? "mid" : "low"; }
+
+    function renderStudyLog() {
+      const body = document.getElementById("studyLogBody");
+      if (!body) return;
+      const today = todayKey();
+      const log = loadStore(DAILY_KEY, {});
+      const weak = loadStore(WEAK_KEY, { byCat: {}, byLevel: {} });
+      const wrongs = loadStore(WRONG_KEY, []);
+      const todayLog = log[today] || { solved: 0, correct: 0 };
+      const dates = Object.keys(log).sort();
+      let totalSolved = 0, totalCorrect = 0, goalDays = 0;
+      for (const d of dates) {
+        totalSolved += log[d].solved || 0;
+        totalCorrect += log[d].correct || 0;
+        if ((log[d].solved || 0) >= GOAL_PER_DAY) goalDays++;
+      }
+      const overallPct = totalSolved ? Math.round((totalCorrect / totalSolved) * 100) : null;
+      const todayPct = todayLog.solved ? Math.round((todayLog.correct / todayLog.solved) * 100) : null;
+      const todayDone = (todayLog.solved || 0) >= GOAL_PER_DAY;
+
+      let html = "";
+
+      /* 1. 오늘 + 누적 요약 */
+      html += '<div class="sum-grid">';
+      html += '<div class="sum-card today' + (todayDone ? " goal-done" : "") + '"><span class="k">오늘 푼 문제</span><span class="v">' + (todayLog.solved || 0) + '<small> / ' + GOAL_PER_DAY + '문제</small></span><span class="sub">' + (todayDone ? "🎉 오늘 목표 달성!" : (todayLog.solved ? (GOAL_PER_DAY - todayLog.solved) + "문제 더 풀면 달성" : "아직 오늘 기록이 없어요")) + "</span></div>";
+      html += '<div class="sum-card today' + (todayDone ? " goal-done" : "") + '"><span class="k">오늘 점수</span><span class="v">' + (todayPct === null ? "-" : todayPct + "점") + '</span><span class="sub">' + (todayLog.solved ? "정답 " + todayLog.correct + " / " + todayLog.solved + "문제" : "문제를 풀면 점수가 나와요") + "</span></div>";
+      html += '<div class="sum-card"><span class="k">총 누적 문제</span><span class="v">' + totalSolved + '<small>문제</small></span><span class="sub">기록된 날 ' + dates.length + '일</span></div>';
+      html += '<div class="sum-card"><span class="k">전체 정답률 · 점수</span><span class="v">' + (overallPct === null ? "-" : overallPct + "점") + '</span><span class="sub">' + (totalSolved ? "정답 " + totalCorrect + " / " + totalSolved + "문제 (" + overallPct + "%)" : "아직 기록 없음") + "</span></div>";
+      html += '<div class="sum-card"><span class="k">20문제 달성 일수</span><span class="v">' + goalDays + '<small>일</small></span><span class="sub">하루 20문제 이상 푼 날</span></div>';
+      html += "</div>";
+
+      /* 2. 날짜별 학습 기록 (최근 14일) */
+      const days14 = [];
+      for (let i = 13; i >= 0; i--) days14.push(dateKeyDaysAgo(i));
+      html += '<div class="log-section"><h3>🗓️ 날짜별 학습 기록 <span class="hint-txt">최근 14일 · 날짜 · 문제 수 · 점수 · 단계 분포</span></h3>';
+      html += '<div class="chart-wrap"><div class="chart-bars">';
+      for (const d of days14) {
+        const rec = log[d] || { solved: 0, correct: 0 };
+        const s = rec.solved || 0;
+        const h = Math.max(4, Math.min(100, Math.round((s / GOAL_PER_DAY) * 100)));
+        const cls = s >= GOAL_PER_DAY ? "done" : s > 0 ? "some" : "";
+        const isToday = d === today;
+        html += '<div class="chart-col ' + cls + (isToday ? " today" : "") + '" title="' + d + ' · ' + s + '문제">';
+        html += '<span class="chart-count">' + (s > 0 ? s : "") + "</span>";
+        html += '<div class="chart-bar" style="height:' + (s > 0 ? h : 3) + '%; opacity:' + (s > 0 ? 1 : 0.35) + '"></div>';
+        html += '<span class="chart-day">' + Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) + "</span>";
+        html += "</div>";
+      }
+      html += "</div></div>";
+
+      const rowsDays = days14.filter((d) => log[d] && (log[d].solved || 0) > 0).reverse();
+      html += '<div class="day-list">';
+      if (rowsDays.length === 0) {
+        html += '<div class="empty-note">아직 학습 기록이 없어요. 문제를 풀고 "정답 확인"을 누르면 날짜별로 차곡차곡 쌓여요!</div>';
+      } else {
+        for (const d of rowsDays) {
+          const rec = log[d];
+          const s = rec.solved || 0, c = rec.correct || 0;
+          const pct = s ? Math.round((c / s) * 100) : null;
+          const lvParts = [];
+          for (const L of ["1", "2", "3", "4"]) {
+            const ls = rec.byLevel && rec.byLevel[L];
+            if (ls && ls.solved) lvParts.push(L + "단계 " + LEVEL_LABELS[L] + " " + ls.solved);
+          }
+          html += '<div class="day-row' + (d === today ? " today" : "") + '">';
+          html += '<span class="day-date">' + d + " (" + weekdayKo(d) + ")" + (d === today ? " · 오늘" : "") + "</span>";
+          html += '<span class="day-meta">' + s + "/" + GOAL_PER_DAY + "문제</span>";
+          html += '<span class="day-score">' + pct + "점</span>";
+          html += '<span class="day-meta">정답 ' + c + " · 오답 " + (s - c) + "</span>";
+          html += '<span class="day-lv">' + (lvParts.length ? lvParts.join(" · ") : "자유 주제") + "</span>";
+          html += s >= GOAL_PER_DAY ? '<span class="badge-goal">✅ 목표 달성</span>' : '<span class="badge-miss">' + (GOAL_PER_DAY - s) + "문제 부족</span>";
+          html += "</div>";
+        }
+      }
+      html += "</div></div>";
+
+      /* 3. 취약 유형 진단 */
+      const byCat = weak.byCat || {}, byLevel = weak.byLevel || {};
+      let weakCat = null, weakLv = null;
+      for (const c of CAT_META) {
+        const st = byCat[c.key];
+        if (!st || !st.solved) continue;
+        const acc = st.correct / st.solved;
+        if (!weakCat || acc < weakCat.acc || (acc === weakCat.acc && (st.solved - st.correct) > weakCat.wrong)) {
+          weakCat = { key: c.key, label: c.label, acc: acc, wrong: st.solved - st.correct, solved: st.solved, correct: st.correct };
+        }
+      }
+      for (const L of ["1", "2", "3", "4"]) {
+        const st = byLevel[L];
+        if (!st || !st.solved) continue;
+        const acc = st.correct / st.solved;
+        if (!weakLv || acc < weakLv.acc || (acc === weakLv.acc && (st.solved - st.correct) > weakLv.wrong)) {
+          weakLv = { key: L, label: L + "단계 " + LEVEL_LABELS[L], acc: acc, wrong: st.solved - st.correct, solved: st.solved, correct: st.correct };
+        }
+      }
+      const hasProblem = (weakCat && weakCat.acc < 1) || (weakLv && weakLv.acc < 1);
+      html += '<div class="log-section"><h3>📊 취약 유형 진단 <span class="hint-txt">유형별·단계별 정답률과 100점 환산 점수</span></h3>';
+      html += '<div class="diag-grid">';
+
+      // 유형별
+      html += '<div class="diag-box"><h4>유형별 (6가지)</h4>';
+      let anyCat = false;
+      for (const c of CAT_META) {
+        const st = byCat[c.key] || { solved: 0, correct: 0 };
+        if (!st.solved) {
+          html += '<div class="diag-row"><div class="diag-top"><span>' + c.label + '</span><span class="day-meta">기록 없음</span></div><div class="diag-track"><div class="diag-fill" style="width:0%"></div></div></div>';
+          continue;
+        }
+        anyCat = true;
+        const acc = Math.round((st.correct / st.solved) * 100);
+        const isWeak = weakCat && weakCat.key === c.key && weakCat.acc < 1;
+        html += '<div class="diag-row' + (isWeak ? " weak" : "") + '">';
+        html += '<div class="diag-top"><span>' + c.label + (isWeak ? ' <span class="weak-tag">⚠️ 집중 연습 추천</span>' : "") + "</span><span>" + acc + "점</span></div>";
+        html += '<div class="diag-track"><div class="diag-fill ' + scoreClass(acc) + '" style="width:' + acc + '%"></div></div>';
+        html += '<div class="diag-sub"><span>정답 ' + st.correct + " / " + st.solved + "문제 · 오답 " + (st.solved - st.correct) + "개</span></div>";
+        if (isWeak) {
+          html += '<button type="button" class="weak-cta" data-act="practice" data-cat="' + c.key + '" data-level="' + (currentLevel === "all" ? (weakLv ? weakLv.key : "1") : currentLevel) + '">이 유형 바로 풀기 →</button>';
+        }
+        html += "</div>";
+      }
+      if (!anyCat) html += '<div class="empty-note">응용 문제를 풀면 유형별 정답률이 여기에 쌓여요.</div>';
+      html += "</div>";
+
+      // 단계별
+      html += '<div class="diag-box"><h4>단계별 (1~4단계)</h4>';
+      let anyLv = false;
+      for (const L of ["1", "2", "3", "4"]) {
+        const st = byLevel[L] || { solved: 0, correct: 0 };
+        if (!st.solved) {
+          html += '<div class="diag-row"><div class="diag-top"><span>' + L + "단계 " + LEVEL_LABELS[L] + '</span><span class="day-meta">기록 없음</span></div><div class="diag-track"><div class="diag-fill" style="width:0%"></div></div></div>';
+          continue;
+        }
+        anyLv = true;
+        const acc = Math.round((st.correct / st.solved) * 100);
+        const isWeak = weakLv && weakLv.key === L && weakLv.acc < 1;
+        html += '<div class="diag-row' + (isWeak ? " weak" : "") + '">';
+        html += '<div class="diag-top"><span>' + L + "단계 " + LEVEL_LABELS[L] + (isWeak ? ' <span class="weak-tag">⚠️ 집중 연습 추천</span>' : "") + "</span><span>" + acc + "점</span></div>";
+        html += '<div class="diag-track"><div class="diag-fill ' + scoreClass(acc) + '" style="width:' + acc + '%"></div></div>';
+        html += '<div class="diag-sub"><span>정답 ' + st.correct + " / " + st.solved + "문제 · 오답 " + (st.solved - st.correct) + "개</span></div>";
+        if (isWeak) {
+          html += '<button type="button" class="weak-cta" data-act="practice" data-cat="' + (appliedSub !== "all" ? appliedSub : (weakCat ? weakCat.key : "all")) + '" data-level="' + L + '">이 단계 바로 풀기 →</button>';
+        }
+        html += "</div>";
+      }
+      if (!anyLv) html += '<div class="empty-note">단계별 문제를 풀면 단계별 정답률이 여기에 쌓여요.</div>';
+      html += "</div>";
+      html += "</div>";
+
+      html += '<div class="diag-actions">';
+      if (hasProblem) {
+        const tCat = weakCat && weakCat.acc < 1 ? weakCat.key : null;
+        const tLv = weakLv && weakLv.acc < 1 ? weakLv.key : null;
+        html += '<button type="button" class="btn-terra" data-act="twin" data-cat="' + (tCat || "all") + '" data-level="' + (tLv || (currentLevel !== "all" ? currentLevel : "1")) + '">🔁 취약 유형 계속 풀기 (무한 생성)</button>';
+      } else {
+        html += '<button type="button" class="btn-terra" data-act="twin" data-cat="' + (weakCat ? weakCat.key : (appliedSub !== "all" ? appliedSub : "all")) + '" data-level="' + (weakLv ? weakLv.key : (currentLevel !== "all" ? currentLevel : "1")) + '">🔁 취약 유형 계속 풀기 (무한 생성)</button>';
+      }
+      html += '<span class="reset-status">' + (hasProblem ? "가장 약한 유형·단계로 새 문제를 계속 만들어 드려요. 맞히면 취약 표시가 사라져요!" : "아직 약한 유형이 없어요. 원하는 유형·단계로 계속 연습할 수 있어요!") + "</span>";
+      html += "</div></div>";
+
+      /* 4. 오답 노트 */
+      html += '<div class="log-section"><h3>📕 오답 노트 <span class="hint-txt">틀린 문제를 다시 풀고 맞히면 목록에서 사라져요</span></h3>';
+      if (!Array.isArray(wrongs) || wrongs.length === 0) {
+        html += '<div class="empty-note">틀린 문제가 없어요! 멋져요 🎉</div>';
+      } else {
+        html += '<div class="wrong-list">';
+        for (const w of wrongs) {
+          const label = w.categoryLabel || (w.category ? (CAT_META.find((c) => c.key === w.category) || {}).label || "" : "기본 문제");
+          const lvTxt = w.level ? w.level + "단계 " + (LEVEL_LABELS[w.level] || "") : "";
+          const snippet = String(w.prompt || "").length > 70 ? String(w.prompt).slice(0, 70) + "…" : String(w.prompt || "");
+          html += '<div class="wrong-item"><div class="wrong-main">';
+          html += '<div class="wrong-prompt">' + escapeHtml(snippet) + "</div>";
+          html += '<div class="wrong-sub"><span>' + escapeHtml(label) + (lvTxt ? " · " + lvTxt : "") + "</span><span>" + (w.date || w.lastAt || "") + " · <span class=\"wrong-count\">✗ " + (w.wrongCount || 1) + "번 틀림</span></span></div>";
+          html += '</div><button type="button" class="mini-btn" data-act="retry" data-id="' + escapeHtml(String(w.id)) + '">다시 풀기</button></div>';
+        }
+        html += "</div>";
+      }
+      html += "</div>";
+
+      /* 5. 기록 지우기 (두 번 눌러 확인) */
+      html += '<div class="reset-zone">';
+      html += '<button type="button" class="danger-btn' + (resetArmed ? " armed" : "") + '" data-act="reset">' + (resetArmed ? "정말 지우려면 한 번 더 누르세요!" : "학습 기록 전체 지우기") + "</button>";
+      html += '<span class="reset-status">' + (resetArmed ? "한 번 더 누르면 날짜별 기록·점수·오답 노트가 모두 지워져요." : "날짜별 기록, 점수, 취약 진단, 오답 노트를 지웁니다. (별·연속 기록은 그대로)") + "</span>";
+      html += "</div>";
+
+      body.innerHTML = html;
+    }
+
+    function resetLearningData() {
+      saveStore(DAILY_KEY, {});
+      saveStore(SOLVED_KEY, {});
+      saveStore(WEAK_KEY, { byCat: {}, byLevel: {} });
+      saveStore(WRONG_KEY, []);
+      resetArmed = false;
+      renderDailyStrip();
+      updateNextLevelBanner();
+      renderStudyLog();
+      const st = document.querySelector("#studyLogBody .reset-status");
+      if (st) st.textContent = "학습 기록을 모두 지웠어요. 오늘부터 새로 쌓아 볼까요?";
+    }
+
+    function solveWrongItem(id) {
+      const bank = getBank();
+      const raw = bank.find((it) => String(it.id) === String(id));
+      if (raw) {
+        startSpecificApplied(raw);
+        return;
+      }
+      const list = loadStore(WRONG_KEY, []);
+      const entry = (Array.isArray(list) ? list : []).find((w) => String(w.id) === String(id));
+      const cat = entry && entry.category ? entry.category : (appliedSub !== "all" ? appliedSub : "basicword");
+      const lvl = entry && entry.level ? entry.level : (currentLevel !== "all" ? Number(currentLevel) : 1);
+      startWeakPractice(cat, lvl);
+    }
+
+    function bindStudyLogUI() {
+      const lvlBar = document.getElementById("levelBar");
+      if (lvlBar) {
+        lvlBar.addEventListener("click", (e) => {
+          const btn = e.target.closest(".level-pill");
+          if (!btn) return;
+          setLevel(btn.dataset.level);
+        });
+      }
+      const fbar = document.getElementById("appliedFilterBar");
+      if (fbar) {
+        fbar.addEventListener("click", (e) => {
+          const btn = e.target.closest(".sub-pill");
+          if (!btn) return;
+          setSub(btn.dataset.sub);
+        });
+      }
+      const openBtn = document.getElementById("openStudyLogBtn");
+      if (openBtn) openBtn.addEventListener("click", openStudyLog);
+      const openBtn2 = document.getElementById("openStudyLogBtn2");
+      if (openBtn2) openBtn2.addEventListener("click", openStudyLog);
+      const closeBtn = document.getElementById("closeStudyLogBtn");
+      if (closeBtn) closeBtn.addEventListener("click", closeStudyLog);
+      const modalEl = document.getElementById("studyLogModal");
+      if (modalEl) modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeStudyLog(); });
+      const bodyEl = document.getElementById("studyLogBody");
+      if (bodyEl) {
+        bodyEl.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-act]");
+          if (!btn) return;
+          const act = btn.dataset.act;
+          if (act === "practice") {
+            const cat = btn.dataset.cat && btn.dataset.cat !== "all" ? btn.dataset.cat : (appliedSub !== "all" ? appliedSub : null);
+            const lvl = btn.dataset.level && btn.dataset.level !== "all" ? btn.dataset.level : (currentLevel !== "all" ? currentLevel : "1");
+            if (cat) appliedSub = cat;
+            currentLevel = String(lvl);
+            persistLevel();
+            twinMode = false;
+            appliedCursor = 0;
+            bannerDismissedFor = null;
+            closeStudyLog();
+            setActiveTopicButton("applied");
+            syncFilterUI();
+            startNewProblem("applied");
+          } else if (act === "twin") {
+            const cat = btn.dataset.cat && btn.dataset.cat !== "all" ? btn.dataset.cat : null;
+            const lvl = btn.dataset.level && btn.dataset.level !== "all" ? btn.dataset.level : null;
+            startWeakPractice(cat, lvl);
+          } else if (act === "retry") {
+            closeStudyLog();
+            solveWrongItem(btn.dataset.id);
+          } else if (act === "reset") {
+            if (!resetArmed) {
+              resetArmed = true;
+              renderStudyLog();
+            } else {
+              resetLearningData();
+            }
+          }
+        });
+      }
+      const nextBtn = document.getElementById("goNextLevelBtn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          const L = Number(currentLevel);
+          if (L >= 1 && L < 4) setLevel(String(L + 1));
+        });
+      }
+      const dismissBtn = document.getElementById("dismissNextLevelBtn");
+      if (dismissBtn) {
+        dismissBtn.addEventListener("click", () => {
+          bannerDismissedFor = currentLevel;
+          updateNextLevelBanner();
+        });
+      }
+    }
+
+
+/* ===== TWIN-GEN:BEGIN ===== */
+/* 취약 유형 무한 보강 생성기: 은행에 없는 새 숫자·새 상황의 쌍둥이 문제를 즉석에서 만든다.
+   모든 식은 divisor × q + r === dividend, 0 ≤ r < divisor 를 만족하도록 구성한다. */
+var TwinFactory = (function () {
+  var CATLABEL = { roundup: "나머지 올림", rounddown: "나머지 버림", reverse: "어떤 수 구하기", remprop: "나머지 성질", multistep: "복합 응용", basicword: "기본 문장제" };
+  var LVLABEL = { 1: "초급", 2: "중급", 3: "응용", 4: "심화" };
+  var seq = 0;
+  var recent = [];
+
+  function ri(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function batchim(num) { var last = Math.abs(Math.floor(Number(num))) % 10; return [0, 1, 3, 6, 7, 8].indexOf(last) >= 0; }
+  function eul(n) { return n + (batchim(n) ? "을" : "를"); }
+  function iga(n) { return n + (batchim(n) ? "이" : "가"); }
+  function eun(n) { return n + (batchim(n) ? "은" : "는"); }
+  function ieyo(n) { return n + (batchim(n) ? "이에요" : "예요"); }
+  function josa(n, a, b) { return n + (batchim(n) ? a : b); }
+  function euro(n) { var last = Math.abs(Math.floor(Number(n))) % 10; return n + ([0, 3, 6].indexOf(last) >= 0 ? "으로" : "로"); }
+  function nBatchim(w) { var c = w.charCodeAt(w.length - 1); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 !== 0 : false; }
+  function nJosa(w, a, b) { return w + (nBatchim(w) ? a : b); }
+  function unitEul(u) { return u + (nBatchim(u) ? "을" : "를"); }
+  function ieot(n) { return n + (batchim(n) ? "이었습니다" : "였습니다"); }
+  function unitIeyo(u) { var ch = u ? u.charAt(u.length - 1) : ""; var code = ch.charCodeAt(0); if (code >= 0xac00 && code <= 0xd7a3) return u + ((code - 0xac00) % 28 !== 0 ? "이에요" : "예요"); return u + "예요"; }
+  function diffOf(level) { return level <= 1 ? "기본" : level === 2 ? "보통" : "도전"; }
+
+  /* ---------- 공통: 올림 판단 문제 ---------- */
+  function buildRoundUp(a, b, container, itemName) {
+    var q = Math.floor(a / b), r = a % b, ans = q + 1;
+    return {
+      answerType: "single", ans: ans, ansRem: 0, unit: container,
+      eq: a + " ÷ " + b + " = " + q + " ... " + r + " → " + q + " + 1 = " + ans,
+      hint: "먼저 " + a + " ÷ " + b + "의 몫과 나머지를 구해 보세요. 남은 " + eul(r) + " 그냥 둘 수 있을까요, 아니면 1" + nJosa(container, "이", "가") + " 더 필요할까요?",
+      longDiv: { a: a, b: b },
+      steps: [
+        { title: "식 세우기", math: a + " ÷ " + b, speech: itemName + " 전체 " + eul(a) + " " + euro(b) + " 나누면 돼요." },
+        { title: "몫과 나머지 구하기", math: a + " ÷ " + b + " = " + q + " ... " + r, speech: a + " 나누기 " + eun(b) + " 몫이 " + q + ", 나머지가 " + ieyo(r) + ". 검산하면 " + b + " 곱하기 " + q + " 더하기 " + eun(r) + " " + ieyo(a) + "." },
+        { title: "나머지 처리 (올림 판단!)", math: q + " + 1 = " + ans, speech: "남은 " + r + "도 빠짐없이 담아야 하니까 하나가 더 필요해요! 그래서 " + q + "에 1을 더해 답은 " + ans + unitIeyo(container) + "." }
+      ]
+    };
+  }
+
+  function buildRoundDown(a, b, resultUnit, remainText) {
+    var q = Math.floor(a / b), r = a % b;
+    return {
+      answerType: "single", ans: q, ansRem: 0, unit: resultUnit,
+      eq: a + " ÷ " + b + " = " + q + " ... " + r + " → 답: " + q + resultUnit,
+      hint: "먼저 " + a + " ÷ " + eul(b) + " 계산해 보세요. 남은 양만으로 온전한 1" + resultUnit + "을 더 만들거나 살 수 있을까요?",
+      longDiv: { a: a, b: b },
+      steps: [
+        { title: "식 세우기", math: a + " ÷ " + b, speech: "전체 " + a + "에 " + iga(b) + " 몇 번 들어가는지 나눗셈으로 구해 봐요." },
+        { title: "몫과 나머지 구하기", math: a + " ÷ " + b + " = " + q + " ... " + r, speech: a + " 나누기 " + eun(b) + " 몫이 " + q + ", 나머지가 " + ieyo(r) + "." },
+        { title: "나머지 처리 (버림 판단!)", math: "최대 " + q + resultUnit, speech: remainText + " 그래서 나머지는 버리고, 답은 " + q + unitIeyo(resultUnit) + "." }
+      ]
+    };
+  }
+
+  /* ---------- 1. 나머지 올림 ---------- */
+  function genRoundUp(level) {
+    var b, q, r, a, x, y, container, itemName, prompt;
+    if (level === 1) {
+      b = pick([20, 30, 40, 50, 60, 70, 24, 25, 32, 36, 42, 45]);
+      q = ri(2, 9); r = ri(1, b - 1); a = b * q + r;
+      var s1 = pick([
+        [function () { return "사과 " + a + "개를 한 바구니에 " + b + "개씩 모두 담으려면 바구니는 최소 몇 개 필요할까요?"; }, "개", "사과"],
+        [function () { return "학생 " + a + "명이 " + b + "인승 버스에 모두 타려면 버스는 최소 몇 대 필요할까요?"; }, "대", "학생"],
+        [function () { return "색종이 " + a + "장을 한 봉지에 " + b + "장씩 담으려면 봉지는 최소 몇 개 필요할까요?"; }, "개", "색종이"],
+        [function () { return "구슬 " + a + "개를 한 주머니에 " + b + "개씩 담으려면 주머니는 최소 몇 개 필요할까요?"; }, "개", "구슬"],
+        [function () { return "달걀 " + a + "개를 한 판에 " + b + "개씩 담으려면 판은 최소 몇 개 필요할까요?"; }, "개", "달걀"]
+      ]);
+      prompt = s1[0](); container = s1[1]; itemName = s1[2];
+    } else if (level === 2) {
+      b = ri(14, 48);
+      q = ri(5, 26);
+      a = b * q + ri(1, b - 1);
+      while (a > 999 || a % b === 0) { q = Math.max(5, q - 1); a = b * q + ri(1, b - 1); if (q === 5 && a > 999) { b = ri(14, 28); a = b * q + ri(1, b - 1); } }
+      var s2 = pick([
+        [function () { return "도서관에 새 책 " + a + "권이 들어왔습니다. 한 상자에 " + b + "권씩 담으려면 상자는 최소 몇 개 필요할까요?"; }, "개", "책"],
+        [function () { return "테니스 공 " + a + "개를 한 바구니에 " + b + "개씩 담으려면 바구니는 최소 몇 개 필요할까요?"; }, "개", "테니스 공"],
+        [function () { return "음악회 관객 " + a + "명을 한 구역에 " + b + "명씩 앉히려면 구역은 최소 몇 개 필요할까요?"; }, "개", "관객"],
+        [function () { return "구운 쿠키 " + a + "개를 한 선물상자에 " + b + "개씩 담으려면 선물상자는 최소 몇 개 필요할까요?"; }, "개", "쿠키"]
+      ]);
+      prompt = s2[0](); container = s2[1]; itemName = s2[2];
+    } else if (level === 3) {
+      b = ri(18, 46);
+      x = ri(60, 190); y = ri(8, 60); a = x + y;
+      while (a % b === 0) { y += 1; a = x + y; }
+      var s3 = pick([
+        [function () { return "학생 " + x + "명과 선생님 " + y + "명이 " + b + "인승 버스에 모두 타려면 버스는 최소 몇 대 필요할까요?"; }, "대", "사람"],
+        [function () { return "사과 " + x + "개와 배 " + y + "개를 한 바구니에 " + b + "개씩 섞어 담으려면 바구니는 최소 몇 개 필요할까요?"; }, "개", "과일"],
+        [function () { return "공책 " + x + "권과 연습장 " + y + "권을 한 상자에 " + b + "권씩 담으려면 상자는 최소 몇 개 필요할까요?"; }, "개", "공책"],
+        [function () { return "남학생 " + x + "명과 여학생 " + y + "명이 " + b + "인승 버스에 나누어 타려면 버스는 최소 몇 대 필요할까요?"; }, "대", "학생"]
+      ]);
+      prompt = s3[0](); container = s3[1]; itemName = s3[2];
+    } else {
+      b = ri(28, 75); q = ri(12, 34); r = ri(1, b - 1); a = b * q + r;
+      var s4 = pick([
+        [function () { return "농장에서 딴 사과 " + a + "개를 한 상자에 " + b + "개씩 모두 담으려면 상자는 최소 몇 개 필요할까요?"; }, "개", "사과"],
+        [function () { return "도서관 책 " + a + "권을 한 서가에 " + b + "권씩 꽂으려면 서가는 최소 몇 개 필요할까요?"; }, "개", "책"],
+        [function () { return "체육관에 모인 사람 " + a + "명을 한 줄에 " + b + "명씩 세우려면 줄은 최소 몇 개 필요할까요?"; }, "개", "사람"],
+        [function () { return "식당에서 만두 " + a + "개를 한 접시에 " + b + "개씩 담으려면 접시는 최소 몇 개 필요할까요?"; }, "개", "만두"]
+      ]);
+      prompt = s4[0](); container = s4[1]; itemName = s4[2];
+    }
+    var out = buildRoundUp(a, b, container, itemName);
+    out.prompt = prompt;
+    return out;
+  }
+
+  /* ---------- 2. 나머지 버림 ---------- */
+  function genRoundDown(level) {
+    var b, q, r, a, prompt, resultUnit, remainText;
+    if (level === 1) {
+      b = pick([20, 25, 30, 40, 50, 15, 18, 24, 32, 36]);
+      q = ri(2, 9); r = ri(1, b - 1); a = b * q + r;
+      var s1 = pick([
+        [function () { return "리본 " + a + "cm를 " + b + "cm씩 잘라 꽃다발 리본을 만들면 최대 몇 개 만들 수 있을까요?"; }, "개", function (r2, b2) { return "남은 " + r2 + "cm로는 " + b2 + "cm 리본을 하나 더 만들 수 없어요."; }],
+        [function () { return "색종이 " + a + "장을 한 봉지에 " + b + "장씩 포장하면 가득 찬 봉지는 최대 몇 봉지일까요?"; }, "봉지", function (r2, b2) { return "남은 " + r2 + "장으로는 " + b2 + "장짜리 봉지를 채울 수 없어요."; }],
+        [function () { return "구슬 " + a + "개로 한 팔찌에 " + b + "개씩 꿰면 팔찌는 최대 몇 개 만들 수 있을까요?"; }, "개", function (r2, b2) { return "남은 구슬 " + r2 + "개로는 팔찌 하나(" + b2 + "개)를 다 만들 수 없어요."; }],
+        [function () { return "민지는 " + a + "원을 가지고 있습니다. 한 개에 " + b + "원짜리 사탕을 최대 몇 개 살 수 있을까요?"; }, "개", function (r2, b2) { return "남은 " + r2 + "원으로는 " + b2 + "원짜리 사탕을 더 살 수 없어요."; }]
+      ]);
+      prompt = s1[0](); resultUnit = s1[1]; remainText = s1[2](r, b);
+    } else if (level === 2) {
+      b = ri(14, 55); q = ri(5, 24); r = ri(1, b - 1); a = b * q + r;
+      while (a > 999) { q = Math.max(5, q - 1); a = b * q + r; if (a > 999) { b = ri(14, 28); a = b * q + r; } }
+      var s2 = pick([
+        [function () { return "리본 " + a + "cm로 " + b + "cm짜리 선물 리본을 만들면 최대 몇 개 만들 수 있을까요?"; }, "개", function (r2, b2) { return "남은 " + r2 + "cm로는 " + b2 + "cm 리본을 하나 더 만들 수 없어요."; }],
+        [function () { return "색종이 " + a + "장을 한 봉지에 " + b + "장씩 포장하면 최대 몇 봉지가 될까요?"; }, "봉지", function (r2, b2) { return "남은 " + r2 + "장으로는 한 봉지(" + b2 + "장)를 채울 수 없어요."; }],
+        [function () { return "우표 " + a + "장을 한 묶음에 " + b + "장씩 묶으면 최대 몇 묶음일까요?"; }, "묶음", function (r2, b2) { return "남은 " + r2 + "장은 " + b2 + "장 묶음이 되지 않아요."; }],
+        [function () { return "수빈이는 " + a + "원을 가지고 있습니다. 한 개에 " + b + "원 하는 지우개를 최대 몇 개 살 수 있을까요?"; }, "개", function (r2, b2) { return "남은 " + r2 + "원으로는 " + b2 + "원짜리 지우개를 더 살 수 없어요."; }]
+      ]);
+      prompt = s2[0](); resultUnit = s2[1]; remainText = s2[2](r, b);
+    } else if (level === 3) {
+      b = ri(24, 80); q = ri(8, 22); r = ri(1, b - 1); a = b * q + r;
+      var s3 = pick([
+        [function () { return "리본 " + a + "cm로 길이 " + b + "cm인 꽃다발 리본을 만들면 최대 몇 개 만들 수 있을까요?"; }, "개", function (r2, b2) { return "남은 " + r2 + "cm로는 " + b2 + "cm 리본을 하나 더 만들 수 없어요."; }],
+        [function () { return "빵집에서 구운 쿠키 " + a + "개를 한 선물상자에 " + b + "개씩 담으면 최대 몇 상자일까요?"; }, "상자", function (r2, b2) { return "남은 쿠키 " + r2 + "개는 " + b2 + "개가 되지 않아 담을 수 없어요."; }],
+        [function () { return "지수는 " + a + "원을 가지고 있습니다. 한 권에 " + b + "원 하는 공책을 최대 몇 권 살 수 있을까요?"; }, "권", function (r2, b2) { return "남은 " + r2 + "원으로는 " + b2 + "원짜리 공책을 더 살 수 없어요."; }],
+        [function () { return "나무 막대 " + a + "cm를 " + b + "cm씩 잘라 액자 틀을 만들면 최대 몇 개 나올까요?"; }, "개", function (r2, b2) { return "남은 " + r2 + "cm는 " + b2 + "cm보다 짧아서 쓸 수 없어요."; }]
+      ]);
+      prompt = s3[0](); resultUnit = s3[1]; remainText = s3[2](r, b);
+    } else {
+      b = ri(30, 95); q = ri(14, 42); r = ri(1, b - 1); a = b * q + r;
+      var s4 = pick([
+        [function () { return "리본 " + a + "cm를 " + b + "cm씩 잘라 꽃다발을 만들면 최대 몇 개 만들 수 있을까요?"; }, "개", function (r2, b2) { return "남은 " + r2 + "cm로는 " + b2 + "cm 리본을 하나 더 만들 수 없어요."; }],
+        [function () { return "저금통에 든 " + a + "원으로 한 자루에 " + b + "원인 연필을 최대 몇 자루 살 수 있을까요?"; }, "자루", function (r2, b2) { return "남은 " + r2 + "원으로는 " + b2 + "원짜리 연필을 더 살 수 없어요."; }],
+        [function () { return "구슬 " + a + "개로 한 팔찌에 " + b + "개씩 꿰면 팔찌는 최대 몇 개 만들 수 있을까요?"; }, "개", function (r2, b2) { return "남은 구슬 " + r2 + "개로는 한 팔찌(" + b2 + "개)를 만들 수 없어요."; }],
+        [function () { return "색종이 " + a + "장을 한 봉지에 " + b + "장씩 포장하면 최대 몇 봉지가 될까요?"; }, "봉지", function (r2, b2) { return "남은 " + r2 + "장으로는 한 봉지(" + b2 + "장)를 채울 수 없어요."; }]
+      ]);
+      prompt = s4[0](); resultUnit = s4[1]; remainText = s4[2](r, b);
+    }
+    var out = buildRoundDown(a, b, resultUnit, remainText);
+    out.prompt = prompt;
+    return out;
+  }
+
+  /* ---------- 3. 어떤 수 구하기 ---------- */
+  function buildReverseSingle(d, q, r) {
+    var orig = d * q + r;
+    return {
+      answerType: "single", ans: orig, ansRem: 0, unit: "",
+      eq: d + " × " + q + " + " + r + " = " + orig,
+      hint: "나눗셈의 검산식 (나누는 수 × 몫) + 나머지 = 나누어지는 수를 떠올려 보세요!",
+      longDiv: null,
+      steps: [
+        { title: "검산식 세우기", math: "어떤 수 = " + d + " × " + q + " + " + r, speech: "나눗셈을 거꾸로 풀면 검산식이 돼요! 나누는 수 " + d + " 곱하기 몫 " + q + "에 나머지 " + eul(r) + " 더하면 돼요." },
+        { title: "곱하고 더하기", math: d * q + " + " + r + " = " + orig, speech: d + " 곱하기 " + eun(q) + " " + ieyo(d * q) + ". 여기에 " + eul(r) + " 더하면 답은 " + ieyo(orig) + "." }
+      ]
+    };
+  }
+
+  function buildReverseWrongMul(d, q, r) {
+    var orig = d * q + r, correctAns = orig * d;
+    return {
+      answerType: "single", ans: correctAns, ansRem: 0, unit: "",
+      eq: "어떤 수 = " + d + " × " + q + " + " + r + " = " + orig + " → 바른 답: " + orig + " × " + d + " = " + correctAns,
+      hint: "먼저 검산식 (나누는 수 × 몫 + 나머지)으로 '어떤 수'를 구한 다음, 원래 하려던 곱셈을 계산해 보세요!",
+      longDiv: null,
+      steps: [
+        { title: "어떤 수 거꾸로 구하기", math: d + " × " + q + " + " + r + " = " + orig, speech: "잘못 나눈 식을 검산식으로 되돌려요! " + d + " 곱하기 " + eun(q) + " " + ieyo(d * q) + ". 여기에 나머지 " + eul(r) + " 더하면 어떤 수는 " + ieyo(orig) + "." },
+        { title: "바르게 다시 계산하기", math: orig + " × " + d + " = " + correctAns, speech: "이제 원래 하려던 대로 " + orig + "에 " + eul(d) + " 곱해요! 답은 " + ieyo(correctAns) + "." }
+      ]
+    };
+  }
+
+  function buildReverseThenDivide(d, q, r, k) {
+    var orig = d * q + r, q2 = Math.floor(orig / k), r2 = orig % k;
+    return {
+      answerType: "qr", ans: q2, ansRem: r2, qUnit: "", rUnit: "",
+      eq: "어떤 수 = " + d + " × " + q + " + " + r + " = " + orig + " → " + orig + " ÷ " + k + " = " + q2 + " ... " + r2,
+      hint: "1단계: 검산식으로 어떤 수를 먼저 찾아요. 2단계: 그 수를 " + euro(k) + " 다시 나누어 몫과 나머지를 구해요!",
+      longDiv: { a: orig, b: k },
+      steps: [
+        { title: "어떤 수 구하기", math: d + " × " + q + " + " + r + " = " + orig, speech: "어떤 수를 " + euro(d) + " 나누어 몫이 " + q + ", 나머지가 " + r + "이었으니 거꾸로 곱하고 더해요. 어떤 수는 " + ieyo(orig) + "." },
+        { title: euro(k) + " 다시 나누기", math: orig + " ÷ " + k + " = " + q2 + " ... " + r2, speech: "이제 " + eul(orig) + " " + euro(k) + " 다시 나누면 몫은 " + q2 + ", 나머지는 " + ieyo(r2) + "." }
+      ]
+    };
+  }
+
+  function buildWrongDivisor(wrongD, q1, r1, trueD) {
+    var num = wrongD * q1 + r1, q2 = Math.floor(num / trueD), r2 = num % trueD;
+    return {
+      answerType: "qr", ans: q2, ansRem: r2, qUnit: "", rUnit: "",
+      eq: "어떤 수 = " + wrongD + " × " + q1 + " + " + r1 + " = " + num + " → " + num + " ÷ " + trueD + " = " + q2 + " ... " + r2,
+      hint: "잘못 나눈 식을 검산식으로 되돌려 '어떤 수'를 먼저 구해요: " + wrongD + " × " + q1 + " + " + r1 + ". 그다음 그 수를 " + euro(trueD) + " 바르게 나누면 돼요!",
+      longDiv: { a: num, b: trueD },
+      steps: [
+        { title: "어떤 수 거꾸로 구하기", math: wrongD + " × " + q1 + " + " + r1 + " = " + num, speech: "잘못 나눈 식을 검산식으로 되돌려요. " + wrongD + " 곱하기 " + eun(q1) + " " + wrongD * q1 + ", 여기에 나머지 " + eul(r1) + " 더하면 어떤 수는 " + ieyo(num) + "." },
+        { title: "바르게 다시 나누기", math: num + " ÷ " + trueD + " = " + q2 + " ... " + r2, speech: "이제 " + eul(num) + " " + euro(trueD) + " 바르게 나누면 몫은 " + q2 + ", 나머지는 " + ieyo(r2) + "." }
+      ]
+    };
+  }
+
+  function genReverse(level) {
+    var d, q, r, k, out, prompt, s, wrongD, q1, r1, trueD;
+    if (level === 1) {
+      d = pick([3, 4, 5, 6, 7, 8, 9, 20, 30, 40]); q = ri(3, 9); r = ri(1, d - 1);
+      out = buildReverseSingle(d, q, r);
+      prompt = pick([
+        "어떤 수를 " + euro(d) + " 나누었더니 몫이 " + q + ", 나머지가 " + r + "이었습니다. 어떤 수는 얼마일까요?",
+        "어떤 수를 " + euro(d) + " 나누었을 때 몫이 " + q + ", 나머지가 " + r + "이었다면 그 어떤 수는 얼마일까요?",
+        "나누는 수가 " + d + ", 몫이 " + q + ", 나머지가 " + r + "인 나눗셈의 나누어지는 수를 구하세요."
+      ]);
+    } else if (level === 2) {
+      d = ri(12, 46); q = ri(6, 20); r = ri(1, d - 1);
+      out = buildReverseSingle(d, q, r);
+      prompt = pick([
+        "어떤 수를 " + euro(d) + " 나누었더니 몫이 " + q + ", 나머지가 " + r + "이었습니다. 어떤 수는 얼마일까요?",
+        "검산식을 이용해 보세요. 나누는 수가 " + d + ", 몫이 " + q + ", 나머지가 " + r + "일 때 나누어지는 수는 얼마일까요?",
+        "어떤 수를 " + euro(d) + " 나누었더니 몫이 " + q + ", 나머지가 " + r + "이었어요. 이 어떤 수는 얼마일까요?"
+      ]);
+    } else if (level === 3) {
+      if (Math.random() < 0.5) {
+        d = ri(11, 18); q = ri(6, 12); r = ri(1, d - 1);
+        out = buildReverseWrongMul(d, q, r);
+        prompt = pick([
+          "어떤 수에 " + eul(d) + " 곱해야 할 것을 잘못하여 " + euro(d) + " 나누었더니 몫이 " + q + ", 나머지가 " + r + "이었습니다. 바르게 계산하면 얼마일까요?",
+          "어떤 수에 " + eul(d) + " 곱하려고 했는데 잘못하여 " + euro(d) + " 나누었더니 몫이 " + q + ", 나머지 " + iga(r) + " 나왔습니다. 바른 답은 얼마일까요?"
+        ]);
+      } else {
+        d = ri(12, 30); q = ri(6, 14); r = ri(1, d - 1); k = ri(11, 30);
+        out = buildReverseThenDivide(d, q, r, k);
+        prompt = "어떤 수를 " + euro(d) + " 나누었더니 몫이 " + q + ", 나머지가 " + ieot(r) + ". 이 어떤 수를 " + euro(k) + " 다시 나누면 몫과 나머지는 각각 얼마일까요?";
+      }
+    } else {
+      if (Math.random() < 0.6) {
+        wrongD = ri(19, 54); q1 = ri(12, 32); r1 = ri(1, wrongD - 1); trueD = ri(18, 46);
+        if (trueD === wrongD) trueD += 1;
+        out = buildWrongDivisor(wrongD, q1, r1, trueD);
+        prompt = pick([
+          "어떤 수를 " + euro(trueD) + " 나누어야 할 것을 잘못하여 " + euro(wrongD) + " 나누었더니 몫이 " + q1 + ", 나머지가 " + r1 + "이었습니다. 바르게 계산하면 몫과 나머지는 각각 얼마일까요?",
+          "어떤 수를 " + euro(trueD) + " 나누려고 했는데 실수로 " + euro(wrongD) + " 나누었더니 몫이 " + q1 + ", 나머지 " + iga(r1) + " 나왔습니다. 바르게 계산한 몫과 나머지를 구하세요."
+        ]);
+      } else {
+        d = ri(28, 63); q = ri(12, 31); r = ri(1, d - 1);
+        out = buildReverseSingle(d, q, r);
+        prompt = pick([
+          "어떤 수를 " + euro(d) + " 나누었더니 몫이 " + q + ", 나머지가 " + r + "이었습니다. 어떤 수는 얼마일까요?",
+          "나누는 수가 " + d + ", 몫이 " + q + ", 나머지가 " + r + "인 나눗셈의 나누어지는 수는 얼마일까요?"
+        ]);
+      }
+    }
+    out.prompt = prompt;
+    return out;
+  }
+
+  /* ---------- 4. 나머지 성질 ---------- */
+  function genRemprop(level) {
+    var d, mr, q, rem, out, prompt, bound, top, qq, ans;
+    if (level === 1) {
+      d = ri(12, 80);
+      out = {
+        answerType: "single", ans: d - 1, ansRem: 0, unit: "",
+        eq: "가장 큰 나머지 = " + d + " − 1 = " + (d - 1),
+        hint: "나눗셈에서 나머지는 항상 '나누는 수'보다 작아야 해요! " + d + "보다 바로 1 작은 수는 무엇일까요?",
+        longDiv: null,
+        steps: [
+          { title: "나머지의 핵심 규칙", math: "나머지 < " + d, speech: "나눗셈에서 나머지는 언제나 나누는 수 " + d + "보다 작아야 해요." },
+          { title: "가장 큰 나머지 구하기", math: d + " − 1 = " + (d - 1), speech: d + "보다 작은 자연수 중에서 가장 큰 수는 " + d + " 빼기 1, 바로 " + ieyo(d - 1) + "." }
+        ]
+      };
+      prompt = pick([
+        "어떤 수를 " + euro(d) + " 나누었을 때 나올 수 있는 나머지 중에서 가장 큰 수는 얼마일까요?",
+        "나누는 수가 " + d + "일 때, 가장 큰 나머지는 얼마가 될 수 있을까요?",
+        "어떤 수를 " + euro(d) + " 나누었더니 나머지가 있었습니다. 나머지가 될 수 있는 가장 큰 수는 얼마일까요?"
+      ]);
+    } else if (level === 2) {
+      if (Math.random() < 0.5) {
+        d = ri(19, 75);
+        out = {
+          answerType: "single", ans: d - 1, ansRem: 0, unit: "",
+          eq: "가장 큰 나머지 = " + d + " − 1 = " + (d - 1),
+          hint: "나눗셈에서 나머지는 항상 '나누는 수'보다 작아야 해요! " + d + "보다 바로 1 작은 수는 무엇일까요?",
+          longDiv: null,
+          steps: [
+            { title: "나머지의 핵심 규칙", math: "나머지 < " + d, speech: "나눗셈에서 나머지는 언제나 나누는 수 " + d + "보다 작아야 해요." },
+            { title: "가장 큰 나머지 구하기", math: d + " − 1 = " + (d - 1), speech: d + "보다 작은 자연수 중에서 가장 큰 수는 " + d + " 빼기 1, 바로 " + ieyo(d - 1) + "." }
+          ]
+        };
+        prompt = "어떤 수를 " + euro(d) + " 나누는 나눗셈에서 생길 수 있는 가장 큰 나머지는 얼마일까요?";
+      } else {
+        mr = ri(8, 25); q = ri(5, 12);
+        out = buildFromMaxRem(mr, q);
+        prompt = "어떤 수로 나누었더니 몫이 " + q + ", 가장 큰 나머지가 " + ieot(mr) + ". 나누어지는 수는 얼마일까요?";
+      }
+    } else if (level === 3) {
+      if (Math.random() < 0.5) {
+        mr = ri(11, 36); q = ri(11, 16);
+        out = buildFromMaxRem(mr, q);
+        prompt = pick([
+          "어떤 수로 나누었더니 몫이 " + q + ", 가장 큰 나머지가 " + ieot(mr) + ". 나누어지는 수는 얼마일까요?",
+          "어떤 수를 나누었을 때 몫이 " + q + ", 나올 수 있는 가장 큰 나머지가 " + ieot(mr) + ". 나누어지는 수는 얼마일까요?"
+        ]);
+      } else {
+        rem = ri(12, 32); q = ri(9, 16);
+        out = buildSmallestDivisor(rem, q);
+        prompt = pick([
+          "어떤 수를 □로 나누었더니 몫이 " + q + ", 나머지가 " + ieot(rem) + ". 가장 작은 나누어지는 수는 얼마일까요?",
+          "어떤 수를 어떤 수로 나누었더니 몫이 " + q + ", 나머지가 " + ieot(rem) + ". 가능한 나누어지는 수 중 가장 작은 수는?"
+        ]);
+      }
+    } else {
+      if (Math.random() < 0.5) {
+        d = ri(24, 46); rem = ri(1, d - 1); bound = ri(500, 900);
+        top = bound - 1 - rem; qq = Math.floor(top / d); ans = d * qq + rem;
+        out = {
+          answerType: "single", ans: ans, ansRem: 0, unit: "",
+          eq: d + " × □ + " + rem + " < " + bound + " → □는 최대 " + qq + " → " + d + " × " + qq + " + " + rem + " = " + ans,
+          hint: "나누어지는 수는 " + d + " × (몫) + " + ieyo(rem) + ". 이 수가 " + bound + "보다 작아야 하니, 몫이 가장 클 때가 언제인지 먼저 찾아보세요!",
+          longDiv: { a: ans, b: d },
+          steps: [
+            { title: "몫이 가장 클 때 찾기", math: (bound - 1) + " − " + rem + " = " + top + " → " + top + " ÷ " + d + " = " + qq + " ... " + (top % d), speech: bound + "보다 작은 수 중 가장 큰 수는 " + (bound - 1) + ". 여기서 나머지 " + eul(rem) + " 빼면 " + top + ", " + top + josa(top, "이고", "고") + " " + euro(d) + " 나누면 몫은 " + qq + "보다 클 수 없어요." },
+            { title: "가장 큰 나누어지는 수 구하기", math: d + " × " + qq + " + " + rem + " = " + ans, speech: "몫이 " + qq + "일 때 가장 크니까, " + d + " 곱하기 " + qq + " 더하기 " + eun(rem) + " " + ieyo(ans) + "." }
+          ]
+        };
+        prompt = pick([
+          "어떤 수를 " + euro(d) + " 나누었더니 나머지가 " + rem + "이었습니다. 나누어지는 수가 " + bound + "보다 작을 때, 가장 큰 나누어지는 수는 얼마일까요?",
+          "어떤 수를 " + euro(d) + " 나눈 나머지가 " + ieot(rem) + ". " + bound + "보다 작은 나누어지는 수 중 가장 큰 수는 얼마일까요?"
+        ]);
+      } else if (Math.random() < 0.5) {
+        mr = ri(24, 56); q = ri(14, 31);
+        out = buildFromMaxRem(mr, q);
+        prompt = "어떤 수로 나누었더니 몫이 " + q + ", 가장 큰 나머지가 " + ieot(mr) + ". 나누어지는 수는 얼마일까요?";
+      } else {
+        rem = ri(29, 48); q = ri(16, 27);
+        out = buildSmallestDivisor(rem, q);
+        prompt = "어떤 수를 □로 나누었더니 몫이 " + q + ", 나머지가 " + ieot(rem) + ". 가장 작은 나누어지는 수는 얼마일까요?";
+      }
+    }
+    out.prompt = prompt;
+    return out;
+  }
+
+  function buildFromMaxRem(mr, q) {
+    var divisor = mr + 1, orig = divisor * q + mr;
+    return {
+      answerType: "single", ans: orig, ansRem: 0, unit: "",
+      eq: "나누는 수 = " + mr + " + 1 = " + divisor + " → " + divisor + " × " + q + " + " + mr + " = " + orig,
+      hint: "가장 큰 나머지가 " + josa(mr, "이라면", "라면") + ", 나누는 수는 그것보다 1 큰 수예요! 그다음 검산식으로 나누어지는 수를 구해요.",
+      longDiv: null,
+      steps: [
+        { title: "나누는 수 찾기", math: mr + " + 1 = " + divisor, speech: "나올 수 있는 가장 큰 나머지가 " + mr + josa(mr, "이니까", "니까") + ", 나누는 수는 1 더 큰 " + ieyo(divisor) + "." },
+        { title: "검산식으로 나누어지는 수 구하기", math: divisor + " × " + q + " + " + mr + " = " + orig, speech: divisor + " 곱하기 " + eun(q) + " " + ieyo(divisor * q) + ". 여기에 나머지 " + eul(mr) + " 더하면 답은 " + ieyo(orig) + "." }
+      ]
+    };
+  }
+
+  function buildSmallestDivisor(rem, q) {
+    var divisor = rem + 1, orig = divisor * q + rem;
+    return {
+      answerType: "single", ans: orig, ansRem: 0, unit: "",
+      eq: "가장 작은 나누는 수 = " + rem + " + 1 = " + divisor + " → " + divisor + " × " + q + " + " + rem + " = " + orig,
+      hint: "나머지로 " + iga(rem) + " 나오려면 나누는 수는 " + rem + "보다 커야 해요. 가장 작은 나누는 수부터 찾아볼까요?",
+      longDiv: null,
+      steps: [
+        { title: "가장 작은 나누는 수 찾기", math: "나누는 수 > " + rem + " → 최소 " + divisor, speech: "나머지가 " + rem + josa(rem, "이려면", "려면") + " 나누는 수는 " + rem + "보다 커야 하므로 가장 작은 나누는 수는 " + ieyo(divisor) + "." },
+        { title: "가장 작은 나누어지는 수 구하기", math: divisor + " × " + q + " + " + rem + " = " + orig, speech: divisor + " 곱하기 " + q + "에 나머지 " + eul(rem) + " 더하면 가장 작은 수는 " + ieyo(orig) + "." }
+      ]
+    };
+  }
+
+  /* ---------- 5. 복합 응용 ---------- */
+  function buildMulti(exprText, totalVal, b, mode, unit, promptText, s1Title, s1Math, s1Speech) {
+    var q = Math.floor(totalVal / b), r = totalVal % b;
+    var ans = mode === "roundup" && r > 0 ? q + 1 : q;
+    var finalStep;
+    if (mode === "exact") {
+      finalStep = { title: "최종 답 구하기", math: totalVal + " ÷ " + b + " = " + q, speech: totalVal + " 나누기 " + eun(b) + " 딱 " + ieyo(q) + ". 그래서 답은 " + q + unitIeyo(unit) + "." };
+    } else if (mode === "roundup") {
+      finalStep = { title: "나머지 올림 확인", math: r > 0 ? q + " + 1 = " + ans : "" + q, speech: r > 0 ? totalVal + " 나누기 " + eun(b) + " 몫이 " + q + ", 나머지가 " + ieyo(r) + ". 남은 " + r + "도 처리해야 하니까 " + q + "에 1을 더해 답은 " + ans + unitIeyo(unit) + "." : "딱 나누어떨어져서 답은 " + q + unitIeyo(unit) + "." };
+    } else {
+      finalStep = { title: "나머지 버림 확인", math: "최대 " + q + unit, speech: totalVal + " 나누기 " + eun(b) + " 몫이 " + q + ", 나머지가 " + ieyo(r) + ". 남은 양은 부족하니 버리고 답은 " + q + unitIeyo(unit) + "." };
+    }
+    return {
+      answerType: "single", ans: ans, ansRem: 0, unit: unit,
+      prompt: promptText,
+      eq: exprText + " = " + totalVal + " → " + totalVal + " ÷ " + b + " = " + q + (r > 0 ? " ... " + r : ""),
+      hint: "두 단계 문제예요! 먼저 전체 양(" + exprText + ")을 구한 다음, " + euro(b) + " 나누어 보세요.",
+      longDiv: { a: totalVal, b: b },
+      steps: [
+        { title: s1Title, math: s1Math, speech: s1Speech },
+        { title: "나눗셈 계산하기", math: totalVal + " ÷ " + b + " = " + q + (r > 0 ? " ... " + r : ""), speech: "구한 전체 수 " + eul(totalVal) + " " + euro(b) + " 나누면 몫이 " + q + (r > 0 ? ", 나머지가 " + ieyo(r) : ", 나누어떨어져요") + "." },
+        finalStep
+      ]
+    };
+  }
+
+  function genMultistep(level) {
+    var a1, a2, a3, total, b, out;
+    if (level === 1) {
+      a1 = ri(12, 32); a2 = ri(2, 5); total = a1 * a2; b = pick([4, 5, 6, 8, 9, 10]);
+      out = buildMulti(a1 + " × " + a2, total, b, "exact", "개",
+        "한 상자에 " + a1 + "개씩 들어 있는 귤이 " + a2 + "상자 있습니다. 귤은 모두 몇 개일까요? 이 귤을 " + b + "명에게 똑같이 나누면 한 사람은 몇 개씩 받을까요?",
+        "전체 귤 개수 구하기", a1 + " × " + a2 + " = " + total + "개", a1 + "개씩 " + a2 + "상자이므로 " + a1 + " 곱하기 " + eun(a2) + " " + total + "개예요.");
+    } else if (level === 2) {
+      if (Math.random() < 0.5) {
+        a1 = ri(14, 36); a2 = ri(8, 16); total = a1 * a2; b = ri(16, 42);
+        out = buildMulti(a1 + " × " + a2, total, b, "roundup", "개",
+          "한 상자에 " + a1 + "개씩 든 귤이 " + a2 + "상자 있습니다. 이 귤을 한 바구니에 " + b + "개씩 담으려면 바구니는 최소 몇 개 필요할까요?",
+          "전체 귤 개수 구하기", a1 + " × " + a2 + " = " + total + "개", a1 + "개씩 " + a2 + "상자이므로 귤은 모두 " + total + "개예요.");
+      } else {
+        a1 = ri(110, 220); a2 = ri(80, 180); total = a1 + a2; b = ri(18, 40);
+        out = buildMulti(a1 + " + " + a2, total, b, "roundup", "개",
+          "도화지가 어제 " + a1 + "장, 오늘 " + a2 + "장 들어왔습니다. 이 도화지를 한 봉지에 " + b + "장씩 담으려면 봉지는 최소 몇 개 필요할까요?",
+          "전체 도화지 수 구하기", a1 + " + " + a2 + " = " + total + "장", "어제 " + a1 + "장과 오늘 " + a2 + "장을 더하면 " + total + "장이에요.");
+      }
+    } else if (level === 3) {
+      var kind = pick(["cm", "mL", "min", "g"]);
+      if (kind === "cm") {
+        a1 = ri(2, 7); a2 = ri(1, 9) * 10; total = a1 * 100 + a2; b = pick([25, 28, 32, 36, 45, 52]); total -= total % b === 0 ? 1 : 0;
+        out = buildMulti(a1 + "m " + a2 + "cm → " + total + "cm", total, b, pick(["rounddown", "roundup"]), "도막",
+          "줄넘기 줄 " + a1 + "m " + a2 + "cm를 " + b + "cm씩 잘라 도막을 만들려고 합니다. 모두 몇 도막까지 만들 수 있을까요? (나머지는 버리고 온전한 도막만 세어요)",
+          "단위 바꾸기", a1 + "m " + a2 + "cm = " + total + "cm", "1m가 100cm이니까 " + a1 + "m " + a2 + "cm는 " + total + "cm예요.");
+        if (out.ans !== Math.floor(total / b) + (out.ans > Math.floor(total / b) ? 1 : 0)) out.ans = Math.floor(total / b);
+        out.ans = Math.floor(total / b);
+        out.eq = a1 + "m " + a2 + "cm → " + total + "cm → " + total + " ÷ " + b + " = " + Math.floor(total / b) + " ... " + (total % b);
+        out.steps[2] = { title: "나머지 버림 확인", math: "최대 " + Math.floor(total / b) + "도막", speech: total + " 나누기 " + eun(b) + " 몫이 " + Math.floor(total / b) + ", 나머지가 " + ieyo(total % b) + ". 남은 " + (total % b) + "cm로는 한 도막을 만들 수 없으니 버리고 답은 " + Math.floor(total / b) + "도막이에요." };
+      } else if (kind === "mL") {
+        a1 = ri(2, 6); a2 = ri(1, 9) * 100; total = a1 * 1000 + a2; b = pick([150, 200, 250, 300, 350, 400]);
+        out = buildMulti(a1 + "L " + a2 + "mL → " + total + "mL", total, b, "rounddown", "컵",
+          "주스 " + a1 + "L " + a2 + "mL를 한 컵에 " + b + "mL씩 따르면 가득 찬 컵은 최대 몇 컵일까요?",
+          "단위 바꾸기", a1 + "L " + a2 + "mL = " + total + "mL", "1L가 1000mL이니까 " + a1 + "L " + a2 + "mL는 " + total + "mL예요.");
+      } else if (kind === "min") {
+        a1 = ri(1, 4); a2 = ri(5, 55); total = a1 * 60 + a2; b = pick([15, 20, 25, 30, 35, 40]);
+        out = buildMulti(a1 + "시간 " + a2 + "분 → " + total + "분", total, b, "rounddown", "번",
+          "영화 상영 시간이 " + a1 + "시간 " + a2 + "분입니다. 이 시간에 " + b + "분짜리 예고편을 넣는다면 최대 몇 개 넣을 수 있을까요?",
+          "단위 바꾸기", a1 + "시간 " + a2 + "분 = " + total + "분", "1시간이 60분이니까 " + a1 + "시간 " + a2 + "분은 " + total + "분이에요.");
+      } else {
+        a1 = ri(2, 6); a2 = ri(1, 9) * 100; total = a1 * 1000 + a2; b = pick([250, 300, 400, 450, 500]);
+        out = buildMulti(a1 + "kg " + a2 + "g → " + total + "g", total, b, "roundup", "개",
+          "밀가루 " + a1 + "kg " + a2 + "g을 " + b + "g씩 봉지에 담으려면 봉지는 최소 몇 개 필요할까요?",
+          "단위 바꾸기", a1 + "kg " + a2 + "g = " + total + "g", "1kg이 1000g이니까 " + a1 + "kg " + a2 + "g은 " + total + "g이에요.");
+      }
+    } else {
+      var kind4 = pick(["area", "ratioSum", "ratioDiff", "mulSub"]);
+      if (kind4 === "area") {
+        var side = ri(12, 38), other = ri(11, 40);
+        if (side === other) other += 1;
+        out = buildArea(side, other);
+      } else if (kind4 === "ratioSum") {
+        var part = ri(15, 90), k = ri(2, 5), askLarge = Math.random() < 0.4;
+        out = buildRatioSum(part, k, askLarge);
+      } else if (kind4 === "ratioDiff") {
+        var part2 = ri(15, 90), k2 = ri(2, 5), askLarge2 = Math.random() < 0.5;
+        out = buildRatioDiff(part2, k2, askLarge2);
+      } else {
+        var x1 = ri(14, 40), x2 = ri(8, 18), sub = ri(20, 90), tot = x1 * x2 - sub, bb = pick([18, 24, 25, 32, 36]);
+        if (tot <= bb) { x1 += 5; tot = x1 * x2 - sub; }
+        out = buildMulti(x1 + " × " + x2 + " − " + sub, tot, bb, "roundup", "개",
+          "한 상자에 사과가 " + x1 + "개씩 " + x2 + "상자 있었습니다. 이 중 " + sub + "개를 먹고 남은 사과를 " + bb + "개씩 바구니에 담으려면 바구니는 최소 몇 개 필요할까요?",
+          "전체 사과 수 구하고 먹은 것 빼기", x1 + " × " + x2 + " − " + sub + " = " + tot + "개", x1 + "개씩 " + x2 + "상자면 " + x1 * x2 + "개이고, " + sub + "개를 먹으면 " + tot + "개가 남아요.");
+      }
+    }
+    return out;
+  }
+
+  function buildArea(side, other) {
+    var area = side * other, perim = (side + other) * 2;
+    return {
+      answerType: "single", ans: perim, ansRem: 0, unit: "cm",
+      prompt: "직사각형 모양 종이의 넓이가 " + area + "cm²이고 한 변이 " + side + "cm입니다. 이 종이의 둘레는 몇 cm일까요?",
+      eq: area + " ÷ " + side + " = " + other + " → (" + side + " + " + other + ") × 2 = " + perim,
+      hint: "직사각형의 넓이는 (가로) × (세로)예요. 넓이 " + area + "cm²를 아는 변 " + side + "cm로 나누면 다른 한 변이 나와요. 그다음 (가로 + 세로) × 2로 둘레를 구해요!",
+      longDiv: { a: area, b: side },
+      steps: [
+        { title: "다른 한 변 구하기", math: area + " ÷ " + side + " = " + other, speech: "직사각형의 넓이는 가로 곱하기 세로예요. 넓이 " + area + "제곱센티미터를 아는 변 " + side + "센티미터로 나누면 다른 한 변은 " + ieyo(other) + "." },
+        { title: "둘레 구하기", math: "(" + side + " + " + other + ") × 2 = " + perim, speech: "가로와 세로를 더하면 " + (side + other) + ", 여기에 2를 곱하면 둘레는 " + ieyo(perim) + "." }
+      ]
+    };
+  }
+
+  function buildRatioSum(part, k, askLarge) {
+    var total = part * (k + 1), big = part * k, ans = askLarge ? big : part;
+    return {
+      answerType: "single", ans: ans, ansRem: 0, unit: "",
+      prompt: "형과 동생이 가진 구슬은 모두 " + total + "개입니다. 형의 구슬이 동생의 구슬의 " + k + "배라면 " + (askLarge ? "형의 구슬은 몇 개일까요?" : "동생의 구슬은 몇 개일까요?"),
+      eq: total + " ÷ (1 + " + k + ") = " + part + (askLarge ? " → " + part + " × " + k + " = " + big : ""),
+      hint: "작은 쪽을 1묶음이라고 하면 큰 쪽은 " + k + "묶음이에요. 그래서 전체는 (1 + " + k + ")묶음! 전체 " + eul(total) + " " + euro(k + 1) + " 나누면 1묶음의 크기를 알 수 있어요.",
+      longDiv: { a: total, b: k + 1 },
+      steps: [
+        { title: "전체를 몇 묶음으로 보기", math: "1 + " + k + " = " + (k + 1) + "묶음", speech: "작은 쪽을 1묶음이라 하면 큰 쪽은 " + k + "묶음이니까, 전체는 모두 " + (k + 1) + "묶음이에요." },
+        { title: "1묶음(작은 쪽) 구하기", math: total + " ÷ " + (k + 1) + " = " + part, speech: "전체 " + eul(total) + " " + euro(k + 1) + " 나누면 1묶음은 " + ieyo(part) + "." },
+        { title: askLarge ? "큰 쪽 구하기" : "작은 쪽 확인하기", math: askLarge ? part + " × " + k + " = " + big : "" + part, speech: askLarge ? "큰 쪽은 " + part + " × " + k + " = " + big + ". 그래서 답은 " + ieyo(ans) + "." : "작은 쪽은 1묶음 그대로라서 답은 " + ieyo(ans) + "." }
+      ]
+    };
+  }
+
+  function buildRatioDiff(part, k, askLarge) {
+    var diff = part * (k - 1), big = part * k, ans = askLarge ? big : part;
+    return {
+      answerType: "single", ans: ans, ansRem: 0, unit: "",
+      prompt: "형과 동생이 가진 구슬의 차이는 " + diff + "개입니다. 형이 동생의 " + k + "배라면 " + (askLarge ? "형의 구슬은 몇 개일까요?" : "동생의 구슬은 몇 개일까요?"),
+      eq: diff + " ÷ (" + k + " − 1) = " + part + (askLarge ? " → " + part + " × " + k + " = " + big : ""),
+      hint: "작은 쪽을 1묶음이라 하면 큰 쪽은 " + k + "묶음이에요. 두 쪽의 차이는 (" + k + " − 1)묶음이니까, 차이 " + eul(diff) + " " + euro(k - 1) + " 나누면 1묶음의 크기를 알 수 있어요.",
+      longDiv: { a: diff, b: k - 1 },
+      steps: [
+        { title: "차이는 몇 묶음인지 보기", math: k + " − 1 = " + (k - 1) + "묶음", speech: "큰 쪽이 " + k + "묶음, 작은 쪽이 1묶음이니까 두 쪽의 차이는 " + (k - 1) + "묶음이에요." },
+        { title: "1묶음(작은 쪽) 구하기", math: diff + " ÷ " + (k - 1) + " = " + part, speech: "차이 " + eul(diff) + " " + euro(k - 1) + " 나누면 1묶음은 " + ieyo(part) + "." },
+        { title: askLarge ? "큰 쪽 구하기" : "작은 쪽 확인하기", math: askLarge ? part + " × " + k + " = " + big : "" + part, speech: askLarge ? "큰 쪽은 " + part + " × " + k + " = " + big + ". 그래서 답은 " + ieyo(ans) + "." : "작은 쪽은 1묶음 그대로라서 답은 " + ieyo(ans) + "." }
+      ]
+    };
+  }
+
+  /* ---------- 6. 기본 문장제 ---------- */
+  var BW = [
+    ["구슬", "개", "주머니", "개"],
+    ["사탕", "개", "명", "개"],
+    ["공책", "권", "묶음", "권"],
+    ["연필", "자루", "통", "자루"],
+    ["초콜릿", "개", "봉지", "개"],
+    ["색종이", "장", "봉지", "장"],
+    ["우유팩", "개", "상자", "개"],
+    ["바둑돌", "개", "바구니", "개"],
+    ["종이학", "마리", "병", "마리"],
+    ["단추", "개", "통", "개"]
+  ];
+
+  function genBasicWord(level) {
+    var a, b, q, r, row, thing, unit, qu, ru2, prompt, qVerb;
+    row = pick(BW); thing = row[0]; unit = row[1]; qu = row[2]; ru2 = row[3];
+    if (level === 1) {
+      b = pick([12, 14, 15, 16, 18, 20, 21, 24, 25, 28, 30, 32, 35, 40, 42, 45, 50, 60]);
+      q = ri(2, 9); r = ri(0, b - 1); a = b * q + r;
+    } else if (level === 2) {
+      b = ri(16, 48);
+      q = Math.random() < 0.45 ? pick([10, 20, 30]) : ri(6, 28);
+      if (b * q > 950) q = Math.floor(950 / b);
+      r = ri(0, b - 1); a = b * q + r;
+      if (a > 999) a = b * q;
+      if (Math.floor(a / b) !== q) q = Math.floor(a / b);
+    } else if (level === 3) {
+      var kind = pick(["cm", "mL", "g", "min"]);
+      if (kind === "cm") { a = ri(2, 8) * 100 + ri(1, 9) * 10; b = pick([28, 32, 35, 40, 45, 52, 56]); prompt = "리본 " + Math.floor(a / 100) + "m " + (a % 100) + "cm를 " + b + "cm씩 자르면 몇 도막이 되고, 몇 cm가 남을까요?"; qu = "도막"; ru2 = "cm"; }
+      else if (kind === "mL") { a = ri(2, 8) * 1000 + ri(1, 9) * 100; b = pick([150, 200, 250, 300, 350, 400]); prompt = "물 " + Math.floor(a / 1000) + "L " + (a % 1000) + "mL를 한 컵에 " + b + "mL씩 담으면 몇 컵이 되고, 몇 mL가 남을까요?"; qu = "컵"; ru2 = "mL"; }
+      else if (kind === "g") { a = ri(2, 8) * 1000 + ri(1, 9) * 100; b = pick([250, 300, 400, 450, 500, 600]); prompt = "쌀 " + Math.floor(a / 1000) + "kg " + (a % 1000) + "g을 한 봉지에 " + b + "g씩 담으면 몇 봉지가 되고, 몇 g이 남을까요?"; qu = "봉지"; ru2 = "g"; }
+      else { a = ri(2, 5) * 60 + ri(1, 9) * 5; b = pick([15, 20, 25, 30, 35, 40]); prompt = "영상 " + Math.floor(a / 60) + "시간 " + (a % 60) + "분을 " + b + "분씩 나누면 몇 조각이 되고, 몇 분이 남을까요?"; qu = "조각"; ru2 = "분"; }
+      q = Math.floor(a / b); r = a % b;
+      var base3 = buildBasic(a, b, thing, unit, qu, ru2);
+      base3.prompt = prompt;
+      return base3;
+    } else {
+      b = ri(24, 60); q = pick([20, 30, 40]) + ri(0, 6); r = ri(0, b - 1); a = b * q + r;
+      while (a > 4000) { q = Math.max(11, q - 2); a = b * q + r; }
+    }
+    var verb = qu === "명" ? "나누어 주려고 합니다" : pick(["담으려고 합니다", "담으려고 합니다", "넣으려고 합니다"]);
+    prompt = thing + " " + a + unitEul(unit) + " " + (qu === "명" ? "친구들에게 " : "한 " + qu + "에 ") + b + unit + "씩 " + verb + ". 몇 " + qu + "에 " + (qu === "명" ? "줄" : "담을") + " 수 있고, 몇 " + nJosa(unit, "이", "가") + " 남을까요?";
+    var out = buildBasic(a, b, thing, unit, qu, ru2);
+    out.prompt = prompt;
+    return out;
+  }
+
+  function buildBasic(a, b, thing, unit, qUnit, rUnit) {
+    var q = Math.floor(a / b), r = a % b;
+    return {
+      answerType: "qr", ans: q, ansRem: r, qUnit: qUnit, rUnit: rUnit,
+      eq: a + " ÷ " + b + " = " + q + (r > 0 ? " ... " + r : ""),
+      hint: a + " 안에 " + iga(b) + " 몇 번 들어가는지 어림한 뒤 세로셈으로 몫과 나머지를 함께 구해 보세요.",
+      longDiv: { a: a, b: b },
+      steps: [
+        { title: "식 세우기", math: a + " ÷ " + b, speech: "전체 " + a + "에서 " + b + "씩 똑같이 나누는 식이에요." },
+        { title: "몫과 나머지 구하기", math: a + " ÷ " + b + " = " + q + " ... " + r, speech: a + " 나누기 " + eun(b) + " 몫이 " + q + ", 나머지가 " + ieyo(r) + "." },
+        { title: "검산으로 확인하기", math: r === 0 ? b + " × " + q + " = " + a : b + " × " + q + " + " + r + " = " + a, speech: r === 0 ? b + " 곱하기 " + eun(q) + " " + euro(a) + " 딱 맞아요! 답은 " + q + qUnit + ", 나머지는 없어요." : b + " 곱하기 " + q + " 더하기 " + eun(r) + " " + ieyo(a) + ". 그리고 " + eun(r) + " " + b + "보다 작으니 완벽해요! 답은 " + q + qUnit + ", 나머지 " + r + unitIeyo(rUnit) + "." }
+      ]
+    };
+  }
+
+  function generate(category, level) {
+    level = Math.max(1, Math.min(4, Number(level) || 1));
+    if (!CATLABEL[category]) category = "basicword";
+    var fn = { roundup: genRoundUp, rounddown: genRoundDown, reverse: genReverse, remprop: genRemprop, multistep: genMultistep, basicword: genBasicWord }[category];
+    var item = null, tries = 0;
+    do {
+      item = fn(level);
+      tries++;
+    } while (recent.indexOf(item.prompt) >= 0 && tries < 30);
+    recent.push(item.prompt);
+    if (recent.length > 60) recent.shift();
+    item.id = "tw-" + category + "-" + level + "-" + (++seq) + "-" + Math.floor(Math.random() * 46656).toString(36);
+    item.twin = true;
+    item.category = category;
+    item.categoryLabel = CATLABEL[category];
+    item.level = level;
+    item.levelLabel = LVLABEL[level];
+    item.difficulty = diffOf(level);
+    return item;
+  }
+
+  return { generate: generate, _recent: recent };
+})();
+/* ===== TWIN-GEN:END ===== */
 
     const GEMINI_MODEL_CANDIDATES = [
       "gemini-4-hydrogen",
@@ -1425,9 +2616,10 @@
     };
 
     function getFilteredApplied() {
-      const bank = Array.isArray(window.APPLIED_DIVISION_BANK) ? window.APPLIED_DIVISION_BANK : [];
-      if (appliedSub === "all") return bank;
-      return bank.filter((item) => item.category === appliedSub);
+      const bank = getBank();
+      const byLevel = currentLevel === "all" ? bank : bank.filter((item) => String(item.level) === String(currentLevel));
+      if (appliedSub === "all") return byLevel;
+      return byLevel.filter((item) => item.category === appliedSub);
     }
 
     function makeAppliedProblemObject(item) {
@@ -1439,6 +2631,9 @@
         category: item.category,
         categoryLabel: item.categoryLabel,
         difficulty: item.difficulty,
+        level: item.level || null,
+        levelLabel: item.levelLabel || "",
+        twin: !!item.twin,
         topic: "applied",
         topicLabel: `🔥 ${item.categoryLabel}`,
         wordText: item.prompt,
@@ -1485,12 +2680,8 @@
     function generateProblem(topic) {
       let chosen = topic;
       if (topic === "applied") {
-        const list = getFilteredApplied();
-        if (list.length > 0) {
-          const item = list[appliedCursor % list.length];
-          appliedCursor = (appliedCursor + 1) % list.length;
-          return makeAppliedProblemObject(item);
-        }
+        const picked = pickNextApplied();
+        if (picked) return picked;
         chosen = "mix";
       }
       if (topic === "custom") {
@@ -1720,14 +2911,24 @@
       const diffBadge = document.getElementById("diffBadge");
       if (p.isApplied && p.difficulty) {
         diffBadge.style.display = "inline-flex";
-        const idxInfo = `${((appliedCursor - 1 + getFilteredApplied().length) % Math.max(1, getFilteredApplied().length)) + 1}/${getFilteredApplied().length}`;
-        diffBadge.textContent = `${p.difficulty} · ${idxInfo}`;
-        diffBadge.className = "diff-badge" + (p.difficulty === "도전" ? " hard" : "");
+        if (p.twin) {
+          diffBadge.textContent = `🔁 집중 보강 · ${p.level}단계 ${p.levelLabel}`;
+          diffBadge.className = "diff-badge twin";
+        } else if (p.isApplied && p.level) {
+          diffBadge.textContent = `${p.level}단계 ${p.levelLabel} · ${currentAppliedPos.idx}/${currentAppliedPos.total}`;
+          diffBadge.className = "diff-badge" + (p.level >= 3 ? " hard" : "");
+        } else {
+          diffBadge.textContent = p.difficulty;
+          diffBadge.className = "diff-badge" + (p.difficulty === "도전" ? " hard" : "");
+        }
       } else {
         diffBadge.style.display = "none";
       }
 
       document.getElementById("appliedFilterBar").classList.toggle("show", currentTopic === "applied");
+      const levelBarEl = document.getElementById("levelBar");
+      if (levelBarEl) levelBarEl.classList.toggle("show", currentTopic === "applied");
+      updateNextLevelBanner();
 
       const stage = document.getElementById("problemStage");
       if (p.isApplied) {
@@ -1884,10 +3085,7 @@
       if (autoSpeak) speakAllSteps();
     }
 
-    function startNewProblem(topic = currentTopic) {
-      stopVoice();
-      currentTopic = topic;
-      currentProblem = generateProblem(topic);
+    function resetProblemView() {
       qInput = "";
       rInput = "0";
       rTouched = false;
@@ -1912,10 +3110,39 @@
       // Greet softly in chat for this problem
       const chatLog = document.getElementById("chatLog");
       chatLog.innerHTML = "";
-      const greet = currentProblem.isApplied
-        ? `새 응용문제야! (${currentProblem.categoryLabel}) 차근차근 읽어보고, 헷갈리면 힌트나 "✨ 제미나이 설명 듣기"를 눌러 줘!`
+      const greet = currentProblem.twin
+        ? `🔁 집중 보강 문제야! (${currentProblem.level}단계 ${currentProblem.levelLabel} · ${currentProblem.categoryLabel}) 같은 유형을 새 숫자로 계속 연습해 보자!`
+        : currentProblem.isApplied
+        ? `새 문제야! (${currentProblem.level ? currentProblem.level + "단계 " + currentProblem.levelLabel + " · " : ""}${currentProblem.categoryLabel}) 차근차근 읽어보고, 헷갈리면 힌트나 "✨ 제미나이 설명 듣기"를 눌러 줘!`
         : `새 문제야! ${currentProblem.a} ÷ ${currentProblem.b} 풀어볼까? 막히면 힌트나 풀이 보기를 누르거나, 여기다 말로 물어봐!`;
       addChatMessage("bot", greet, false);
+    }
+
+    function startNewProblem(topic = currentTopic) {
+      stopVoice();
+      currentTopic = topic;
+      currentProblem = generateProblem(topic);
+      resetProblemView();
+    }
+
+    /* 오답 노트·기록에서 특정 문제를 바로 다시 풀 때 */
+    function startSpecificApplied(rawItem) {
+      stopVoice();
+      currentTopic = "applied";
+      setActiveTopicButton("applied");
+      if (rawItem.level) {
+        currentLevel = String(rawItem.level);
+        persistLevel();
+      }
+      appliedSub = "all";
+      twinMode = false;
+      bannerDismissedFor = null;
+      syncFilterUI();
+      currentProblem = makeAppliedProblemObject(rawItem);
+      const list = getFilteredApplied();
+      const pos = list.findIndex((it) => String(it.id) === String(rawItem.id));
+      currentAppliedPos = { idx: pos >= 0 ? pos + 1 : 0, total: list.length };
+      resetProblemView();
     }
 
     /* =====================================================================
@@ -2076,6 +3303,7 @@
           state.solved += 1;
           saveState();
         }
+        recordLearning(true);
         const msg = p.isApplied
           ? (p.answerType === "single"
             ? `정답이에요! 멋져요! 답은 ${p.quotient}${p.unit}이고, ${p.steps[p.steps.length - 1].speech}`
@@ -2092,6 +3320,7 @@
       } else {
         state.streak = 0;
         saveState();
+        recordLearning(false);
         let coach = "";
         if (p.isApplied && p.answerType === "single") {
           if (p.category === "roundup" && userQ === p.quotient - 1) {
@@ -2643,15 +3872,6 @@
     document.getElementById("geminiExplainBtn").addEventListener("click", handleGeminiExplain);
     document.getElementById("speakAllBtn").addEventListener("click", speakAllSteps);
 
-    document.querySelectorAll(".sub-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll(".sub-pill").forEach((x) => x.classList.remove("active"));
-        pill.classList.add("active");
-        appliedSub = pill.dataset.sub;
-        appliedCursor = 0;
-        startNewProblem("applied");
-      });
-    });
     document.getElementById("stopVoiceBtn").addEventListener("click", stopVoice);
     document.getElementById("prevStepBtn").addEventListener("click", () => {
       activeStepIdx = Math.max(0, activeStepIdx - 1);
@@ -2756,6 +3976,9 @@
     // Boot
     saveState();
     setupMic();
+    syncFilterUI();
+    renderDailyStrip();
+    bindStudyLogUI();
     startNewProblem("applied");
   </script>
 </body>
