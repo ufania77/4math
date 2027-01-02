@@ -239,6 +239,16 @@
     }, function (err) { clearTimeout(timer); throw err; });
   }
 
+  /* 긴 사전 뜻을 깔끔하게 한 줄~두 줄로 줄인다 */
+  function clipText(raw, max) {
+    var s = String(raw || "").replace(/\s+/g, " ").trim();
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max - 1);
+    var sp = cut.lastIndexOf(" ");
+    if (sp > max * 0.55) cut = cut.slice(0, sp);
+    return cut.replace(/[\s,;:.]+$/, "") + "…";
+  }
+
   function lookupEnglish(word) {
     var url = "https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word.toLowerCase());
     return fetchJson(url).then(function (data) {
@@ -250,17 +260,27 @@
           if (entry.phonetics[i] && entry.phonetics[i].text) { phonetic = entry.phonetics[i].text; break; }
         }
       }
-      var defs = [], example = "";
       var meanings = Array.isArray(entry.meanings) ? entry.meanings : [];
-      for (var m = 0; m < meanings.length && defs.length < 3; m++) {
+      var defs = [], example = "";
+      for (var m = 0; m < meanings.length; m++) {
         var mean = meanings[m] || {};
         var pos = mean.partOfSpeech || "";
         var list = Array.isArray(mean.definitions) ? mean.definitions : [];
-        for (var d = 0; d < list.length && defs.length < 3; d++) {
+        for (var d = 0; d < list.length; d++) {
           var def = list[d] || {};
           if (!def.definition) continue;
-          defs.push({ pos: pos, def: String(def.definition) });
-          if (!example && def.example) example = String(def.example);
+          if (!example && def.example) example = clipText(def.example, 96);
+          if (defs.length < 2) defs.push({ pos: pos, def: clipText(def.definition, 96) });
+        }
+        if (defs.length >= 2 && example) break;
+      }
+      if (!defs.length) {
+        // 뜻이 전부 너무 길어도 첫 정의 하나는 보여 준다
+        for (var mm = 0; mm < meanings.length && !defs.length; mm++) {
+          var dl = (meanings[mm] && meanings[mm].definitions) || [];
+          for (var dd = 0; dd < dl.length; dd++) {
+            if (dl[dd] && dl[dd].definition) { defs.push({ pos: meanings[mm].partOfSpeech || "", def: clipText(dl[dd].definition, 96) }); break; }
+          }
         }
       }
       if (!defs.length) return { found: false };
