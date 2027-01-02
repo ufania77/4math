@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="초1 국어 학습노트" />
-  <meta name="theme-color" content="#254061" />
+  <meta name="theme-color" content="#F6F7F9" />
   <title>초1 국어 학습노트 · 240문제</title>
   <style>
     :root {
@@ -602,6 +602,301 @@
       .pg-key { height: 62px; font-size: 26px; }
       .day-mode-note { display: none; }
     }
+    /* ============================================================
+       🎨 공부앱 v2.1 — 무채색(Neutral) 베이스 + 범수(초1) 소프트 파란색 포인트
+       기존 노트 CSS 뒤에 이어 붙여 색·표면·입체감만 덮어씁니다.
+       ============================================================ */
+    :root {
+      --canvas: #F6F7F9;
+      --paper: #F6F7F9;
+      --card: #FFFFFF;
+      --card-soft: #F7F8FA;
+      --chip: #F1F3F5;
+      --line: #E5E7EB;
+      --line-strong: #D1D5DB;
+      --grid: #E5E7EB;
+      --lip: #D6DAE1;
+      --ink: #1F2329;
+      --ink-muted: #6B7280;
+      --charcoal: #262A33;
+      --charcoal-dark: #15181E;
+      /* 범수 시그니처: 소프트 파란색 — 포인트(아이콘·진도 채움·활성 탭·주요 CTA)에만 */
+      --navy: #7EA4F0;
+      --navy-dark: #547FD6;
+      --navy-soft: #F2F6FE;
+      --accent-ink: #3D66BE;
+      --blue-border: #CBDDF9;
+      /* 의미 색도 부드럽게 (정답·오답·힌트) */
+      --terra: #F09A9A;
+      --terra-dark: #C25B5B;
+      --terra-bg: #FDF3F3;
+      --sage: #7BD0B4;
+      --sage-dark: #2E8F72;
+      --sage-bg: #F0FAF6;
+      --amber: #F0C27B;
+      --amber-dark: #96651C;
+      --amber-bg: #FFF9EE;
+      --radius: 24px;
+      --shadow: 0 4px 0 #D6DAE1, 0 10px 20px rgba(31, 35, 41, 0.05);
+      --shadow-soft: 0 2px 0 #D6DAE1;
+    }
+
+    html, body {
+      background-color: var(--canvas);
+      background-image: none;
+    }
+
+    /* ---------- Header ---------- */
+    .topbar {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--line);
+      box-shadow: none;
+    }
+    .brand-badge {
+      border-radius: 15px; background: var(--navy); color: var(--ink);
+      box-shadow: 0 3px 0 var(--navy-dark); font-weight: 900;
+    }
+    .brand-title { color: var(--ink); font-weight: 900; }
+    .brand-sub { color: var(--ink-muted); }
+    .icon-btn {
+      border: 1.5px solid var(--line); background: var(--card); color: #374151;
+      border-radius: 999px; box-shadow: 0 3px 0 var(--lip); font-weight: 800;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--card); border-color: var(--line-strong); color: var(--ink); }
+    .icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
+    .icon-btn.parent-btn { background: var(--charcoal); border-color: var(--charcoal); color: #FFFFFF; box-shadow: 0 3px 0 var(--charcoal-dark); }
+    .icon-btn.parent-btn:hover { background: var(--charcoal-dark); }
+    .stat-pill {
+      border: 1.5px solid var(--line); background: var(--card); box-shadow: 0 3px 0 var(--lip);
+      color: #374151; font-weight: 800;
+    }
+    .stat-pill.stars { background: var(--card); border-color: var(--line); box-shadow: 0 3px 0 var(--lip); color: var(--ink); }
+    .stat-pill.streak { background: var(--navy-soft); border-color: var(--blue-border); box-shadow: 0 3px 0 var(--blue-border); color: var(--accent-ink); }
+
+    /* ---------- Mode tabs → 3D pill tabs (활성 탭만 소프트 포인트) ---------- */
+    .topic-strip { padding: 12px 20px 0; border-bottom: none; gap: 8px; }
+    .topic-btn {
+      border: 1.5px solid var(--line); background: var(--card); color: #4B5563;
+      border-radius: 999px; padding: 10px 16px; min-height: 48px; font-size: 15px; font-weight: 800;
+      white-space: nowrap; box-shadow: 0 3px 0 var(--lip);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .topic-btn:hover { background: var(--card); color: var(--ink); border-color: var(--line-strong); }
+    .topic-btn.active {
+      background: var(--navy); border-color: var(--navy); color: var(--ink); font-weight: 900;
+      box-shadow: 0 3px 0 var(--navy-dark);
+    }
+    .topic-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
+    .topic-btn.active:active { box-shadow: 0 1px 0 var(--navy-dark); }
+    .topic-btn .cnt { background: var(--chip); color: #4B5563; min-width: 28px; height: 28px; font-size: 13px; }
+    .topic-btn.active .cnt { background: rgba(31, 35, 41, 0.10); color: var(--ink); }
+    .topic-btn .review-dot { background: var(--terra-bg); color: var(--terra-dark); border: 1.5px solid #F3C4C4; }
+    .day-mode-note { color: var(--ink-muted); padding-bottom: 10px; }
+
+    /* ---------- Daily goal strip → white 3D card + thick capsule gauge ---------- */
+    .daily-strip {
+      margin: 10px 20px 0; padding: 12px 16px; gap: 10px 16px;
+      background: var(--card); border: 2px solid var(--line); border-radius: 20px;
+      box-shadow: 0 3px 0 var(--lip);
+    }
+    .daily-label { color: var(--ink); font-weight: 800; }
+    .daily-label b { color: var(--accent-ink); }
+    .daily-track { height: 18px; background: var(--line); border: none; }
+    .daily-fill { background: var(--navy); }
+    .daily-msg { color: var(--ink-muted); font-weight: 700; }
+    .daily-strip.done { background: var(--navy-soft); border-color: var(--blue-border); box-shadow: 0 3px 0 var(--blue-border); }
+    .daily-strip.done .daily-fill { background: var(--navy-dark); }
+    .daily-strip.done .daily-msg, .daily-strip.done .daily-label b { color: var(--accent-ink); }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+      box-shadow: 0 4px 0 var(--lip), 0 10px 20px rgba(31, 35, 41, 0.04);
+    }
+    .mode-pill { background: var(--navy); color: var(--ink); box-shadow: 0 3px 0 var(--navy-dark); font-weight: 900; }
+    .mode-pill.weekend-pill { background: var(--charcoal); color: #FFFFFF; box-shadow: 0 3px 0 var(--charcoal-dark); }
+    .mode-pill.practice-pill { background: #3A404C; color: #FFFFFF; box-shadow: 0 3px 0 var(--charcoal-dark); }
+    .weekend-tip { background: var(--card-soft); border: 1.5px solid var(--line); color: var(--ink); }
+
+    .badge { background: var(--navy-soft); color: var(--accent-ink); font-weight: 900; }
+    .badge.sub { background: var(--chip); border: 1.5px solid var(--line); color: #4B5563; }
+    .diff-badge { background: var(--chip); color: #4B5563; border: 1.5px solid var(--line); }
+    .diff-badge.hard, .diff-badge.focus { background: var(--terra-bg); color: var(--terra-dark); border-color: #F3C4C4; }
+
+    .mini-btn {
+      border: 1.5px solid var(--line); background: var(--card); color: #374151;
+      border-radius: 14px; box-shadow: 0 3px 0 var(--lip); font-weight: 800;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .mini-btn:hover { background: var(--card-soft); border-color: var(--line-strong); }
+    .mini-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
+    .mini-btn.speaking { background: var(--navy-soft); border-color: var(--blue-border); color: var(--accent-ink); }
+    .mini-btn[aria-expanded="true"] { background: var(--navy-soft); border-color: var(--blue-border); color: var(--accent-ink); }
+
+    /* ---------- Problem stage → clean neutral panel ---------- */
+    .problem-stage { background: var(--card-soft); border: 1.5px solid var(--line); border-radius: 20px; }
+    .passage-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; }
+    .passage-tag { background: var(--chip); border: 1.5px solid var(--line); color: #4B5563; }
+    .prompt-text { color: var(--ink); }
+
+    .listen-big {
+      background: var(--navy); color: var(--ink); border-radius: 18px;
+      box-shadow: 0 4px 0 var(--navy-dark);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+    .listen-big:active { background: var(--navy-dark); transform: translateY(2px); box-shadow: 0 2px 0 var(--navy-dark); }
+    .listen-slow {
+      background: var(--chip); color: var(--ink); border: 1.5px solid var(--line); border-radius: 18px;
+      box-shadow: 0 4px 0 var(--lip);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .listen-slow:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--lip); }
+
+    /* ---------- Choices → 3D answer tiles with press feel ---------- */
+    .choice-btn {
+      border: 2px solid var(--line); background: var(--card); color: var(--ink);
+      border-radius: 18px; box-shadow: 0 4px 0 var(--lip);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .choice-btn:hover { border-color: var(--line-strong); background: var(--card-soft); }
+    .choice-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--lip); }
+    .choice-btn:focus-visible { outline: 3px solid var(--navy-dark); outline-offset: 2px; }
+    .choice-num { background: var(--chip); color: #4B5563; font-weight: 900; }
+    .choice-btn.selected { border-color: var(--navy); background: var(--navy-soft); box-shadow: 0 4px 0 var(--navy-dark); color: var(--ink); }
+    .choice-btn.selected .choice-num { background: var(--navy); color: var(--ink); }
+    .choice-btn.correct { border-color: var(--sage); background: var(--sage-bg); color: var(--sage-dark); box-shadow: 0 4px 0 var(--sage-dark); }
+    .choice-btn.correct .choice-num { background: var(--sage); color: #FFFFFF; }
+    .choice-btn.wrong { border-color: var(--terra); background: var(--terra-bg); color: var(--terra-dark); box-shadow: 0 4px 0 var(--terra-dark); }
+    .choice-btn.wrong .choice-num { background: var(--terra); color: #FFFFFF; }
+    .choice-btn:disabled { cursor: default; }
+    .choice-btn:disabled:active { transform: none; box-shadow: 0 4px 0 var(--lip); }
+    .choice-btn.correct:disabled:active { box-shadow: 0 4px 0 var(--sage-dark); }
+    .choice-btn.wrong:disabled:active { box-shadow: 0 4px 0 var(--terra-dark); }
+    .choice-btn.selected:disabled:active { box-shadow: 0 4px 0 var(--navy-dark); }
+
+    /* ---------- Hint / actions / feedback ---------- */
+    .hint-box { background: var(--amber-bg); color: var(--amber-dark); border: 1.5px solid #F3DCB4; border-radius: 16px; }
+    .btn-primary, .btn-amber, .btn-green, .btn-outline, .btn-sage {
+      border-radius: 16px; transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+    .btn-primary { background: var(--navy); color: var(--ink); box-shadow: 0 4px 0 var(--navy-dark); }
+    .btn-primary:active { background: var(--navy-dark); transform: translateY(2px); box-shadow: 0 2px 0 var(--navy-dark); }
+    .btn-primary:disabled { background: var(--line); color: #9CA3AF; box-shadow: 0 4px 0 #C9CED6; opacity: 1; }
+    .btn-amber { background: var(--chip); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 0 4px 0 var(--lip); }
+    .btn-amber:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--lip); }
+    .btn-green, .btn-sage { background: var(--navy); color: var(--ink); box-shadow: 0 4px 0 var(--navy-dark); }
+    .btn-green:active, .btn-sage:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--navy-dark); }
+    .btn-outline { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); box-shadow: 0 4px 0 var(--lip); }
+    .btn-outline:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--lip); }
+    .feedback.ok { background: var(--sage-bg); color: var(--sage-dark); border: 1.5px solid #A9E2D0; }
+    .feedback.no { background: var(--terra-bg); color: var(--terra-dark); border: 1.5px solid #F3C4C4; }
+    .feedback .vocab-save-note { color: var(--accent-ink); }
+
+    /* ---------- Solution ---------- */
+    .answer-line { background: var(--sage-bg); border: 1.5px solid #A9E2D0; color: var(--sage-dark); }
+    .step-item { border: 1.5px solid var(--line); border-radius: 16px; }
+    .step-num { background: var(--chip); color: var(--ink); }
+    .hint-recap { background: var(--amber-bg); border: 1.5px solid #F3DCB4; color: var(--amber-dark); }
+
+    /* ---------- Scratchpad ---------- */
+    .scratch-head { background: var(--card-soft); border-bottom: 1.5px solid var(--line); }
+    .scratch-title { color: var(--ink); }
+    .canvas-wrap { border: 1.5px solid var(--line); background-color: #FFFFFF; }
+
+    /* ---------- Modals ---------- */
+    .modal-backdrop { background: rgba(20, 23, 28, 0.42); }
+    .modal { background: var(--card); border: 2px solid var(--line); border-radius: 24px; box-shadow: 0 6px 0 var(--lip), 0 22px 50px rgba(31, 35, 41, 0.20); }
+    .field select { border: 1.5px solid var(--line); border-radius: 14px; background: var(--card-soft); }
+    .toggle-row { background: var(--card-soft); border: 1.5px solid var(--line); border-radius: 14px; }
+    .voice-tip { background: var(--card-soft); border: 1.5px solid var(--line); color: #4B5563; }
+
+    /* ---------- Report & analysis ---------- */
+    .report-hero { background: var(--card-soft); border: 1.5px solid var(--line); }
+    .report-score, .report-score-cell b { color: var(--ink); }
+    .report-score-cell { border: 1.5px solid var(--line); }
+    .report-section { border: 1.5px solid var(--line); }
+    .report-wrong-item { border: 1.5px solid #F3C4C4; background: var(--terra-bg); }
+    .report-cleared-item { border: 1.5px solid #A9E2D0; background: var(--sage-bg); }
+    .bonus-hero { border: 1.5px solid #F3DCB4; background: var(--amber-bg); }
+    .bonus-hero p { color: var(--amber-dark); }
+    .pg-title { color: var(--ink); }
+    .pg-key { border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 18px; box-shadow: 0 3px 0 var(--lip); font-weight: 900; }
+    .pg-key:hover { background: var(--card-soft); }
+    .pg-key:active { transform: translateY(2px); background: var(--chip); box-shadow: 0 1px 0 var(--lip); }
+    .pg-key.fn { color: var(--ink-muted); }
+    .pg-dot { border-color: var(--line-strong); }
+    .pg-dot.filled { background: var(--navy-dark); border-color: var(--navy-dark); }
+    .chart-bar { background: #D1D5DB; }
+    .chart-col.some .chart-bar { background: #9CA3AF; }
+    .chart-col.done .chart-bar { background: var(--navy-dark); }
+    .diag-track { background: var(--line); }
+    .sum-card { border: 1.5px solid var(--line); }
+    .sum-card.today { background: var(--navy-soft); border-color: var(--blue-border); }
+    .sum-card.today .v { color: var(--accent-ink); }
+    .sum-card.goal-done { background: var(--sage-bg); border-color: #A9E2D0; }
+    .chart-wrap { border: 1.5px solid var(--line); }
+    .day-row { border: 1.5px solid var(--line); }
+    .day-row.today { border-color: var(--blue-border); background: var(--navy-soft); }
+    .day-score { color: var(--ink); }
+    .badge-goal, .sum-card.goal-done { border-color: #A9E2D0; }
+    .diag-box { border: 1.5px solid var(--line); }
+    .diag-row { border: 1.5px solid var(--line); }
+    .diag-row.weak { border-color: #F3C4C4; }
+    .danger-btn { border: 1.5px solid #F3C4C4; }
+
+    /* ---------- English vocab ---------- */
+    .vocab-title { color: var(--ink); }
+    .vocab-add-form input { border: 1.5px solid var(--line); background: var(--card-soft); }
+    .vocab-filters .pill { border: 1.5px solid var(--line); background: var(--card); color: #4B5563; box-shadow: 0 3px 0 var(--lip); }
+    .vocab-filters .pill.active { background: var(--navy); border-color: var(--navy); color: var(--ink); box-shadow: 0 3px 0 var(--navy-dark); }
+    .vocab-card { border: 2px solid var(--line); box-shadow: 0 4px 0 var(--lip); }
+    .vocab-card:hover { border-color: var(--line-strong); }
+    .vocab-card.review-needed { border-color: #F3C4C4; background: #FFFAFA; }
+    .vocab-card.memorized { background: #F8FDFB; border-color: #A9E2D0; }
+    .vc-badge.review { border: 1.5px solid #F3C4C4; }
+    .vc-badge.done { border: 1.5px solid #A9E2D0; }
+    .vc-badge.new { background: var(--navy-soft); color: var(--accent-ink); }
+    .vc-meaning { color: var(--accent-ink); }
+    .vc-mem-btn { border: 1.5px solid var(--blue-border); background: var(--navy-soft); color: var(--ink); box-shadow: 0 3px 0 var(--blue-border); }
+    .vc-mem-btn.active { background: var(--navy); border-color: var(--navy-dark); color: var(--ink); box-shadow: 0 3px 0 var(--navy-dark); }
+    .vocab-empty { border: 2px dashed var(--line-strong); }
+
+    /* ---------- 🔒 가족 PIN 잠금 화면 (v2.1 무채색 + 범수 소프트 블루 포인트) ---------- */
+    body #familyLock {
+      background-color: #F6F7F9;
+      background-image: none;
+      color: var(--ink);
+    }
+    body #familyLock .fl-card {
+      background: var(--card); border: 2px solid var(--line); border-radius: 28px;
+      box-shadow: 0 6px 0 var(--lip), 0 20px 40px rgba(31, 35, 41, 0.08);
+    }
+    body #familyLock .fl-title { color: var(--ink); font-weight: 900; letter-spacing: -0.025em; }
+    body #familyLock .fl-sub { color: var(--ink-muted); }
+    body #familyLock .fl-dot { border-color: var(--line-strong); }
+    body #familyLock .fl-dot.filled { background: var(--navy-dark); border-color: var(--navy-dark); }
+    body #familyLock .fl-msg { color: var(--terra-dark); }
+    body #familyLock .fl-key {
+      border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 16px;
+      font-weight: 900; box-shadow: 0 3px 0 var(--lip);
+      transition: background 0.1s, transform 0.08s, box-shadow 0.08s;
+    }
+    body #familyLock .fl-key:hover { background: var(--card-soft); }
+    body #familyLock .fl-key:active { transform: translateY(2px); background: var(--chip); box-shadow: 0 1px 0 var(--lip); }
+    body #familyLock .fl-key:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 2px; }
+    body #familyLock .fl-key.fl-fn { color: var(--ink-muted); }
+    body #familyLock .fl-foot { color: #9CA3AF; }
+
+    @media (max-width: 620px) {
+      .topbar { padding: 10px 12px; }
+      .topic-strip { padding: 10px 12px 0; }
+      .daily-strip { margin: 8px 12px 0; padding: 10px 12px; border-radius: 18px; }
+      .workspace, .workspace.pad-open { padding: 12px 12px 28px; }
+      .card { padding: 16px; border-radius: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -692,7 +987,7 @@
   </style>
   <section id="familyLock" role="dialog" aria-modal="true" aria-label="가족 PIN 잠금">
     <div class="fl-card" id="flCard">
-      <h1 class="fl-title">📓 나정이 학습노트</h1>
+      <h1 class="fl-title">📓 범수 학습노트</h1>
       <p class="fl-sub">가족 PIN 번호 4자리를 눌러 주세요</p>
       <div class="fl-dots" id="flDots" aria-hidden="true">
         <span class="fl-dot"></span><span class="fl-dot"></span><span class="fl-dot"></span><span class="fl-dot"></span>

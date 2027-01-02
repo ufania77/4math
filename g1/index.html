@@ -6,84 +6,128 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="범수 학습노트" />
-  <meta name="theme-color" content="#254061" />
+  <meta name="theme-color" content="#F6F7F9" />
   <title>범수 학습노트</title>
   <style>
     :root {
-      --paper: #F6F2E8; --card: #FFFDF8; --card-soft: #FBF8F0; --line: #E2D9C8; --line-strong: #CFC3AC;
-      --ink: #22201E; --ink-muted: #6E6659; --navy: #254061; --navy-dark: #1B3049; --navy-soft: #E6ECF3;
-      --terra: #C25539; --sage: #3F7D58; --sage-dark: #2F6344; --sage-bg: #E8F2EB; --amber: #D99A26; --amber-bg: #FBF2DE;
+      /* 🎨 v2.1 — 무채색 베이스 + 범수(초1) 소프트 파란색은 포인트에만 */
+      --canvas: #F6F7F9;
+      --card: #FFFFFF;
+      --card-soft: #F7F8FA;
+      --chip: #F1F3F5;
+      --line: #E5E7EB;
+      --line-strong: #D1D5DB;
+      --lip: #D6DAE1;
+      --ink: #1F2329;
+      --ink-muted: #6B7280;
+      --charcoal: #262A33;
+      --charcoal-dark: #15181E;
+      --blue: #7EA4F0; --blue-dark: #547FD6; --blue-soft: #F2F6FE; --blue-ink: #3D66BE; --blue-border: #CBDDF9;
       --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0; min-height: 100%; background-color: var(--paper);
-      background-image: radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.85), transparent 42%),
-        radial-gradient(circle at 88% 92%, rgba(246, 240, 226, 0.9), transparent 46%);
+      margin: 0; padding: 0; min-height: 100%;
+      background-color: var(--canvas);
       color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased;
       word-break: keep-all; overflow-wrap: break-word;
     }
     body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); min-height: 100dvh; display: flex; flex-direction: column; }
-    .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 36px 22px 48px; }
-    .hero { text-align: center; margin-bottom: 26px; }
-    .hero .badge {
-      display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--amber-bg);
-      border: 1px solid #EBD5A3; color: #8A5F12; font-size: 16px; font-weight: 900; margin-bottom: 12px;
-    }
-    .hero h1 { margin: 0; font-size: 38px; font-weight: 900; letter-spacing: -0.03em; color: var(--navy); }
-    .hero p { margin: 10px 0 0; font-size: 18px; font-weight: 800; color: var(--ink-muted); line-height: 1.55; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 26px;
-      box-shadow: 0 4px 16px rgba(34, 32, 30, 0.05); display: flex; flex-direction: column; gap: 12px;
-    }
-    .card .big { font-size: 54px; line-height: 1.1; }
-    .card .big.kor {
-      width: 60px; height: 60px; border-radius: 17px; background: var(--navy); color: #FFFDF8;
-      display: grid; place-items: center; font-size: 31px; font-weight: 900; line-height: 1;
-      box-shadow: 0 4px 10px rgba(37, 64, 97, 0.22);
-    }
-    .card h2 { margin: 0; font-size: 28px; font-weight: 900; color: var(--ink); }
-    .card p { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink-muted); line-height: 1.6; }
-    .card ul { margin: 2px 0 6px; padding-left: 22px; font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.75; }
-    .go {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 68px; margin-top: auto;
-      border-radius: 20px; background: var(--navy); color: #FFFDF8; font-size: 21px; font-weight: 900;
-      text-decoration: none; box-shadow: 0 4px 12px rgba(37, 64, 97, 0.22);
-    }
-    .go:active { transform: scale(0.98); }
-    .go.en { background: var(--sage); box-shadow: 0 4px 12px rgba(63, 125, 88, 0.22); }
-    .go.math { background: var(--terra); box-shadow: 0 4px 12px rgba(194, 85, 57, 0.22); }
-    .note {
-      margin-top: 24px; padding: 18px 20px; border-radius: 20px; background: var(--card-soft);
-      border: 1px solid var(--line); font-size: 16px; font-weight: 800; color: var(--ink-muted); line-height: 1.7;
-    }
-    .note b { color: var(--ink); }
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 14px 16px 42px; }
     .back-home { margin: 0 0 8px; }
     .back-home a {
-      display: inline-block; padding: 7px 14px; border-radius: 999px;
-      background: #FFFDF8; border: 1px solid var(--line); color: var(--navy);
-      font-size: 14px; font-weight: 800; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 14px; border-radius: 999px;
+      background: var(--card); border: 1.5px solid var(--line); box-shadow: 0 3px 0 var(--lip);
+      color: var(--ink); font-size: 13.5px; font-weight: 800; text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
     }
-    .back-home a:hover, .back-home a:focus-visible { background: var(--navy-soft); border-color: var(--navy); }
-    #familyLock .fl-home {
-      display: block; margin-top: 14px; text-align: center;
-      font-size: 13.5px; font-weight: 800; color: #254061; text-decoration: none;
+    .back-home a:hover, .back-home a:focus-visible { border-color: var(--blue-dark); }
+    .back-home a:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
+
+    .hero { text-align: center; margin: 8px 0 20px; }
+    .hero .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 999px;
+      background: var(--blue-soft); border: 1.5px solid var(--blue-border); color: var(--blue-ink);
+      font-size: 13px; font-weight: 900; margin-bottom: 10px;
     }
-    #familyLock .fl-home:hover { text-decoration: underline; }
+    .hero h1 { margin: 0; font-size: clamp(28px, 8vw, 37px); font-weight: 900; letter-spacing: -0.035em; color: var(--ink); line-height: 1.2; }
+    .hero p { margin: 10px auto 0; max-width: 580px; font-size: 14.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.6; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch; }
+
+    /* 과목 3D 카드 — 무채색 화이트 + 좌측 얇은 소프트 블루 포인트 바 */
+    .card {
+      position: relative; overflow: hidden;
+      background: var(--card);
+      border: 2px solid var(--line); border-radius: 24px; padding: 20px 18px 18px 22px;
+      box-shadow: 0 4px 0 var(--lip), 0 10px 20px rgba(31, 35, 41, 0.05);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--blue); }
+    .card.kor, .card.en, .card.math { --accent: #7EA4F0; --accent-dark: #547FD6; --accent-soft: #F2F6FE; }
+
+    .card .big {
+      width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center;
+      font-size: 28px; line-height: 1; background: var(--chip);
+      border: 1.5px solid var(--line); box-shadow: 0 3px 0 var(--lip);
+    }
+    .card .big.kor {
+      background: var(--blue); color: var(--ink); border-color: var(--blue);
+      box-shadow: 0 3px 0 var(--blue-dark); font-size: 31px; font-weight: 900;
+    }
+    .card h2 { margin: 2px 0 0; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
+    .card p { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.6; }
+    .card ul { margin: 2px 0 4px; padding-left: 20px; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.7; }
+    .card ul li::marker { color: var(--blue-dark); }
+    .go {
+      display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: auto;
+      padding: 12px 16px; border-radius: 16px; background: var(--blue); color: var(--ink);
+      font-size: 18px; font-weight: 900; text-decoration: none;
+      box-shadow: 0 4px 0 var(--blue-dark);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .go:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--blue-dark); }
+    .go:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 2px; }
+    .go.en, .go.math { background: var(--blue); box-shadow: 0 4px 0 var(--blue-dark); }
+
+    .note {
+      margin-top: 20px; padding: 14px 16px; border-radius: 18px; background: var(--card);
+      border: 1.5px solid var(--line); box-shadow: 0 3px 0 var(--lip);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.65;
+    }
+    .note b { color: var(--ink); }
+
+    /* 🔒 초1 잠금 화면 v2.1 (무채색 + 소프트 블루 포인트) — 공용 잠금 스타일 뒤에서 덮어씀 */
+    body #familyLock { background-color: #F6F7F9; background-image: none; color: #1F2329; }
+    body #familyLock .fl-card { background: #FFFFFF; border: 2px solid #E5E7EB; border-radius: 28px; box-shadow: 0 6px 0 #D6DAE1, 0 20px 40px rgba(31, 35, 41, 0.08); }
+    body #familyLock .fl-title { color: #1F2329; font-weight: 900; letter-spacing: -0.025em; }
+    body #familyLock .fl-sub { color: #6B7280; }
+    body #familyLock .fl-dot { border-color: #D1D5DB; }
+    body #familyLock .fl-dot.filled { background: #547FD6; border-color: #547FD6; }
+    body #familyLock .fl-msg { color: #C25B5B; }
+    body #familyLock .fl-key { border: 2px solid #E5E7EB; background: #FFFFFF; color: #1F2329; border-radius: 16px; font-weight: 900; box-shadow: 0 3px 0 #D6DAE1; }
+    body #familyLock .fl-key:hover { background: #F7F8FA; }
+    body #familyLock .fl-key:active { transform: translateY(2px); background: #F1F3F5; box-shadow: 0 1px 0 #D6DAE1; }
+    body #familyLock .fl-key:focus-visible { outline: 3px solid #262A33; outline-offset: 2px; }
+    body #familyLock .fl-key.fl-fn { color: #6B7280; }
+    body #familyLock .fl-foot { color: #9CA3AF; }
+    body #familyLock .fl-home { color: #3D66BE; }
+
     @media (max-width: 640px) {
-      .wrap { padding: 18px 16px 36px; }
-      .hero { margin-bottom: 20px; }
-      .hero .badge { font-size: 14px; padding: 7px 14px; }
-      .hero h1 { font-size: 32px; }
-      .hero p { font-size: 15px; margin-top: 8px; }
-      .cards { gap: 16px; }
-      .card { padding: 20px 18px; border-radius: 22px; }
-      .card h2 { font-size: 25px; }
-      .card p { font-size: 15.5px; }
-      .card ul { font-size: 15px; padding-left: 20px; }
-      .go { min-height: 60px; font-size: 19px; border-radius: 17px; }
-      .note { margin-top: 18px; padding: 15px 16px; font-size: 14px; border-radius: 17px; }
+      .wrap { padding: 12px 14px 36px; }
+      .hero { margin: 6px 0 16px; }
+      .hero .badge { font-size: 12.5px; padding: 6px 13px; }
+      .hero h1 { font-size: 30px; }
+      .hero p { font-size: 13.5px; }
+      .hero p br { display: none; }
+      .cards { gap: 14px; }
+      .card { padding: 18px 16px 16px 20px; border-radius: 22px; }
+      .card .big { width: 54px; height: 54px; font-size: 26px; border-radius: 16px; }
+      .card h2 { font-size: 22px; }
+      .card p { font-size: 14px; }
+      .card ul { font-size: 13.5px; }
+      .go { min-height: 54px; font-size: 17px; }
+      .note { margin-top: 16px; padding: 13px 14px; font-size: 13px; border-radius: 16px; }
     }
   </style>
 </head>
@@ -403,14 +447,14 @@
 
   <div class="wrap">
     <div class="back-home"><a href="../index.html">← 우리 가족 학습관</a></div>
-    <div class="hero">
+    <header class="hero">
       <div class="badge">🐣 초1 · 국어·영어·수학</div>
       <h1>범수 학습노트</h1>
       <p>국어 240문제 · 영어 240문제 + 단어장 80개 · 수학 300문제 + 무한 생성<br>평일에는 🎯 오늘의 공부 15문제, 주말에는 🗓️ 주말 복습 10문제!</p>
-    </div>
+    </header>
 
     <div class="cards">
-      <section class="card">
+      <section class="card kor">
         <div class="big kor" aria-hidden="true">가</div>
         <h2>국어 학습노트</h2>
         <p>한글 자음·모음부터 받침 낱말, 짧은 문장, 짧은 이야기 읽기까지 240문제!</p>
@@ -422,8 +466,8 @@
         </ul>
         <a class="go" href="./g1-korean.html">국어 학습노트 열기 →</a>
       </section>
-      <section class="card">
-        <div class="big">🔡</div>
+      <section class="card en">
+        <div class="big" aria-hidden="true">🔡</div>
         <h2>영어 학습노트</h2>
         <p>알파벳과 첫소리 파닉스, 기초 단어, 듣기, 생활 영어 240문제와 단어장 80개!</p>
         <ul>
@@ -435,8 +479,8 @@
         </ul>
         <a class="go en" href="./g1-english.html">영어 학습노트 열기 →</a>
       </section>
-      <section class="card">
-        <div class="big">🔢</div>
+      <section class="card math">
+        <div class="big" aria-hidden="true">🔢</div>
         <h2>수학 학습노트</h2>
         <p>9까지의 수부터 시계 보기·두 자리 덧뺄셈까지 6단원 300문제와 무한 생성!</p>
         <ul>
