@@ -1487,6 +1487,38 @@
     var WEEKEND_SET_KEY = PREFIX + "weekend_set_v1";
     var VOCAB_KEY = PREFIX + "vocab_v1";
 
+    /* 🔄 새로고침(reload) 복원 — 마지막으로 보던 화면(모드 · 문제 번호)을 localStorage 에 실시간 저장 */
+    var RESUME_KEY = PREFIX + "resume_v1";
+    function saveResume(patch) {
+      try {
+        var cur = loadStore(RESUME_KEY, null) || {};
+        var next = Object.assign({}, cur, patch || {}, { date: todayKey(), at: Date.now() });
+        saveStore(RESUME_KEY, next);
+      } catch (e) {}
+    }
+    function loadResume() {
+      try {
+        var r = loadStore(RESUME_KEY, null);
+        if (!r || typeof r !== "object") return null;
+        if (String(r.date || "") !== todayKey()) return null;   // 다른 날 기록은 무시
+        return r;
+      } catch (e) { return null; }
+    }
+    function restoreResume(mode, saved) {
+      var r = saved || loadResume();
+      if (!r) return false;
+      if (!dailySet || dailySet.completed) return false;   // 이미 완료된 세트는 완료 성적표/잠금 상태 그대로
+      if (r.mode === "vocab" && HAS_VOCAB) { openVocab(); return true; }   // 📒 단어장 탭 그대로
+      if (r.mode !== "today") return false;
+      var idx = Number(r.index);
+      if (Number.isFinite(idx) && idx >= 0 && idx < dailySet.items.length && idx !== dailySet.index) {
+        dailySet.index = Math.round(idx);
+        saveDailySet();
+        showProblem();
+      }
+      return true;
+    }
+
     var TODAY_TARGET = 20;      // 진단 20 (+ 80점 이하일 때 보충 10)
     var DIAG_LEN = 20;
     var REINFORCE_LEN = 10;
@@ -2303,6 +2335,7 @@
       if (!item) { idx = 0; item = set.items[0]; }
       var p = problemFromSetItem(item, set, idx);
       if (!p) return;
+      if (!opts.retry) saveResume({ mode: currentTopic, index: idx });   // 🔄 지금 보고 있는 문제 번호 실시간 저장
       currentProblem = p;
       selectedIdx = -1;
       answered = false;
@@ -3077,6 +3110,7 @@
       if (!HAS_VOCAB) return;
       stopVoice();
       currentTopic = "vocab";
+      saveResume({ mode: "vocab" });   // 🔄 새로고침해도 📒 단어장 탭 그대로
       inRetry = false;
       setActiveTopicButton("vocab");
       var sw = $("studyWorkspace"); if (sw) sw.hidden = true;
@@ -4033,6 +4067,7 @@
 
     /* ---------- Boot ---------- */
     function boot() {
+      var bootResume = loadResume();   // 초기 showProblem 이 resume 을 덮어쓰기 전에 먼저 읽어 둔다
       applyConfigToSettings();
       savePrefs();
       parentPaint();
@@ -4048,6 +4083,7 @@
       showProblem();
       if (dailySet && dailySet.completed) openTodayReport();
       if (/[?&]refill=1/.test(location.search)) enterRefill("today");
+      else restoreResume("today", bootResume);   // 🔄 새로고침해도 보던 화면(문제 번호 · 단어장) 그대로
       setInterval(function () {
         if (document.hidden) return;
         syncDayModeUI();
@@ -4074,6 +4110,103 @@
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();
+  })();
+  </script>
+  <!-- ☁️ 실시간 시트 연동 클라이언트 + 🔍 사전 팝업 -->
+  <script src="../sync-client.js"></script>
+  <script src="../quick-dict.js"></script>
+  <!-- ☁️ 실시간 시트 연동 브리지 — sync-client.js 가 설정된 기기에서만 조용히 동작 (미설정 · 미로드 시 완전 no-op) -->
+  <script>
+  (function () {
+    "use strict";
+    var STUDENT = "beomsu", SUBJECT = "english";
+    var WATCH = { "najeong_g1_en_daily_log_v1": 1, "najeong_g1_en_daily_set_v1": 1, "najeong_g1_en_weekend_set_v1": 1, "najeong_g1_en_weak_stats_v1": 1 };
+    var DEBOUNCE_MS = 15000;   // 문제를 푸는 동안에는 모았다가, 잠깐 멈추면 한 번에 올린다 (완료는 즉시)
+
+    function fs() {
+      try {
+        if (window.FamilySync && typeof window.FamilySync.collectFromLocalStorage === "function" && window.FamilySync.isConfigured()) return window.FamilySync;
+      } catch (e) {}
+      return null;
+    }
+    function currentItem() {
+      var api = fs(); if (!api) return null;
+      var items = null;
+      try { items = api.collectFromLocalStorage(); } catch (e) { items = null; }
+      if (!items || !items.length) return null;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].student === STUDENT && items[i].subject === SUBJECT) return items[i];
+      }
+      return null;
+    }
+    function sigOf(it) { return [it.date, it.solved, it.correct, it.goal, it.status, it.score].join("|"); }
+
+    var lastSig = "", lastStatus = "", pendingTimer = null;
+
+    function sendNow(event, beacon) {
+      var api = fs(); if (!api) return;
+      var it = currentItem(); if (!it) return;
+      lastSig = sigOf(it);
+      try { api.syncSubject(it, event, api.timer ? api.timer.seconds() : 0, beacon ? { beacon: true } : {}); } catch (e) {}
+    }
+    function onChange() {
+      var api = fs(); if (!api) return;
+      var it = currentItem(); if (!it) return;
+      var sig = sigOf(it);
+      if (sig === lastSig) return;
+      var st = it.status;
+      var moved = (st !== lastStatus);
+      lastStatus = st;
+      if (st === "done" || (st === "need" && moved)) {
+        if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = null; }
+        sendNow("complete");
+        return;
+      }
+      if (pendingTimer) clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(function () { pendingTimer = null; sendNow("progress"); }, DEBOUNCE_MS);
+    }
+    function flush() {
+      var api = fs(); if (!api) return;
+      var it = currentItem(); if (!it) return;
+      var sig = sigOf(it);
+      if (sig === lastSig) return;
+      var st = it.status;
+      var moved = (st !== lastStatus);
+      lastStatus = st;
+      if (st === "done" || (st === "need" && moved)) sendNow("complete", true);
+      else sendNow("progress", true);
+    }
+
+    function start() {
+      var api = fs();
+      if (!api) return;
+      try { api.logOpen(STUDENT, SUBJECT); } catch (e) {}
+      try { if (api.timer && api.timer.start) api.timer.start(); } catch (e) {}
+      try {
+        if (window.Storage && Storage.prototype && !Storage.prototype.__familySyncBridgeHooked) {
+          var origSetItem = Storage.prototype.setItem;
+          Storage.prototype.setItem = function (k, v) {
+            var r = origSetItem.apply(this, arguments);
+            try { if (this === window.localStorage && WATCH[k] && fs()) setTimeout(onChange, 0); } catch (e) {}
+            return r;
+          };
+          Storage.prototype.__familySyncBridgeHooked = true;
+        }
+      } catch (e) {}
+      try { window.addEventListener("pagehide", flush); } catch (e) {}
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
+      // 페이지를 다시 연 직후에도 오늘 기록이 시트에 올라가 있도록 한 번 확인 (debounce 15초 뒤)
+      setTimeout(onChange, 1200);
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+
+    window.__FAMILY_SYNC_BRIDGE__ = {
+      student: STUDENT, subject: SUBJECT,
+      currentItem: currentItem, flush: flush, onChange: onChange,
+      state: function () { return { lastSig: lastSig, lastStatus: lastStatus, pending: !!pendingTimer }; }
+    };
   })();
   </script>
 </body>
