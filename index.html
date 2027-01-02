@@ -749,11 +749,11 @@
         units: { maps: "위치·지도", heritage: "문화유산", region_life: "인물·생활", economy: "경제활동", villages_cities: "촌락·도시", changes: "사회 변화" } }
     ];
     const G1_SUBJECTS = [
-      { id: "korean", name: "국어", icon: "가", logKey: "najeong_g1_ko_daily_log_v1", dailySetKey: "najeong_g1_ko_daily_set_v1", weekendSetKey: "najeong_g1_ko_weekend_set_v1", weakKey: "najeong_g1_ko_weak_stats_v1", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+      { id: "korean", name: "국어", icon: "가", logKey: "najeong_g1_ko_daily_log_v1", dailySetKey: "najeong_g1_ko_daily_set_v1", weekendSetKey: "najeong_g1_ko_weekend_set_v1", weakKey: "najeong_g1_ko_weak_stats_v1", diagLen: 20, weekdayGoal: 30, supplementLen: 10, noWeekendMode: true,
         units: { hangul_basic: "한글 기초", batchim_words: "받침 낱말", sentences: "짧은 문장", story_reading: "이야기 읽기" } },
-      { id: "english", name: "영어", icon: "🔡", logKey: "najeong_g1_en_daily_log_v1", dailySetKey: "najeong_g1_en_daily_set_v1", weekendSetKey: "najeong_g1_en_weekend_set_v1", weakKey: "najeong_g1_en_weak_stats_v1", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+      { id: "english", name: "영어", icon: "🔡", logKey: "najeong_g1_en_daily_log_v1", dailySetKey: "najeong_g1_en_daily_set_v1", weekendSetKey: "najeong_g1_en_weekend_set_v1", weakKey: "najeong_g1_en_weak_stats_v1", diagLen: 20, weekdayGoal: 30, supplementLen: 10, noWeekendMode: true,
         units: { alphabet: "알파벳", basic_words: "기초 단어", listening_g1: "듣기", simple_talk: "생활 영어" } },
-      { id: "math", name: "수학", icon: "🔢", logKey: "najeong_g1_math_daily_log_v1", dailySetKey: "najeong_g1_math_daily_set_v1", weekendSetKey: "najeong_g1_math_weekend_set_v1", weakKey: "najeong_g1_math_weak_stats_v1", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+      { id: "math", name: "수학", icon: "🔢", logKey: "najeong_g1_math_daily_log_v1", dailySetKey: "najeong_g1_math_daily_set_v1", weekendSetKey: "najeong_g1_math_weekend_set_v1", weakKey: "najeong_g1_math_weak_stats_v1", diagLen: 20, weekdayGoal: 30, supplementLen: 10, noWeekendMode: true,
         units: { numbers_9: "9까지", shapes_1: "모양", add_sub_1: "덧뺄셈", compare_1: "비교", numbers_100: "100까지", clock_add_2: "시계·계산" } }
     ];
 
@@ -797,6 +797,8 @@
     function subjectDayState(sub, today) {
       today = today || todayKey();
       const weekendDay = isWeekendKey(today);
+      // 초1 범수(noWeekendMode)는 주말에도 daily_set 20문제 + (80점 이하면) 보충 10문제 기준
+      const useWeekendSet = weekendDay && !sub.noWeekendMode;
       const diagLen = sub.diagLen;
       const weekendLen = sub.weekendLen || diagLen;
       const log = readJsonStore(sub.logKey) || {};
@@ -804,12 +806,12 @@
       const todaySolved = Number(todayLog.solved) || 0;
       const weak = readJsonStore(sub.weakKey) || {};
 
-      let baseTotal = weekendDay ? weekendLen : diagLen;
+      let baseTotal = useWeekendSet ? weekendLen : diagLen;
       let baseAnswered = 0, baseCorrect = 0;
       let suppTotal = 0, suppAnswered = 0, suppCorrect = 0;
       let supplementDone = false, hasSet = false;
 
-      if (weekendDay) {
+      if (useWeekendSet) {
         const ws = readJsonStore(sub.weekendSetKey);
         if (ws && Array.isArray(ws.items) && String(ws.weekStart || "") === mondayKeyOf(today)) {
           hasSet = true;
@@ -833,8 +835,8 @@
           const suppRes = res.filter(function (r) { return r && Number(r.index) >= diagLen; });
           suppAnswered = suppRes.length;
           suppCorrect = suppRes.filter(function (r) { return r.correct; }).length;
-          suppTotal = extra > 0 ? extra : Math.max(0, (sub.weekdayGoal || diagLen) - diagLen);
-          supplementDone = !!ds.completed || (extra > 0 && suppAnswered >= extra);
+          suppTotal = extra > 0 ? extra : Math.max(0, (sub.supplementLen !== undefined ? sub.supplementLen : ((sub.weekdayGoal || diagLen) - diagLen)));
+          supplementDone = extra > 0 && (!!ds.completed || suppAnswered >= extra);
         }
       }
 
