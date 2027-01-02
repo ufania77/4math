@@ -468,7 +468,7 @@
     <header class="hero">
       <div class="badge">🐣 초1 · 국어·영어·수학</div>
       <h1>범수 학습노트</h1>
-      <p>국어 240문제 · 영어 240문제 + 단어장 80개 · 수학 300문제 + 무한 생성<br>평일에는 🎯 오늘의 공부 15문제<br>주말에는 🗓️ 주말 복습 10문제!</p>
+      <p>국어 240문제 · 영어 240문제 + 단어장 80개 · 수학 300문제 + 무한 생성<br>매일 20문제 · 80점 이하면 보충 10문제!</p>
     </header>
 
     <div class="cards">
@@ -522,19 +522,19 @@
 
     const SUBJECTS = {
       korean: {
-        id: "korean", name: "국어", href: "./g1-korean.html", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+        id: "korean", name: "국어", href: "./g1-korean.html", diagLen: 20, weekdayGoal: 30, supplementLen: 10, noWeekendMode: true,
         logKey: "najeong_g1_ko_daily_log_v1", dailySetKey: "najeong_g1_ko_daily_set_v1",
         weekendSetKey: "najeong_g1_ko_weekend_set_v1", weakKey: "najeong_g1_ko_weak_stats_v1",
         units: { hangul_basic: "한글 기초", batchim_words: "받침 낱말", sentences: "짧은 문장", story_reading: "이야기 읽기" }
       },
       english: {
-        id: "english", name: "영어", href: "./g1-english.html", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+        id: "english", name: "영어", href: "./g1-english.html", diagLen: 20, weekdayGoal: 30, supplementLen: 10, noWeekendMode: true,
         logKey: "najeong_g1_en_daily_log_v1", dailySetKey: "najeong_g1_en_daily_set_v1",
         weekendSetKey: "najeong_g1_en_weekend_set_v1", weakKey: "najeong_g1_en_weak_stats_v1",
         units: { alphabet: "알파벳", basic_words: "기초 단어", listening_g1: "듣기", simple_talk: "생활 영어" }
       },
       math: {
-        id: "math", name: "수학", href: "./g1-math.html", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+        id: "math", name: "수학", href: "./g1-math.html", diagLen: 20, weekdayGoal: 30, supplementLen: 10, noWeekendMode: true,
         logKey: "najeong_g1_math_daily_log_v1", dailySetKey: "najeong_g1_math_daily_set_v1",
         weekendSetKey: "najeong_g1_math_weekend_set_v1", weakKey: "najeong_g1_math_weak_stats_v1",
         units: { numbers_9: "9까지", shapes_1: "모양", add_sub_1: "덧뺄셈", compare_1: "비교", numbers_100: "100까지", clock_add_2: "시계·계산" }
@@ -580,46 +580,33 @@
 
     function subjectDayState(sub, today) {
       today = today || todayKey();
+      // 초1 범수: 평일·주말 구분 없이 daily_set 20문제 + (80점 이하면) 보충 10문제 기준
       const weekendDay = isWeekendKey(today);
       const diagLen = sub.diagLen;
-      const weekendLen = sub.weekendLen || diagLen;
       const log = readJsonStore(sub.logKey) || {};
       const todayLog = log[today] || { solved: 0, correct: 0 };
       const todaySolved = Number(todayLog.solved) || 0;
       const weak = readJsonStore(sub.weakKey) || {};
 
-      let baseTotal = weekendDay ? weekendLen : diagLen;
+      let baseTotal = diagLen;
       let baseAnswered = 0, baseCorrect = 0;
       let suppTotal = 0, suppAnswered = 0, suppCorrect = 0;
       let supplementDone = false, hasSet = false;
 
-      if (weekendDay) {
-        const ws = readJsonStore(sub.weekendSetKey);
-        if (ws && Array.isArray(ws.items) && String(ws.weekStart || "") === mondayKeyOf(today)) {
-          hasSet = true;
-          baseTotal = ws.items.length || weekendLen;
-          const res = (Array.isArray(ws.results) ? ws.results : []).filter(function (r) { return r && Number(r.index) >= 0 && Number(r.index) < baseTotal; });
-          const byIdx = {};
-          res.forEach(function (r) { byIdx[Number(r.index)] = r; });
-          baseAnswered = Object.keys(byIdx).length;
-          baseCorrect = Object.keys(byIdx).filter(function (k) { return byIdx[k].correct; }).length;
-        }
-      } else {
-        const ds = readJsonStore(sub.dailySetKey);
-        if (ds && Array.isArray(ds.items) && String(ds.date || "") === today) {
-          hasSet = true;
-          baseTotal = diagLen;
-          const res = Array.isArray(ds.results) ? ds.results : [];
-          const baseRes = res.filter(function (r) { return r && Number(r.index) < diagLen; });
-          baseAnswered = baseRes.length;
-          baseCorrect = baseRes.filter(function (r) { return r.correct; }).length;
-          const extra = Math.max(0, ds.items.length - diagLen);
-          const suppRes = res.filter(function (r) { return r && Number(r.index) >= diagLen; });
-          suppAnswered = suppRes.length;
-          suppCorrect = suppRes.filter(function (r) { return r.correct; }).length;
-          suppTotal = extra > 0 ? extra : Math.max(0, (sub.weekdayGoal || diagLen) - diagLen);
-          supplementDone = !!ds.completed || (extra > 0 && suppAnswered >= extra);
-        }
+      const ds = readJsonStore(sub.dailySetKey);
+      if (ds && Array.isArray(ds.items) && String(ds.date || "") === today) {
+        hasSet = true;
+        baseTotal = diagLen;
+        const res = Array.isArray(ds.results) ? ds.results : [];
+        const baseRes = res.filter(function (r) { return r && Number(r.index) < diagLen; });
+        baseAnswered = baseRes.length;
+        baseCorrect = baseRes.filter(function (r) { return r.correct; }).length;
+        const extra = Math.max(0, ds.items.length - diagLen);
+        const suppRes = res.filter(function (r) { return r && Number(r.index) >= diagLen; });
+        suppAnswered = suppRes.length;
+        suppCorrect = suppRes.filter(function (r) { return r.correct; }).length;
+        suppTotal = extra > 0 ? extra : Math.max(0, (sub.supplementLen !== undefined ? sub.supplementLen : ((sub.weekdayGoal || diagLen) - diagLen)));
+        supplementDone = extra > 0 && (!!ds.completed || suppAnswered >= extra);
       }
 
       const baseDone = hasSet && baseAnswered >= baseTotal;
@@ -701,7 +688,7 @@
         if (oldSlot) oldSlot.remove();
         let slotHtml = "";
         if (st.state === "need") {
-          var needExtra = (st.weekendDay && !st.suppTotal) ? "오답 다시 풀기로 보충" : ("보충 " + Math.min(st.suppAnswered, st.suppTotal) + " / " + st.suppTotal + "문제");
+          var needExtra = "보충 " + Math.min(st.suppAnswered, st.suppTotal) + " / " + st.suppTotal + "문제";
           slotHtml = '<div class="card-state"><span class="state-badge need">🔥 ' + st.score + '점 · 보충 필요!</span>' +
             '<span class="state-progress">' + needExtra + '</span></div>';
         } else if (st.state === "done") {

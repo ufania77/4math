@@ -1232,7 +1232,7 @@
       <div class="brand-badge">국</div>
       <div>
         <div class="brand-title">국어 학습노트</div>
-        <div class="brand-sub">초등 1학년 · 한글 기초 · 240문제 · 평일 15 / 주말 10</div>
+        <div class="brand-sub">초등 1학년 · 한글 기초 · 240문제 · 매일 20문제 (80점 이하 보충 10)</div>
       </div>
     </div>
     <div class="stats-bar">
@@ -1246,35 +1246,29 @@
   </header>
 
   <nav class="topic-strip" aria-label="공부 모드 선택">
-    <button type="button" class="topic-btn active" data-topic="today" id="todayTopicBtn">🎯 오늘의 공부 (15)</button>
-    <button type="button" class="topic-btn" data-topic="weekend" id="weekendTopicBtn">🗓️ 주말 복습 (10)</button>
+    <button type="button" class="topic-btn active" data-topic="today" id="todayTopicBtn">🎯 오늘의 공부 (20)</button>
     <span class="day-mode-note" id="dayModeNote"></span>
   </nav>
 
   <section class="daily-strip" id="dailyStrip" aria-label="오늘의 목표">
-    <span class="daily-label"><span id="goalPrefix">오늘</span> <b id="todaySolvedNum">0</b> / <span id="goalTotal">15</span>문제</span>
-    <div class="daily-track" id="dailyTrack" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><div class="daily-fill" id="dailyFill"></div></div>
-    <span class="daily-msg" id="dailyMessage">오늘의 목표: 진단 10 + 약한 부분 보강 5 = 15문제</span>
+    <span class="daily-label"><span id="goalPrefix">오늘</span> <b id="todaySolvedNum">0</b> / <span id="goalTotal">20</span>문제</span>
+    <div class="daily-track" id="dailyTrack" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div class="daily-fill" id="dailyFill"></div></div>
+    <span class="daily-msg" id="dailyMessage">오늘의 목표: 20문제 (80점 이하면 보충 10문제)</span>
   </section>
 
   <main class="workspace" id="studyWorkspace">
     <section class="left-col">
       <div class="mode-pill" id="todayPill" style="display:none;">
-        <span class="mode-pill-main">🎯 오늘의 공부 · <b id="todayPillNum">1 / 15</b></span>
+        <span class="mode-pill-main">🎯 오늘의 공부 · <b id="todayPillNum">1 / 20</b></span>
         <span class="mode-pill-sub" id="todayPillSub"></span>
       </div>
-      <div class="mode-pill weekend-pill" id="weekendPill" style="display:none;">
-        <span class="mode-pill-main">🗓️ 주말 복습 · <b id="weekendPillNum">1 / 10</b></span>
-        <span class="mode-pill-sub" id="weekendPillSub"></span>
-      </div>
-      <div class="weekend-tip" id="weekendTip"></div>
 
       <div class="card">
         <div class="problem-header">
           <div class="badges">
             <span class="badge" id="unitBadge">🔤 한글 기초 · 자음·모음·낱말</span>
             <span class="badge sub" id="catBadge">자음</span>
-            <span class="diff-badge" id="diffBadge">1단계 기초 · 오늘 1/15</span>
+            <span class="diff-badge" id="diffBadge">1단계 기초 · 오늘 1/20</span>
           </div>
           <div class="tool-row">
             <button type="button" class="mini-btn" id="readProblemBtn">🔊 문제 듣기</button>
@@ -1363,22 +1357,11 @@
     </div>
   </div>
 
-  <!-- 🗓️ 주말 복습 완료 성적표 -->
-  <div class="modal-backdrop" id="weekendReportModal">
-    <div class="modal wide" role="dialog" aria-modal="true" aria-label="주말 복습 완료 성적표">
-      <div class="log-head">
-        <h2 id="weekendReportTitle">🎉 주말 복습 완료!</h2>
-        <button type="button" class="mini-btn" id="closeWeekendReportBtn">닫기</button>
-      </div>
-      <div id="weekendReportBody"></div>
-    </div>
-  </div>
-
-  <!-- 💪 약한 부분 보강 안내 -->
+  <!-- 💪 보충 문제 안내 -->
   <div class="modal-backdrop" id="reinforceModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-label="약한 부분 보강 안내">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="보충 문제 안내">
       <div class="log-head">
-        <h2 id="reinforceTitle">💪 약한 부분 보강 준비!</h2>
+        <h2 id="reinforceTitle">💪 보충 문제 준비!</h2>
         <button type="button" class="mini-btn" id="closeReinforceBtn">닫기</button>
       </div>
       <div id="reinforceBody"></div>
@@ -1476,10 +1459,10 @@
     var WEEKEND_SET_KEY = PREFIX + "weekend_set_v1";
     var VOCAB_KEY = PREFIX + "vocab_v1";
 
-    var TODAY_TARGET = 15;      // 진단 10 + 약한 부분 보강 5
-    var DIAG_LEN = 10;
-    var REINFORCE_LEN = 5;
-    var WEEKEND_LEN = 10;
+    var TODAY_TARGET = 20;      // 진단 20 (+ 80점 이하일 때 보충 10)
+    var DIAG_LEN = 20;
+    var REINFORCE_LEN = 10;
+    var WEEKEND_LEN = 20;       // 주말도 같은 20문제 세트 사용 (별도 주말 모드 없음)
 
     /* 음성 안내 기본값 — 한국어 지안(Jian) 0.90 / 영어 en-US Samantha 0.85 · 천천히 0.60 */
     var KO_TTS_RATE = 0.90;
@@ -1746,18 +1729,17 @@
     }
 
     /* =====================================================================
-       3. 🗓️ 요일 모드 (기기 로컬 요일: 일=0, 토=6)
-          평일(월~금)엔 🎯 오늘의 공부(15)만, 주말(토·일)엔 🗓️ 주말 복습(10)만.
+       3. 🗓️ 요일 안내 (기기 로컬 요일: 일=0, 토=6)
+          평일·주말 구분 없이 🎯 오늘의 공부(20문제) 한 가지 모드예요.
+          주말(토·일)에는 같은 20문제를 이번 주에 틀린 문제 위주로 내요.
           📒 단어장 탭(영어)은 요일과 상관없이 언제나 열려 있어요.
           요일이 바뀌어도 저장된 기록·세트는 절대 지우지 않아요.
     ===================================================================== */
     function isWeekendDay(d) { var day = (d || new Date()).getDay(); return day === 0 || day === 6; }
-    function dayModeTopic() { return isWeekendDay() ? "weekend" : "today"; }
+    function dayModeTopic() { return "today"; }
     function dayModeTopicFor(topic) {
-      if (topic === "today" && isWeekendDay()) return "weekend";
-      if (topic === "weekend" && !isWeekendDay()) return "today";
-      if (topic !== "today" && topic !== "weekend") return dayModeTopic();
-      return topic;
+      if (topic === "vocab" || topic === "practice") return topic;
+      return "today";
     }
     function setTopicBtnVisibility(btn, visible) {
       if (!btn) return;
@@ -1771,13 +1753,13 @@
     }
     function syncDayModeUI() {
       var weekendDay = isWeekendDay();
-      setTopicBtnVisibility($("todayTopicBtn"), !weekendDay);
-      setTopicBtnVisibility($("weekendTopicBtn"), weekendDay);
+      setTopicBtnVisibility($("todayTopicBtn"), true);
+      setTopicBtnVisibility($("weekendTopicBtn"), false);
       var note = $("dayModeNote");
       if (note) {
         note.textContent = weekendDay
-          ? (HAS_VOCAB ? "토·일요일은 🗓️ 주말 복습! 📒 단어장은 언제나 열려 있어요" : "토·일요일은 🗓️ 주말 복습만 열려요")
-          : (HAS_VOCAB ? "월~금요일은 🎯 오늘의 공부! 📒 단어장은 언제나 열려 있어요" : "월~금요일은 🎯 오늘의 공부만 열려요");
+          ? "매일 20문제 (80점 이하면 보충 10문제) · 오늘은 이번 주 오답 위주!"
+          : "매일 20문제 (80점 이하면 보충 10문제)";
       }
       return weekendDay;
     }
@@ -1832,28 +1814,108 @@
       return picks;
     }
 
-    /* ---------- 🎯 오늘의 공부: 진단 10 (4단원 골고루 · 1→3단계) + 약한 부분 보강 5 ---------- */
+    /* ---------- 🎯 오늘의 공부: 20문제 ----------
+       · 평일(월~금): 4단원 골고루 · 1→3단계 진단 20문제
+       · 주말(토·일): 이번 주에 틀린 문제를 앞쪽에 최우선으로 채우고, 부족한 칸은
+         약한 단원(WEAK_KEY)·안 푼 문제로 채워 총 20문제
+       · 20문제를 마친 뒤 점수 <= 80점이면 약한 부분·오답 위주 보충 10문제(buildReinforcement) */
+    function weekStartKeyOf(dateKey) {
+      var p = String(dateKey).split("-").map(Number);
+      return mondayKeyOf(new Date(p[0], p[1] - 1, p[2]));
+    }
+    function pickWeekendReviewItems(dateKey, rng, solvedMap, count) {
+      var bank = getBank();
+      var weak = loadStore(WEAK_KEY, { byUnit: {}, byLevel: {}, byCat: {} });
+      var wrongs = loadStore(WRONG_KEY, []);
+      var weekStart = weekStartKeyOf(dateKey);
+      var items = [];
+      var used = {};
+
+      // 1) 이번 주에 틀린 문제를 최우선으로 앞쪽에
+      var weekly = (Array.isArray(wrongs) ? wrongs : []).filter(function (w) {
+        return w && bankById(w.id) && String(w.lastAt || w.date || "") >= weekStart;
+      });
+      weekly.sort(function (a, b) {
+        return ((b.wrongCount || 1) - (a.wrongCount || 1)) ||
+          String(b.lastAt || b.date || "").localeCompare(String(a.lastAt || a.date || ""));
+      });
+      weekly.forEach(function (w) {
+        if (items.length >= count) return;
+        var it = bankById(w.id);
+        if (!it || used[it.id]) return;
+        used[it.id] = true;
+        items.push(makeSetItem(it, { phase: "diag", fromWrong: true, clearId: it.id, wrongCount: w.wrongCount || 1 }));
+      });
+      var wrongCount = items.length;
+
+      // 2) 부족한 칸은 약한 단원 → 안 푼 문제 순으로 채움
+      var byUnit = weak.byUnit || {};
+      var byCat = weak.byCat || {};
+      function catAcc(cat) {
+        var s = byCat[cat];
+        return (s && s.solved) ? s.correct / s.solved : 1.01;
+      }
+      var unitOrder = UNIT_META.map(function (u, i) {
+        var s = byUnit[u.key];
+        var acc = (s && s.solved) ? s.correct / s.solved : 1.01;
+        return { key: u.key, acc: acc, wrong: (s && s.solved) ? (s.solved - s.correct) : 0, i: i };
+      }).sort(function (a, b) { return (a.acc - b.acc) || (b.wrong - a.wrong) || (a.i - b.i); });
+
+      var cursor = 0, guard = 0;
+      while (items.length < count && guard < 800) {
+        guard++;
+        var u = unitOrder[cursor % unitOrder.length];
+        cursor++;
+        var pool = bank.filter(function (it) { return it.unit === u.key && !used[it.id]; });
+        if (!pool.length) continue;
+        shuffleInPlace(pool, rng);
+        pool.sort(function (a, b) {
+          var ca = catAcc(a.cat), cb = catAcc(b.cat);
+          if (Math.abs(ca - cb) > 1e-9) return ca - cb;
+          var sa = solvedMap[a.id] ? 1 : 0, sb = solvedMap[b.id] ? 1 : 0;
+          return sa - sb;
+        });
+        var pick = pool[0];
+        used[pick.id] = true;
+        items.push(makeSetItem(pick, { phase: "diag" }));
+      }
+      return { items: items.slice(0, count), wrongCount: wrongCount };
+    }
     function generateDailySet(dateKey) {
       var bank = getBank();
       var solvedMap = solvedMapGet();
       var rng = seededRng((IS_EN ? "en" : "ko") + "-g1-daily:" + dateKey);
+      var weekendDay = isWeekendKey(dateKey);
       var diag = [];
       var used = {};
+      var wrongCount = 0;
 
-      // 4단원 × 2문제 = 8 + 날짜별로 돌아가며 두 단원에 1문제씩 더 = 10
-      var order = [0, 1, 2, 3];
-      shuffleInPlace(order, rng);
-      var extra = {};
-      extra[order[0]] = 1;
-      extra[order[1]] = 1;
-      UNIT_META.forEach(function (u, ui) {
-        var slots = 2 + (extra[ui] || 0);
-        var picks = pickUnitDiag(u.key, slots, rng, used, solvedMap);
-        picks.forEach(function (p) { diag.push(p); });
-      });
-      // 안전장치: 어떤 이유로든 10문제가 덜 찼으면 남은 문제에서 채움
+      if (weekendDay) {
+        var picked = pickWeekendReviewItems(dateKey, rng, solvedMap, DIAG_LEN);
+        diag = picked.items;
+        wrongCount = picked.wrongCount;
+        diag.forEach(function (it) { used[it.id] = true; });
+      } else {
+        // 평일: 4단원에 골고루 (20 ÷ 4 = 5문제씩, 나머지 칸은 날짜별로 돌아가며 배분) = 진단 20
+        var base = Math.floor(DIAG_LEN / UNIT_META.length);
+        var rem = DIAG_LEN % UNIT_META.length;
+        var order = UNIT_META.map(function (u, i) { return i; });
+        shuffleInPlace(order, rng);
+        var extra = {};
+        for (var k = 0; k < rem; k++) extra[order[k]] = 1;
+        UNIT_META.forEach(function (u, ui) {
+          var slots = base + (extra[ui] || 0);
+          if (slots <= 0) return;
+          var picks = pickUnitDiag(u.key, slots, rng, used, solvedMap);
+          picks.forEach(function (p) { diag.push(p); });
+        });
+        // 1단계 → 3단계 순서로 (같은 단계끼리는 섞기)
+        diag.sort(function (a, b) { return (a.level - b.level) || (rng() - 0.5); });
+      }
+
+      // 안전장치: 어떤 이유로든 20문제가 덜 찼으면 남은 문제에서 채움
       var guard = 0;
-      while (diag.length < DIAG_LEN && guard < 200) {
+      while (diag.length < DIAG_LEN && guard < 400) {
         guard++;
         var rest = bank.filter(function (it) { return !used[it.id]; });
         if (!rest.length) break;
@@ -1862,9 +1924,6 @@
         used[pick.id] = true;
         diag.push(makeSetItem(pick, { phase: "diag" }));
       }
-
-      // 1단계 → 3단계 순서로 (같은 단계끼리는 섞기)
-      diag.sort(function (a, b) { return (a.level - b.level) || (rng() - 0.5); });
 
       return {
         date: dateKey,
@@ -1876,6 +1935,8 @@
         reinforced: false,
         reinforceUnit: null,
         completed: false,
+        weekend: weekendDay,
+        weekWrongCount: wrongCount,
         createdAt: Date.now()
       };
     }
@@ -1883,12 +1944,16 @@
       if (!set || typeof set !== "object") return null;
       if (String(set.date || "") !== String(dateKey)) return null;
       if (!Array.isArray(set.items) || set.items.length < DIAG_LEN) return null;
+      var items = set.items.filter(function (it) { return it && bankById(it.id); });
+      if (items.length < DIAG_LEN) return null;
+      set.items = items;
       var idx = Number(set.index); if (!Number.isFinite(idx) || idx < 0) idx = 0;
       if (idx > set.items.length - 1) idx = set.items.length - 1;
       set.index = idx;
       if (!Array.isArray(set.results)) set.results = [];
-      set.reinforced = !!set.reinforced;
+      set.reinforced = !!set.reinforced || set.items.length > DIAG_LEN;
       set.completed = !!set.completed;
+      set.weekend = !!set.weekend;
       set.target = TODAY_TARGET;
       set.diagLen = DIAG_LEN;
       return set;
@@ -1943,16 +2008,26 @@
       dailySet.items.forEach(function (it) { usedIds[it.id] = true; });
       var diagResults = (dailySet.results || []).filter(function (r) { return r.index < DIAG_LEN; });
       var wrongCats = {};
-      diagResults.forEach(function (r) { if (r.unit === weakUnit && !r.correct) wrongCats[r.cat] = true; });
+      var allWrongCats = {};
+      diagResults.forEach(function (r) {
+        if (r.correct) return;
+        allWrongCats[r.cat] = true;
+        if (r.unit === weakUnit) wrongCats[r.cat] = true;
+      });
 
       var rng = seededRng((IS_EN ? "en" : "ko") + "-g1-reinforce:" + dailySet.date + ":" + weakUnit);
-      var all = bank.filter(function (it) { return it.unit === weakUnit && !usedIds[it.id]; });
-      shuffleInPlace(all, rng);
+      var weakUnitAll = bank.filter(function (it) { return it.unit === weakUnit && !usedIds[it.id]; });
+      shuffleInPlace(weakUnitAll, rng);
+      var otherAll = bank.filter(function (it) { return it.unit !== weakUnit && !usedIds[it.id]; });
+      shuffleInPlace(otherAll, rng);
       var tiers = [
-        all.filter(function (it) { return wrongCats[it.cat] && !solvedMap[it.id]; }),
-        all.filter(function (it) { return !wrongCats[it.cat] && !solvedMap[it.id]; }),
-        all.filter(function (it) { return wrongCats[it.cat] && solvedMap[it.id]; }),
-        all.filter(function (it) { return !wrongCats[it.cat] && solvedMap[it.id]; })
+        weakUnitAll.filter(function (it) { return wrongCats[it.cat] && !solvedMap[it.id]; }),
+        otherAll.filter(function (it) { return allWrongCats[it.cat] && !solvedMap[it.id]; }),
+        weakUnitAll.filter(function (it) { return !solvedMap[it.id]; }),
+        otherAll.filter(function (it) { return !solvedMap[it.id]; }),
+        weakUnitAll.filter(function (it) { return wrongCats[it.cat]; }),
+        weakUnitAll,
+        otherAll
       ];
       var chosen = [];
       for (var t = 0; t < tiers.length && chosen.length < REINFORCE_LEN; t++) {
@@ -2069,8 +2144,8 @@
       return weekendSet;
     }
 
-    function activeSet() { return currentTopic === "today" ? dailySet : weekendSet; }
-    function saveActiveSet() { if (currentTopic === "today") saveDailySet(); else if (currentTopic === "weekend") saveWeekendSet(); }
+    function activeSet() { return currentTopic === "today" ? dailySet : null; }
+    function saveActiveSet() { if (currentTopic === "today") saveDailySet(); }
 
     /* =====================================================================
        5. 문제 보여 주기 · 답 고르기 · 채점 (정답 전에는 해설·답 완전 숨김)
@@ -2078,7 +2153,7 @@
     function problemFromSetItem(item, set, idx) {
       var bankItem = bankById(item.id);
       if (!bankItem) return null;
-      var isToday = currentTopic === "today";
+      var isToday = true;   // 🎯 오늘의 공부(20+보충10) 한 가지 모드
       var p = {
         id: bankItem.id, unit: bankItem.unit, unitLabel: bankItem.unitLabel,
         cat: bankItem.cat, catLabel: bankItem.catLabel,
@@ -2144,8 +2219,7 @@
       var set = activeSet();
       if (!set || !currentProblem) { btn.textContent = "다음 문제 →"; return; }
       if (currentProblem.__index >= set.items.length - 1) {
-        if (currentTopic === "today") btn.textContent = set.reinforced ? "🎉 오늘의 공부 완료 보기 →" : "💪 약한 부분 보강 준비 →";
-        else btn.textContent = "🎉 주말 복습 완료 보기 →";
+        btn.textContent = set.reinforced ? "🎉 오늘의 공부 완료 보기 →" : "💪 보충 문제 준비 →";
       } else {
         btn.textContent = "다음 문제 →";
       }
@@ -2478,11 +2552,10 @@
       if (!strip) return;
       if (currentTopic === "vocab") { strip.hidden = true; return; }
       strip.hidden = false;
-      var today = isTodayMode();
       var set = activeSet();
-      var goal = today ? TODAY_TARGET : WEEKEND_LEN;
+      var goal = TODAY_TARGET;
       var solved = set ? (set.results ? set.results.length : 0) : 0;
-      var gp = $("goalPrefix"); if (gp) gp.textContent = today ? "오늘" : "주말 복습";
+      var gp = $("goalPrefix"); if (gp) gp.textContent = "오늘";
       var gt = $("goalTotal"); if (gt) gt.textContent = String(goal);
       var ts = $("todaySolvedNum"); if (ts) ts.textContent = String(Math.min(solved, goal));
       var pct = Math.min(100, Math.round((solved / goal) * 100));
@@ -2493,9 +2566,12 @@
       strip.classList.toggle("done", done);
       var msg = $("dailyMessage");
       if (msg) {
-        if (done) msg.textContent = today ? "🎉 오늘의 공부 15문제 완료!" : "🎉 주말 복습 10문제 완료!";
-        else if (solved > 0) msg.textContent = (goal - solved) + "문제 더 풀면 " + (today ? "오늘 목표 달성!" : "주말 복습 완료!");
-        else msg.textContent = today ? "오늘의 목표: 진단 10 + 약한 부분 보강 5 = 15문제" : "주말 복습: 이번 주 오답 + 약한 단원 복습 10문제";
+        if (set && set.reinforced && !set.completed) {
+          var suppSolved = (set.results || []).filter(function (r) { return Number(r.index) >= DIAG_LEN; }).length;
+          msg.textContent = "💪 보충 10문제 푸는 중 (" + Math.min(suppSolved, REINFORCE_LEN) + " / " + REINFORCE_LEN + ")";
+        } else if (done) msg.textContent = "🎉 오늘의 공부 20문제 완료!";
+        else if (solved > 0) msg.textContent = (goal - solved) + "문제 더 풀면 오늘 목표 달성!";
+        else msg.textContent = "오늘의 목표: 20문제 (80점 이하면 보충 10문제)";
       }
     }
 
@@ -2511,7 +2587,7 @@
       var results = dailySet.results || [];
       var correct = results.filter(function (r) { return r.correct; }).length;
       var wrong = results.filter(function (r) { return !r.correct; }).length;
-      var sub = "진단 10 + 약한 부분 보강 5 · 맞힌 문제 " + correct + " · 틀린 문제 " + wrong;
+      var sub = "진단 20 + 보충 10 · 맞힌 문제 " + correct + " · 틀린 문제 " + wrong;
       if (dailySet.completed) sub += " · 완료 🎉";
       else if (dailySet.reinforced) sub += " · 💪 보강 중";
       $("todayPillSub").textContent = sub;
@@ -2632,11 +2708,11 @@
       diagRes.forEach(function (r) { if (r.unit === unitKey && !r.correct) wrongCats[r.catLabel] = true; });
       var catNames = Object.keys(wrongCats);
       body.innerHTML = '<div class="report-wrap">' +
-        '<div class="bonus-hero"><div class="bonus-big">💪 진단 10문제 완료! 이제 약한 부분을 보강해요</div>' +
+        '<div class="bonus-hero"><div class="bonus-big">💪 진단 20문제 완료! 이제 약한 부분을 보충해요</div>' +
         "<p>오늘 진단에서 정답률이 가장 낮았던 부분은 <b>" + escapeHtml(label) + "</b>이에요. (맞힌 문제 " + unitCorrect + " / " + unitRes.length + ")" +
         (catNames.length ? "<br>틀린 세부 유형: <b>" + escapeHtml(catNames.join(", ")) + "</b>" : "") +
-        "<br>이 부분에서 <b>보강 5문제</b>를 준비했어요. 오늘은 모두 <b>15문제</b>예요!</p></div>" +
-        '<div class="report-actions"><button type="button" class="btn-primary" data-reinforce-act="start">보강 5문제 풀기 →</button></div>' +
+        "<br>이 부분에서 <b>보충 10문제</b>를 준비했어요. 오늘은 모두 <b>30문제</b>예요!</p></div>" +
+        '<div class="report-actions"><button type="button" class="btn-primary" data-reinforce-act="start">보충 10문제 풀기 →</button></div>' +
         "</div>";
       modal.classList.add("show");
     }
@@ -2680,25 +2756,25 @@
       var topUnit = Object.keys(unitWrong).sort(function (a, b) { return unitWrong[b] - unitWrong[a]; })[0];
 
       var scoreRow = '<div class="report-score-row">' +
-        '<div class="report-score-cell"><b>' + Math.round((diagCorrect / Math.max(1, diagRes.length)) * 100) + '점</b><span>진단 10 (' + diagCorrect + "/" + Math.max(1, diagRes.length) + ")</span></div>" +
-        '<div class="report-score-cell"><b>' + (reinfRes.length ? Math.round((reinfCorrect / Math.max(1, reinfRes.length)) * 100) + "점" : "-") + '</b><span>약한 부분 보강 (' + reinfCorrect + "/" + Math.max(1, reinfRes.length) + ")</span></div>" +
+        '<div class="report-score-cell"><b>' + Math.round((diagCorrect / Math.max(1, diagRes.length)) * 100) + '점</b><span>진단 ' + DIAG_LEN + ' (' + diagCorrect + "/" + Math.max(1, diagRes.length) + ")</span></div>" +
+        '<div class="report-score-cell"><b>' + (reinfRes.length ? Math.round((reinfCorrect / Math.max(1, reinfRes.length)) * 100) + "점" : "-") + '</b><span>' + (reinfRes.length ? "보충 " + REINFORCE_LEN + " (" + reinfCorrect + "/" + reinfRes.length + ")" : "보충 없음") + "</span></div>" +
         '<div class="report-score-cell"><b>' + score + '점</b><span>전체 (' + correct + "/" + total + ")</span></div></div>";
 
       var wrongHtml = wrongs.length
         ? '<div class="report-wrong-list">' + wrongs.map(function (r) {
             return '<div class="report-wrong-item"><div class="report-wrong-text">' + escapeHtml(r.prompt || "") +
-              '<div class="report-wrong-meta">' + escapeHtml(unitLabelOf(r.unit)) + " · " + escapeHtml(r.catLabel || "") + " · " + r.level + "단계 " + (LEVEL_SHORT[r.level] || "") + (r.phase === "reinforce" ? " · 보강" : "") + "</div></div>" +
+              '<div class="report-wrong-meta">' + escapeHtml(unitLabelOf(r.unit)) + " · " + escapeHtml(r.catLabel || "") + " · " + r.level + "단계 " + (LEVEL_SHORT[r.level] || "") + (r.phase === "reinforce" ? " · 보충" : "") + "</div></div>" +
               '<button type="button" class="mini-btn" data-today-act="retry" data-idx="' + r.index + '">오답 다시 풀기</button></div>';
           }).join("") + "</div>"
         : '<div class="report-note">틀린 문제가 없어요! 모든 문제를 완벽하게 풀었어요. 🎉</div>';
 
       var weakText = wrongs.length
-        ? "가장 많이 틀린 단원: <b>" + escapeHtml(topUnit || "-") + "</b> (" + unitWrong[topUnit] + "문제)" + (dailySet.reinforced ? " · 보강 단원: <b>" + escapeHtml(unitLabelOf(dailySet.reinforceUnit || "")) + "</b>" : "") + " · 틀린 문제 " + wrongs.length + "개는 아래에서 바로 다시 풀 수 있어요."
-        : "틀린 문제가 없어요! 오늘 진단과 보강을 모두 잘 해냈어요. 🎉";
+        ? "가장 많이 틀린 단원: <b>" + escapeHtml(topUnit || "-") + "</b> (" + unitWrong[topUnit] + "문제)" + (dailySet.reinforced ? " · 보충 단원: <b>" + escapeHtml(unitLabelOf(dailySet.reinforceUnit || "")) + "</b>" : "") + " · 틀린 문제 " + wrongs.length + "개는 아래에서 바로 다시 풀 수 있어요."
+        : "틀린 문제가 없어요! 오늘 진단과 보충을 모두 잘 해냈어요. 🎉";
 
       body.innerHTML = '<div class="report-wrap">' +
         '<div class="report-hero"><div class="report-score">' + score + '<span>점</span></div>' +
-        '<div class="report-hero-sub">정답 ' + correct + " / " + total + " · 🎯 오늘의 공부 완료 " + (reinfRes.length ? "(진단 10 + 보강 5)" : "(진단 10)") + "</div>" + scoreRow + "</div>" +
+        '<div class="report-hero-sub">정답 ' + correct + " / " + total + " · 🎯 오늘의 공부 완료 " + (reinfRes.length ? "(진단 20 + 보충 10)" : "(진단 20)") + "</div>" + scoreRow + "</div>" +
         '<div class="report-section"><h3>📌 오늘의 요약</h3><div class="report-note">' + weakText + "</div></div>" +
         '<div class="report-section"><h3>📚 단원별 정답률</h3><div class="diag-grid" style="grid-template-columns:1fr;">' + unitSummaryBlocks(results) + "</div></div>" +
         '<div class="report-section"><h3>✏️ 틀린 문제 (' + wrongs.length + ")</h3>" + wrongHtml + "</div>" +
@@ -2766,7 +2842,7 @@
 
     /* =====================================================================
        8. 📒 단어장 (영어) — 80개 시작 단어 · 틀린 단어 자동 저장 · 외웠어요 ✓ · + 단어 추가
-       단어장 활동은 오늘의 공부 15문제 · 주말 복습 10문제 기록에 영향을 주지 않아요.
+       단어장 활동은 오늘의 공부 20문제 기록에 영향을 주지 않아요.
     ===================================================================== */
     function starterVocab() { return Array.isArray(window.G1_ENGLISH_VOCAB) ? window.G1_ENGLISH_VOCAB : []; }
     function seedVocab() {
@@ -3337,7 +3413,7 @@
     ===================================================================== */
     function pctOf(s) { return s && s.solved ? Math.round((s.correct / s.solved) * 100) : null; }
     function scoreClass(p) { return p === null ? "" : p >= 90 ? "" : p >= 70 ? "mid" : "low"; }
-    function goalOfDate(d) { return isWeekendKey(d) ? WEEKEND_LEN : TODAY_TARGET; }
+    function goalOfDate(d) { return TODAY_TARGET; }
 
     function collectAnalysis() {
       var today = todayKey();
@@ -3381,7 +3457,7 @@
       html += '<div class="sum-card"><span class="k">이번 주 푼 문제</span><span class="v">' + A.weekSolved + '<small>문제</small></span><span class="sub">' + (A.weekSolved ? "정답률 " + Math.round((A.weekCorrect / A.weekSolved) * 100) + "점" : "이번 주 기록 없음") + " (월 " + A.weekStart.slice(5) + "~)</span></div>";
       html += '<div class="sum-card"><span class="k">총 누적 문제</span><span class="v">' + A.totalSolved + '<small>문제</small></span><span class="sub">기록된 날 ' + A.dates.length + "일</span></div>";
       html += '<div class="sum-card"><span class="k">전체 정답률 · 점수</span><span class="v">' + (overallPct === null ? "-" : overallPct + "점") + '</span><span class="sub">' + (A.totalSolved ? "정답 " + A.totalCorrect + " / " + A.totalSolved + "문제" : "아직 기록 없음") + "</span></div>";
-      html += '<div class="sum-card"><span class="k">오늘 목표 달성 일수</span><span class="v">' + A.goalDays + '<small>일</small></span><span class="sub">하루 목표(평일 15 · 주말 10) 이상 푼 날</span></div>';
+      html += '<div class="sum-card"><span class="k">오늘 목표 달성 일수</span><span class="v">' + A.goalDays + '<small>일</small></span><span class="sub">하루 목표(20문제) 이상 푼 날</span></div>';
       if (HAS_VOCAB) {
         var vd = getVocabData();
         var memorized = vd.items.filter(function (e) { return !!e.memorized; }).length;
@@ -3518,7 +3594,7 @@
       html += "</div>";
 
       /* 4. 오답 노트 */
-      html += '<div class="log-section"><h3>📕 오답 노트 <span class="hint-txt">틀린 문제 목록 · 주말 복습에서 다시 풀고 맞히면 사라져요</span></h3>';
+      html += '<div class="log-section"><h3>📕 오답 노트 <span class="hint-txt">틀린 문제 목록 · 다시 풀고 맞히면 사라져요</span></h3>';
       if (A.wrongs.length === 0) {
         html += '<div class="empty-note">틀린 문제가 없어요! 멋져요 🎉</div>';
       } else {
@@ -3656,10 +3732,9 @@
       weekendSet = null;
       inRetry = false;
       analysisResetArmed = false;
-      var mode = dayModeTopic();
-      currentTopic = mode;
-      if (mode === "today") ensureDailySet(true); else ensureWeekendSet(true);
-      setActiveTopicButton(mode);
+      currentTopic = "today";
+      ensureDailySet(true);
+      setActiveTopicButton("today");
       if ($("studyWorkspace")) $("studyWorkspace").hidden = false;
       if ($("dailyStrip")) $("dailyStrip").hidden = false;
       if ($("vocabWorkspace")) $("vocabWorkspace").hidden = true;
@@ -3680,21 +3755,16 @@
     function startNewProblem(topic) {
       stopVoice();
       if (topic === "vocab" && HAS_VOCAB) { openVocab(); return; }
-      var t = topic || (currentTopic === "vocab" ? dayModeTopic() : currentTopic);
+      var t = topic || (currentTopic === "vocab" ? "today" : currentTopic);
       t = dayModeTopicFor(t);
-      currentTopic = t;
-      setActiveTopicButton(t);
+      if (t === "vocab") { openVocab(); return; }
+      currentTopic = "today";
+      setActiveTopicButton("today");
       inRetry = false;
       enterStudyView();
-      if (t === "today") {
-        ensureDailySet();
-        showProblem();
-        if (dailySet && dailySet.completed) openTodayReport();
-      } else {
-        ensureWeekendSet();
-        showProblem();
-        if (weekendSet && weekendSet.completed) openWeekendReport();
-      }
+      ensureDailySet();
+      showProblem();
+      if (dailySet && dailySet.completed) openTodayReport();
     }
 
     function bindVocabEvents() {
@@ -3943,23 +4013,18 @@
       bindVocabEvents();
       setPadOpen(!!prefs.padOpen, true);
       updateVocabBadge();
-      var mode = dayModeTopic();
-      if (mode === "today") ensureDailySet(); else ensureWeekendSet();
-      currentTopic = mode;
-      setActiveTopicButton(mode);
+      ensureDailySet();
+      currentTopic = "today";
+      setActiveTopicButton("today");
       enterStudyView();
       showProblem();
-      if (mode === "today" && dailySet && dailySet.completed) openTodayReport();
-      if (mode === "weekend" && weekendSet && weekendSet.completed) openWeekendReport();
-      if (/[?&]refill=1/.test(location.search)) enterRefill(mode);
+      if (dailySet && dailySet.completed) openTodayReport();
+      if (/[?&]refill=1/.test(location.search)) enterRefill("today");
       setInterval(function () {
         if (document.hidden) return;
         syncDayModeUI();
         if (currentTopic === "vocab") return;
-        var want = dayModeTopic();
-        if (currentTopic !== want) { startNewProblem(want); return; }
-        if (currentTopic === "today" && dailySet && dailySet.date !== todayKey()) { ensureDailySet(); showProblem(); }
-        if (currentTopic === "weekend" && weekendSet && weekendSet.weekStart !== currentWeekStart()) { ensureWeekendSet(); showProblem(); }
+        if (dailySet && dailySet.date !== todayKey()) { startNewProblem("today"); }
       }, 60000);
     }
 
