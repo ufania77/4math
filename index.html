@@ -10,19 +10,21 @@
   <title>우리 가족 학습관</title>
   <style>
     :root {
-      /* 📱 공부앱 v2 팔레트 — 깔끔한 앱 캔버스 + 멤버 시그니처 컬러 */
-      --canvas: #F5F7FB;
+      /* 🎨 v2.1 — 무채색(Neutral) 베이스 + 멤버별 소프트 퍼스널 컬러는 포인트에만 */
+      --canvas: #F6F7F9;
       --card: #FFFFFF;
-      --card-soft: #F7F9FC;
-      --line: #E5E9F0;
-      --line-strong: #CBD5E1;
-      --lip: #D8DFEA;
-      --ink: #0F172A;
-      --ink-muted: #64748B;
-      --coral: #FF6B4A; --coral-dark: #D94D2F; --coral-soft: #FFF0EC;
-      --blue: #2563EB; --blue-dark: #1D4ED8; --blue-soft: #EFF6FF;
-      --mint: #10B981; --mint-dark: #059669; --mint-soft: #ECFDF5;
-      --amber: #F59E0B; --red: #EF4444;
+      --card-soft: #F7F8FA;
+      --chip: #F1F3F5;
+      --line: #E5E7EB;
+      --line-strong: #D1D5DB;
+      --lip: #D6DAE1;
+      --ink: #1F2329;
+      --ink-muted: #6B7280;
+      --charcoal: #262A33;
+      --charcoal-dark: #15181E;
+      --pink: #F29AB9; --pink-dark: #DC7B9D; --pink-soft: #FDF4F8;
+      --sky: #7BC8EE; --sky-dark: #54AAD6; --sky-soft: #F2FAFE;
+      --blue: #7EA4F0; --blue-dark: #547FD6; --blue-soft: #F2F6FE;
       --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
     }
 
@@ -33,8 +35,6 @@
       display: flex; flex-direction: column;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       background-color: var(--canvas);
-      background-image: radial-gradient(130% 55% at 50% 0%, #FFFFFF 0%, #EFF4FF 42%, rgba(245, 247, 251, 0) 78%);
-      background-repeat: no-repeat;
       color: var(--ink);
       font-family: var(--font);
       -webkit-font-smoothing: antialiased;
@@ -49,16 +49,16 @@
     /* ---------- 우리 가족 학습관 (커버) ---------- */
     .cover {
       width: 100%; max-width: 480px; margin: 0 auto;
-      padding: 16px 18px 14px;
+      padding: 18px 18px 16px;
       flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;
     }
-    .cover-head { text-align: center; padding: 2px 4px 0; }
+    .cover-head { text-align: center; padding: 4px 4px 0; }
     .cover-pill {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 5px 13px; margin-bottom: 12px;
       border-radius: 999px; background: var(--card);
-      border: 2px solid var(--line); box-shadow: 0 2px 0 var(--lip);
-      font-size: 12px; font-weight: 800; color: #475569; letter-spacing: 0.01em;
+      border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--lip);
+      font-size: 12px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.01em;
       line-height: 1.4;
     }
     .cover-title {
@@ -77,25 +77,29 @@
     .member-card {
       position: relative; overflow: hidden;
       display: flex; align-items: center; gap: 14px;
-      min-height: 132px; padding: 16px 18px;
-      background: linear-gradient(135deg, #FFFFFF 50%, var(--accent-soft) 100%);
+      min-height: 132px; padding: 16px 18px 16px 22px;
+      background: var(--card);
       border: 2px solid var(--line); border-radius: 24px;
-      box-shadow: 0 4px 0 var(--lip), 0 12px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 0 var(--lip), 0 10px 20px rgba(31, 35, 41, 0.05);
       text-decoration: none; color: inherit;
       transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
     }
+    .member-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+      background: var(--accent);
+    }
     .member-card:active {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--lip), 0 4px 10px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 1px 0 var(--lip), 0 4px 10px rgba(31, 35, 41, 0.05);
     }
     .member-card:hover { border-color: var(--accent); }
-    .member-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .member-card:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
     .mc-icon {
       width: 62px; height: 62px; border-radius: 20px; flex-shrink: 0;
       display: grid; place-items: center;
-      background: var(--accent); color: #FFFFFF;
+      background: var(--accent); color: var(--ink);
       box-shadow: 0 3px 0 var(--accent-dark);
-      font-size: 31px; line-height: 1;
+      font-size: 30px; line-height: 1;
     }
     .mc-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
     .mc-name { font-size: 21px; font-weight: 900; letter-spacing: -0.025em; color: var(--ink); line-height: 1.25; }
@@ -103,29 +107,29 @@
     .mc-arrow {
       width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
       display: grid; place-items: center;
-      background: var(--accent); color: #FFFFFF;
+      background: var(--charcoal); color: #FFFFFF;
       font-size: 23px; font-weight: 900; line-height: 1; padding-bottom: 2px;
-      box-shadow: 0 3px 0 var(--accent-dark);
+      box-shadow: 0 3px 0 var(--charcoal-dark);
     }
-    .member-card[data-member="mom"] { --accent: #FF6B4A; --accent-dark: #D94D2F; --accent-soft: #FFF0EC; }
-    .member-card[data-member="najeong"] { --accent: #2563EB; --accent-dark: #1D4ED8; --accent-soft: #EFF6FF; }
-    .member-card[data-member="beomsu"] { --accent: #10B981; --accent-dark: #059669; --accent-soft: #ECFDF5; }
+    .member-card[data-member="mom"] { --accent: #F29AB9; --accent-dark: #DC7B9D; --accent-soft: #FDF4F8; }
+    .member-card[data-member="najeong"] { --accent: #7BC8EE; --accent-dark: #54AAD6; --accent-soft: #F2FAFE; }
+    .member-card[data-member="beomsu"] { --accent: #7EA4F0; --accent-dark: #547FD6; --accent-soft: #F2F6FE; }
 
     .cover-foot { display: flex; justify-content: center; padding: 2px 0 0; }
     .lock-btn {
       display: inline-flex; align-items: center; gap: 5px;
       min-height: 40px; padding: 8px 18px; border-radius: 999px;
-      background: var(--card); border: 2px solid var(--line);
+      background: var(--card); border: 1.5px solid var(--line);
       box-shadow: 0 3px 0 var(--lip);
-      font-size: 13px; font-weight: 800; color: #475569; cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
+      font-size: 13px; font-weight: 800; color: var(--ink-muted); cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease, color 0.15s ease;
     }
     .lock-btn:hover { border-color: var(--line-strong); color: var(--ink); }
     .lock-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
 
     @media (max-width: 480px) {
-      .member-card { gap: 12px; padding: 14px 14px; min-height: 124px; }
-      .mc-icon { width: 58px; height: 58px; font-size: 29px; border-radius: 18px; }
+      .member-card { gap: 12px; padding: 14px 14px 14px 20px; min-height: 124px; }
+      .mc-icon { width: 58px; height: 58px; font-size: 28px; border-radius: 18px; }
       .mc-name { font-size: 21px; }
       .mc-sub { font-size: 12.5px; }
     }
@@ -134,14 +138,14 @@
       .cover-pill { margin-bottom: 8px; }
       .cover-title { font-size: 26px; }
       .member-list { gap: 12px; margin: 12px 0; }
-      .member-card { min-height: 106px; padding: 12px 14px; }
-      .mc-icon { width: 52px; height: 52px; font-size: 26px; border-radius: 16px; }
+      .member-card { min-height: 106px; padding: 12px 14px 12px 18px; }
+      .mc-icon { width: 52px; height: 52px; font-size: 25px; border-radius: 16px; }
       .mc-name { font-size: 20px; }
     }
     @media (max-width: 360px) {
       .cover { padding-left: 14px; padding-right: 14px; }
-      .member-card { padding-left: 12px; padding-right: 12px; gap: 10px; }
-      .mc-icon { width: 50px; height: 50px; font-size: 25px; }
+      .member-card { padding-left: 18px; padding-right: 12px; gap: 10px; }
+      .mc-icon { width: 50px; height: 50px; font-size: 24px; }
       .mc-name { font-size: 19px; }
       .mc-sub { font-size: 11.5px; }
       .mc-arrow { width: 34px; height: 34px; font-size: 20px; }
@@ -155,20 +159,19 @@
       position: fixed; inset: 0; z-index: 9999;
       display: flex; align-items: center; justify-content: center;
       padding: 24px;
-      background-color: #F5F7FB;
-      background-image: radial-gradient(130% 55% at 50% 0%, #FFFFFF 0%, #EFF4FF 42%, rgba(245, 247, 251, 0) 78%);
+      background-color: #F6F7F9;
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-      color: #0F172A;
+      color: #1F2329;
       -webkit-font-smoothing: antialiased;
     }
     #familyLock.fl-hidden { display: none; }
     #familyLock .fl-card {
       width: 100%; max-width: 400px;
       background: #FFFFFF;
-      border: 2px solid #E5E9F0;
+      border: 2px solid #E5E7EB;
       border-radius: 28px;
       padding: 32px 24px 26px;
-      box-shadow: 0 6px 0 #D8DFEA, 0 22px 44px rgba(15, 23, 42, 0.10);
+      box-shadow: 0 6px 0 #D6DAE1, 0 20px 40px rgba(31, 35, 41, 0.08);
       text-align: center;
       animation: fl-rise 0.32s ease both;
     }
@@ -182,22 +185,22 @@
       78% { transform: translateX(4px); }
     }
     #familyLock .fl-title {
-      font-size: 24px; font-weight: 900; letter-spacing: -0.025em; color: #0F172A;
+      font-size: 24px; font-weight: 900; letter-spacing: -0.025em; color: #1F2329;
       margin: 0 0 8px; line-height: 1.3;
     }
     #familyLock .fl-sub {
-      font-size: 14px; font-weight: 600; color: #64748B; margin: 0 0 22px;
+      font-size: 14px; font-weight: 600; color: #6B7280; margin: 0 0 22px;
     }
     #familyLock .fl-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; }
     #familyLock .fl-dot {
       width: 16px; height: 16px; border-radius: 50%;
-      border: 2px solid #CBD5E1; background: transparent;
+      border: 2px solid #D1D5DB; background: transparent;
       transition: background 0.14s, border-color 0.14s, transform 0.14s;
     }
-    #familyLock .fl-dot.filled { background: #2563EB; border-color: #2563EB; transform: scale(1.08); }
+    #familyLock .fl-dot.filled { background: #262A33; border-color: #262A33; transform: scale(1.08); }
     #familyLock .fl-msg {
       min-height: 22px; margin: 0 0 16px;
-      font-size: 13.5px; font-weight: 700; color: #EF4444;
+      font-size: 13.5px; font-weight: 700; color: #C25B5B;
       letter-spacing: -0.01em;
     }
     #familyLock .fl-pad {
@@ -206,18 +209,18 @@
     }
     #familyLock .fl-key {
       height: 66px; border-radius: 16px;
-      border: 2px solid #E5E9F0; background: #FFFFFF; color: #0F172A;
+      border: 2px solid #E5E7EB; background: #FFFFFF; color: #1F2329;
       font-family: inherit; font-size: 28px; font-weight: 900; line-height: 1;
       cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
-      box-shadow: 0 3px 0 #D8DFEA;
+      box-shadow: 0 3px 0 #D6DAE1;
       transition: background 0.1s, transform 0.08s, box-shadow 0.08s;
     }
-    #familyLock .fl-key:hover { background: #F8FAFC; }
-    #familyLock .fl-key:active { transform: translateY(2px); background: #EFF6FF; box-shadow: 0 1px 0 #D8DFEA; }
-    #familyLock .fl-key:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
-    #familyLock .fl-key.fl-fn { font-size: 22px; color: #64748B; }
+    #familyLock .fl-key:hover { background: #F7F8FA; }
+    #familyLock .fl-key:active { transform: translateY(2px); background: #F1F3F5; box-shadow: 0 1px 0 #D6DAE1; }
+    #familyLock .fl-key:focus-visible { outline: 3px solid #262A33; outline-offset: 2px; }
+    #familyLock .fl-key.fl-fn { font-size: 22px; color: #6B7280; }
     #familyLock .fl-key.fl-blank { visibility: hidden; pointer-events: none; }
-    #familyLock .fl-foot { margin-top: 18px; font-size: 12px; font-weight: 600; color: #94A3B8; }
+    #familyLock .fl-foot { margin-top: 18px; font-size: 12px; font-weight: 600; color: #9CA3AF; }
     @media (max-width: 380px) {
       #familyLock .fl-card { padding: 26px 16px 22px; }
       #familyLock .fl-pad { grid-template-columns: repeat(3, 72px); gap: 10px; }

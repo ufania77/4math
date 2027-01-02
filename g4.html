@@ -10,22 +10,26 @@
   <title>나정이 학습노트 · 초4 5과목 공부방</title>
   <style>
     :root {
-      /* 📱 공부앱 v2 팔레트 — 밝은 앱 캔버스 + 비비드 블루(나정이) */
-      --canvas: #F5F7FB;
+      /* 🎨 v2.1 — 무채색 베이스 + 나정이(초4) 소프트 하늘색은 포인트에만 */
+      --canvas: #F6F7F9;
       --card: #FFFFFF;
-      --card-soft: #F7F9FC;
-      --line: #E5E9F0;
-      --line-strong: #CBD5E1;
-      --lip: #D8DFEA;
-      --ink: #0F172A;
-      --ink-muted: #64748B;
-      --navy: #2563EB; --navy-dark: #1D4ED8; --navy-soft: #EFF6FF;
-      --blue: #2563EB; --blue-dark: #1D4ED8; --blue-soft: #EFF6FF;
-      --terra: #EF4444; --terra-dark: #DC2626; --terra-bg: #FEF2F2;
-      --sage: #10B981; --sage-dark: #059669; --sage-bg: #ECFDF5;
-      --amber: #F59E0B; --amber-dark: #B45309; --amber-bg: #FFFBEB;
+      --card-soft: #F7F8FA;
+      --chip: #F1F3F5;
+      --line: #E5E7EB;
+      --line-strong: #D1D5DB;
+      --lip: #D6DAE1;
+      --ink: #1F2329;
+      --ink-muted: #6B7280;
+      --charcoal: #262A33;
+      --charcoal-dark: #15181E;
+      --sky: #7BC8EE; --sky-dark: #54AAD6; --sky-soft: #F2FAFE; --sky-ink: #2A7EA6;
+      /* 기존 변수 이름 호환 (JS 인라인 스타일 포함) */
+      --navy: #7BC8EE; --navy-dark: #54AAD6; --navy-soft: #F2FAFE;
+      --terra: #C25B5B; --terra-dark: #A94848; --terra-bg: #FDF3F3;
+      --sage: #2E8F72; --sage-dark: #226B55; --sage-bg: #F0FAF6;
+      --amber: #D9A441; --amber-dark: #8A6A1F; --amber-bg: #FFFAF0;
       --radius: 24px;
-      --shadow: 0 4px 0 var(--lip), 0 10px 22px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 0 var(--lip), 0 10px 20px rgba(31, 35, 41, 0.05);
       --shadow-soft: 0 2px 0 var(--lip);
       --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
     }
@@ -34,8 +38,6 @@
     html, body {
       margin: 0; padding: 0; min-height: 100%;
       background-color: var(--canvas);
-      background-image: radial-gradient(130% 42% at 50% 0%, #FFFFFF 0%, #EFF4FF 46%, rgba(245, 247, 251, 0) 80%);
-      background-repeat: no-repeat;
       color: var(--ink);
       font-family: var(--font);
       overscroll-behavior: none;
@@ -54,16 +56,16 @@
     /* ---------- Header ---------- */
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 10px 22px; background: rgba(255, 255, 255, 0.94);
+      padding: 10px 22px; background: rgba(255, 255, 255, 0.95);
       -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-      border-bottom: 2px solid var(--line);
+      border-bottom: 1.5px solid var(--line);
       position: sticky; top: 0; z-index: 30;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-badge {
-      width: 44px; height: 44px; border-radius: 14px; background: var(--blue); color: #FFFFFF;
+      width: 44px; height: 44px; border-radius: 14px; background: var(--sky); color: var(--ink);
       display: grid; place-items: center; font-size: 21px; font-weight: 900; flex-shrink: 0;
-      box-shadow: 0 3px 0 var(--blue-dark);
+      box-shadow: 0 3px 0 var(--sky-dark);
     }
     .brand-title { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
     .brand-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 700; margin-top: 2px; }
@@ -71,14 +73,14 @@
     .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .stat-pill {
       display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 7px 13px;
-      border-radius: 999px; background: var(--card); border: 2px solid var(--line);
+      border-radius: 999px; background: var(--card); border: 1.5px solid var(--line);
       box-shadow: 0 3px 0 var(--lip);
-      font-size: 13px; font-weight: 800; color: #334155; white-space: nowrap;
+      font-size: 13px; font-weight: 800; color: #374151; white-space: nowrap;
     }
-    .stat-pill.stars { background: #FFFBEB; border-color: #FDE68A; box-shadow: 0 3px 0 #F5D38A; color: #92400E; }
-    .stat-pill.ai-on { background: var(--blue-soft); border-color: #BFDBFE; box-shadow: 0 3px 0 #BFDBFE; color: var(--blue-dark); }
+    .stat-pill.stars { background: var(--card); border-color: var(--line); box-shadow: 0 3px 0 var(--lip); color: var(--ink); }
+    .stat-pill.ai-on { background: var(--sky-soft); border-color: #BFE3F4; box-shadow: 0 3px 0 #BFE3F4; color: var(--sky-ink); }
     .icon-btn {
-      border: 2px solid var(--line); background: var(--card); color: #334155; border-radius: 999px;
+      border: 1.5px solid var(--line); background: var(--card); color: #374151; border-radius: 999px;
       padding: 7px 13px; font-size: 13px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px; min-height: 40px; text-decoration: none;
       box-shadow: 0 3px 0 var(--lip); white-space: nowrap;
@@ -86,7 +88,7 @@
     }
     .icon-btn:hover { border-color: var(--line-strong); color: var(--ink); }
     .icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
-    .icon-btn.ai-on { background: var(--blue-soft); border-color: #BFDBFE; color: var(--blue-dark); }
+    .icon-btn.ai-on { background: var(--sky-soft); border-color: #BFE3F4; color: var(--sky-ink); }
 
     /* ---------- Hero ---------- */
     .container {
@@ -96,7 +98,7 @@
     .hero { text-align: center; margin-bottom: 22px; }
     .hero-tag {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
-      background: var(--blue-soft); border: 2px solid #DBEAFE; color: var(--blue-dark);
+      background: var(--chip); border: 1.5px solid var(--line); color: #4B5563;
       font-size: 13px; font-weight: 800; margin-bottom: 12px;
     }
     .hero h1 { margin: 0 0 8px; font-size: clamp(25px, 4.2vw, 34px); font-weight: 900; letter-spacing: -0.03em; color: var(--ink); }
@@ -104,24 +106,24 @@
     .day-note {
       display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
       gap: 2px 8px; max-width: 100%; margin-top: 14px; padding: 8px 15px;
-      border-radius: 999px; background: var(--card); border: 2px solid var(--line);
+      border-radius: 999px; background: var(--card); border: 1.5px solid var(--line);
       box-shadow: 0 3px 0 var(--lip);
       font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.45; text-align: center;
       word-break: keep-all; overflow-wrap: break-word;
     }
     .day-note .dn-date, .day-note .dn-msg { white-space: nowrap; }
-    .day-note.weekend { background: var(--sage-bg); border-color: #A7F3D0; box-shadow: 0 3px 0 #A7F3D0; color: #047857; }
+    .day-note.weekend { background: var(--sky-soft); border-color: #BFE3F4; box-shadow: 0 3px 0 #BFE3F4; color: var(--ink); }
 
     /* ---------- ← 우리 가족 학습관 복귀 링크 ---------- */
     .back-wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 12px 22px 0; }
     .family-back {
       display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 14px;
-      border-radius: 999px; background: var(--card); border: 2px solid var(--line);
-      color: var(--blue-dark); font-size: 13.5px; font-weight: 800; text-decoration: none;
+      border-radius: 999px; background: var(--card); border: 1.5px solid var(--line);
+      color: var(--ink); font-size: 13.5px; font-weight: 800; text-decoration: none;
       box-shadow: 0 3px 0 var(--lip);
       transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
     }
-    .family-back:hover, .family-back:focus-visible { border-color: var(--blue); }
+    .family-back:hover, .family-back:focus-visible { border-color: var(--sky-dark); }
     .family-back:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
 
     /* ---------- 5과목 3D 카드 ---------- */
@@ -132,50 +134,54 @@
     @media (max-width: 640px) { .subject-grid { grid-template-columns: 1fr; } }
 
     .subject-card {
-      background: linear-gradient(160deg, #FFFFFF 55%, var(--accent-soft, #F8FAFC) 135%);
+      background: var(--card);
       border: 2px solid var(--line); border-radius: 24px;
-      padding: 20px 18px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+      padding: 20px 18px 18px 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
       text-decoration: none; color: inherit; cursor: pointer; position: relative; overflow: hidden;
       transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
     }
-    .subject-card:hover { transform: translateY(-2px); border-color: var(--accent, var(--blue)); box-shadow: 0 6px 0 var(--lip), 0 14px 26px rgba(15, 23, 42, 0.07); }
-    .subject-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--lip), 0 6px 12px rgba(15, 23, 42, 0.05); }
-    .subject-card:focus-visible { outline: 3px solid var(--accent, var(--blue)); outline-offset: 2px; }
+    .subject-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+      background: var(--accent, var(--sky));
+    }
+    .subject-card:hover { transform: translateY(-2px); border-color: var(--accent, var(--sky)); box-shadow: 0 6px 0 var(--lip), 0 14px 24px rgba(31, 35, 41, 0.07); }
+    .subject-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--lip), 0 6px 12px rgba(31, 35, 41, 0.05); }
+    .subject-card:focus-visible { outline: 3px solid var(--sky-dark); outline-offset: 2px; }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .subject-icon {
       width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center;
-      font-size: 28px; font-weight: 900; color: #FFFFFF; flex-shrink: 0;
-      background: var(--accent, var(--blue)); box-shadow: 0 3px 0 var(--accent-dark, var(--blue-dark));
+      font-size: 28px; font-weight: 900; color: var(--ink); flex-shrink: 0;
+      background: var(--accent, var(--sky)); box-shadow: 0 3px 0 var(--accent-dark, var(--sky-dark));
     }
     .subject-name { font-size: 23px; font-weight: 900; letter-spacing: -0.02em; margin: 4px 0 0; color: var(--ink); }
-    .subject-meta { font-size: 13px; font-weight: 800; color: var(--accent-dark, var(--blue-dark)); }
+    .subject-meta { font-size: 13px; font-weight: 800; color: var(--accent-ink, var(--sky-ink)); }
     .subject-desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); font-weight: 600; line-height: 1.55; }
     .topic-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
       font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: #FFFFFF; border: 1.5px solid var(--line); color: #475569;
+      background: var(--chip); border: 1.5px solid var(--line); color: #4B5563;
     }
 
     .goal-badge {
-      margin-top: 2px; padding: 10px 12px; border-radius: 16px; background: #F8FAFC;
-      border: 2px solid #EEF2F7; display: flex; flex-direction: column; gap: 7px;
+      margin-top: 2px; padding: 10px 12px; border-radius: 16px; background: var(--card-soft);
+      border: 1.5px solid #EEF0F3; display: flex; flex-direction: column; gap: 7px;
     }
     .goal-badge .goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--ink); }
     .goal-badge .goal-top .goal-label { color: var(--ink-muted); font-weight: 700; }
-    .goal-track { height: 12px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
-    .goal-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent, var(--blue)), var(--accent-dark, var(--blue-dark))); }
-    .goal-badge.done { background: var(--sage-bg); border-color: #A7F3D0; }
-    .goal-badge.done .goal-fill { background: linear-gradient(90deg, #10B981, #F59E0B); }
-    .goal-badge.done .goal-top { color: #047857; }
+    .goal-track { height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .goal-fill { height: 100%; border-radius: 999px; background: var(--accent, var(--sky)); }
+    .goal-badge.done { background: var(--sky-soft); border-color: #BFE3F4; }
+    .goal-badge.done .goal-fill { background: var(--sky-dark); }
+    .goal-badge.done .goal-top { color: var(--sky-ink); }
 
     .card-cta {
       margin-top: auto; padding: 13px 16px; border-radius: 16px; font-size: 15px; font-weight: 900;
       text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px;
-      background: var(--accent, var(--blue)); color: #FFFFFF;
-      box-shadow: 0 4px 0 var(--accent-dark, var(--blue-dark));
+      background: var(--accent, var(--sky)); color: var(--ink);
+      box-shadow: 0 4px 0 var(--accent-dark, var(--sky-dark));
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .subject-card:active .card-cta { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-dark, var(--blue-dark)); }
+    .subject-card:active .card-cta { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-dark, var(--sky-dark)); }
 
     .footer-note {
       margin-top: 24px; text-align: center; font-size: 13px; color: var(--ink-muted); font-weight: 600; line-height: 1.6;
@@ -183,14 +189,14 @@
 
     /* ---------- Modals ---------- */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none;
+      position: fixed; inset: 0; background: rgba(20, 23, 28, 0.42); display: none;
       align-items: center; justify-content: center; padding: 18px; z-index: 60;
       -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
     }
     .modal-backdrop.show { display: flex; }
     .modal {
       background: var(--card); border: 2px solid var(--line); border-radius: 24px; max-width: 520px;
-      width: 100%; padding: 24px; box-shadow: 0 6px 0 var(--lip), 0 24px 60px rgba(15, 23, 42, 0.22);
+      width: 100%; padding: 24px; box-shadow: 0 6px 0 var(--lip), 0 22px 50px rgba(31, 35, 41, 0.20);
       max-height: 90dvh; overflow-y: auto;
     }
     .modal h2 { margin: 0 0 6px; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
@@ -200,35 +206,35 @@
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
     .field input[type="password"] {
-      width: 100%; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px;
-      font-size: 14.5px; background: #F8FAFC;
+      width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px;
+      font-size: 14.5px; background: var(--card-soft);
     }
     .warn-note {
-      background: var(--amber-bg); color: #92400E; border: 2px solid #FDE68A;
+      background: var(--card-soft); color: #4B5563; border: 1.5px solid var(--line);
       border-radius: 14px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5;
       font-weight: 600; margin: 12px 0;
     }
     .mini-btn {
-      border: 2px solid var(--line); background: var(--card); color: #334155;
+      border: 1.5px solid var(--line); background: var(--card); color: #374151;
       border-radius: 14px; padding: 8px 13px; font-size: 13px; font-weight: 800; cursor: pointer; min-height: 44px;
       box-shadow: 0 3px 0 var(--lip);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
     .mini-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
     .btn-primary {
-      border: none; background: var(--blue); color: #FFFFFF; border-radius: 14px;
+      border: none; background: var(--charcoal); color: #FFFFFF; border-radius: 14px;
       padding: 10px 18px; font-size: 15px; font-weight: 800; cursor: pointer; min-height: 46px;
-      box-shadow: 0 4px 0 var(--blue-dark);
+      box-shadow: 0 4px 0 var(--charcoal-dark);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--blue-dark); }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--charcoal-dark); }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
 
     .toast {
       position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
-      background: #0F172A; color: #FFFFFF; padding: 12px 20px; border-radius: 999px;
+      background: var(--charcoal); color: #FFFFFF; padding: 12px 20px; border-radius: 999px;
       font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s; z-index: 70; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+      transition: opacity 0.2s, transform 0.2s; z-index: 70; box-shadow: 0 10px 24px rgba(31, 35, 41, 0.22);
       white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -250,7 +256,7 @@
       .hero h1 { font-size: 24px; }
       .hero p { font-size: 14px; }
       .day-note { font-size: 12.5px; padding: 7px 13px; }
-      .subject-card { padding: 18px 16px 16px; }
+      .subject-card { padding: 18px 16px 16px 20px; }
       .subject-name { font-size: 22px; }
       .modal { padding: 18px; }
       .footer-note br { display: none; }
@@ -268,20 +274,19 @@
       position: fixed; inset: 0; z-index: 9999;
       display: flex; align-items: center; justify-content: center;
       padding: 24px;
-      background-color: #F5F7FB;
-      background-image: radial-gradient(130% 55% at 50% 0%, #FFFFFF 0%, #EFF4FF 42%, rgba(245, 247, 251, 0) 78%);
+      background-color: #F6F7F9;
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-      color: #0F172A;
+      color: #1F2329;
       -webkit-font-smoothing: antialiased;
     }
     #familyLock.fl-hidden { display: none; }
     #familyLock .fl-card {
       width: 100%; max-width: 400px;
       background: #FFFFFF;
-      border: 2px solid #E5E9F0;
+      border: 2px solid #E5E7EB;
       border-radius: 28px;
       padding: 32px 24px 26px;
-      box-shadow: 0 6px 0 #D8DFEA, 0 22px 44px rgba(15, 23, 42, 0.10);
+      box-shadow: 0 6px 0 #D6DAE1, 0 20px 40px rgba(31, 35, 41, 0.08);
       text-align: center;
       animation: fl-rise 0.32s ease both;
     }
@@ -295,22 +300,22 @@
       78% { transform: translateX(4px); }
     }
     #familyLock .fl-title {
-      font-size: 24px; font-weight: 900; letter-spacing: -0.025em; color: #0F172A;
+      font-size: 24px; font-weight: 900; letter-spacing: -0.025em; color: #1F2329;
       margin: 0 0 8px; line-height: 1.3;
     }
     #familyLock .fl-sub {
-      font-size: 14px; font-weight: 600; color: #64748B; margin: 0 0 22px;
+      font-size: 14px; font-weight: 600; color: #6B7280; margin: 0 0 22px;
     }
     #familyLock .fl-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; }
     #familyLock .fl-dot {
       width: 16px; height: 16px; border-radius: 50%;
-      border: 2px solid #CBD5E1; background: transparent;
+      border: 2px solid #D1D5DB; background: transparent;
       transition: background 0.14s, border-color 0.14s, transform 0.14s;
     }
-    #familyLock .fl-dot.filled { background: #2563EB; border-color: #2563EB; transform: scale(1.08); }
+    #familyLock .fl-dot.filled { background: #54AAD6; border-color: #54AAD6; transform: scale(1.08); }
     #familyLock .fl-msg {
       min-height: 22px; margin: 0 0 16px;
-      font-size: 13.5px; font-weight: 700; color: #EF4444;
+      font-size: 13.5px; font-weight: 700; color: #C25B5B;
       letter-spacing: -0.01em;
     }
     #familyLock .fl-pad {
@@ -319,21 +324,21 @@
     }
     #familyLock .fl-key {
       height: 66px; border-radius: 16px;
-      border: 2px solid #E5E9F0; background: #FFFFFF; color: #0F172A;
+      border: 2px solid #E5E7EB; background: #FFFFFF; color: #1F2329;
       font-family: inherit; font-size: 28px; font-weight: 900; line-height: 1;
       cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
-      box-shadow: 0 3px 0 #D8DFEA;
+      box-shadow: 0 3px 0 #D6DAE1;
       transition: background 0.1s, transform 0.08s, box-shadow 0.08s;
     }
-    #familyLock .fl-key:hover { background: #F8FAFC; }
-    #familyLock .fl-key:active { transform: translateY(2px); background: #EFF6FF; box-shadow: 0 1px 0 #D8DFEA; }
-    #familyLock .fl-key:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
-    #familyLock .fl-key.fl-fn { font-size: 22px; color: #64748B; }
+    #familyLock .fl-key:hover { background: #F7F8FA; }
+    #familyLock .fl-key:active { transform: translateY(2px); background: #F2FAFE; box-shadow: 0 1px 0 #D6DAE1; }
+    #familyLock .fl-key:focus-visible { outline: 3px solid #262A33; outline-offset: 2px; }
+    #familyLock .fl-key.fl-fn { font-size: 22px; color: #6B7280; }
     #familyLock .fl-key.fl-blank { visibility: hidden; pointer-events: none; }
-    #familyLock .fl-foot { margin-top: 18px; font-size: 12px; font-weight: 600; color: #94A3B8; }
+    #familyLock .fl-foot { margin-top: 18px; font-size: 12px; font-weight: 600; color: #9CA3AF; }
     #familyLock .fl-home {
       display: block; margin-top: 12px; text-align: center;
-      font-size: 13.5px; font-weight: 800; color: #1D4ED8; text-decoration: none;
+      font-size: 13.5px; font-weight: 800; color: #2A7EA6; text-decoration: none;
     }
     #familyLock .fl-home:hover { text-decoration: underline; }
     @media (max-width: 380px) {
@@ -661,9 +666,9 @@
         id: "math",
         name: "수학",
         icon: "÷",
-        accent: "#2563EB",
-        accentDark: "#1D4ED8",
-        soft: "#EFF6FF",
+        accent: "#7BC8EE",
+        accentDark: "#54AAD6",
+        soft: "#F2FAFE",
         meta: "13단원 · 1,320문제 · 하루 30문제",
         desc: "큰 수·곱셈·나눗셈·분수·소수·규칙·각도·도형이동·그래프까지 13단원을 한 번에",
         tags: ["13단원", "1,320문제", "하루 30문제", "세로셈 풀이"],
@@ -676,9 +681,9 @@
         id: "korean",
         name: "국어",
         icon: "가",
-        accent: "#F97316",
-        accentDark: "#EA580C",
-        soft: "#FFF7ED",
+        accent: "#7BC8EE",
+        accentDark: "#54AAD6",
+        soft: "#F2FAFE",
         meta: "4영역 · 400문제 · 하루 30문제",
         desc: "맞춤법·띄어쓰기, 어휘, 속담·관용표현, 독해와 추론까지 4영역",
         tags: ["4영역", "400문제", "하루 30문제", "받아쓰기 연습장"],
@@ -691,9 +696,9 @@
         id: "english",
         name: "영어",
         icon: "A",
-        accent: "#10B981",
-        accentDark: "#059669",
-        soft: "#ECFDF5",
+        accent: "#7BC8EE",
+        accentDark: "#54AAD6",
+        soft: "#F2FAFE",
         meta: "4영역 · 400문제 · 단어장 포함",
         desc: "필수 단어·듣기·생활 표현·기초 문법을 듣고 말하며 익히는 단어장 포함",
         tags: ["4영역", "400문제", "단어장", "듣기 TTS"],
@@ -706,9 +711,9 @@
         id: "science",
         name: "과학",
         icon: "🔬",
-        accent: "#8B5CF6",
-        accentDark: "#7C3AED",
-        soft: "#F5F3FF",
+        accent: "#7BC8EE",
+        accentDark: "#54AAD6",
+        soft: "#F2FAFE",
         meta: "6단원 · 300문제 · 하루 30문제",
         desc: "지층과 화석, 식물의 한살이, 무게 재기, 혼합물 분리, 물의 상태 변화, 빛과 그림자",
         tags: ["6단원", "300문제", "하루 30문제"],
@@ -721,9 +726,9 @@
         id: "social",
         name: "사회",
         icon: "🌏",
-        accent: "#F59E0B",
-        accentDark: "#D97706",
-        soft: "#FFFBEB",
+        accent: "#7BC8EE",
+        accentDark: "#54AAD6",
+        soft: "#F2FAFE",
         meta: "6단원 · 300문제 · 하루 30문제",
         desc: "지역의 위치와 지도, 문화유산, 경제활동, 촌락과 도시, 사회 변화까지 6단원",
         tags: ["6단원", "300문제", "하루 30문제"],
@@ -845,6 +850,7 @@
         card.style.setProperty("--accent", sub.accent);
         card.style.setProperty("--accent-dark", sub.accentDark);
         card.style.setProperty("--accent-soft", sub.soft);
+        card.style.setProperty("--accent-ink", "#2A7EA6");
         card.innerHTML =
           '<div class="card-top"><div class="subject-icon">' + sub.icon + "</div></div>" +
           '<div><h2 class="subject-name">' + sub.name + '</h2><div class="subject-meta">' + sub.meta + "</div></div>" +
