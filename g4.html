@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="나정이 학습노트" />
+  <meta name="theme-color" content="#254061" />
+  <title>나정이 학습노트 · 초4 5과목 공부방</title>
+  <style>
+    :root {
+      /* 📓 아이패드 학습노트 팔레트 (모든 과목과 같은 색) */
+      --paper: #F6F2E8;
+      --card: #FFFDF8;
+      --card-soft: #FBF8F0;
+      --line: #E2D9C8;
+      --line-strong: #CFC3AC;
+      --grid: #E5DEC9;
+      --ink: #22201E;
+      --ink-muted: #6E6659;
+      --navy: #254061;
+      --navy-dark: #1B3049;
+      --navy-soft: #E6ECF3;
+      --terra: #C25539;
+      --terra-dark: #9E3F27;
+      --terra-bg: #FBECE7;
+      --sage: #3F7D58;
+      --sage-dark: #2F6344;
+      --sage-bg: #E8F2EB;
+      --amber: #D99A26;
+      --amber-dark: #8A5F12;
+      --amber-bg: #FBF2DE;
+      --radius: 22px;
+      --shadow: 0 4px 16px rgba(34, 32, 30, 0.05);
+      --shadow-soft: 0 1px 3px rgba(34, 32, 30, 0.04);
+      --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.85), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(246, 240, 226, 0.9), transparent 46%);
+      color: var(--ink);
+      font-family: var(--font);
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    body {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      display: flex; flex-direction: column; min-height: 100dvh;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { touch-action: manipulation; }
+    *[hidden] { display: none !important; }
+
+    /* ---------- Header ---------- */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 22px; background: var(--card); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(34, 32, 30, 0.035);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 13px; background: var(--navy); color: #FFFDF8;
+      display: grid; place-items: center; font-size: 21px; font-weight: 800; flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(37, 64, 97, 0.22);
+    }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
+    .brand-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 8px 13px;
+      border-radius: 999px; background: var(--card-soft); border: 1px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap;
+    }
+    .stat-pill.stars { background: var(--amber-bg); border-color: #EBD5A3; color: var(--amber-dark); }
+    .stat-pill.ai-on { background: var(--navy-soft); border-color: #C6D4E3; color: var(--navy); }
+    .icon-btn {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 13px;
+      padding: 9px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .icon-btn:hover { background: var(--card-soft); border-color: var(--line-strong); }
+    .icon-btn:active { transform: scale(0.97); }
+
+    /* ---------- Hero ---------- */
+    .container {
+      width: 100%; max-width: 1160px; margin: 0 auto; padding: 28px 22px 40px;
+      flex: 1; display: flex; flex-direction: column;
+    }
+    .hero { text-align: center; margin-bottom: 24px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+      background: var(--navy-soft); color: var(--navy); font-size: 13px; font-weight: 800; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 4.2vw, 36px); font-weight: 800; letter-spacing: -0.03em; }
+    .hero p { margin: 0; font-size: 15.5px; color: var(--ink-muted); font-weight: 600; line-height: 1.55; }
+    .day-note {
+      display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 2px 8px; max-width: 100%; margin-top: 14px; padding: 8px 15px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.45; text-align: center;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .day-note .dn-date, .day-note .dn-msg { white-space: nowrap; }
+    .day-note.weekend { background: var(--sage-bg); border-color: #C6DCCD; color: var(--sage-dark); }
+
+    /* ---------- ← 우리 가족 학습관 복귀 링크 ---------- */
+    .back-wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 12px 22px 0; }
+    .family-back {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 14px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+      color: var(--navy); font-size: 13.5px; font-weight: 800; text-decoration: none;
+      box-shadow: var(--shadow-soft); transition: background 0.15s, border-color 0.15s;
+    }
+    .family-back:hover, .family-back:focus-visible { background: var(--navy-soft); border-color: var(--navy); }
+    #familyLock .fl-home {
+      display: block; margin-top: 14px; text-align: center;
+      font-size: 13.5px; font-weight: 800; color: #254061; text-decoration: none;
+    }
+    #familyLock .fl-home:hover { text-decoration: underline; }
+
+    /* ---------- 5과목 바인더 카드 ---------- */
+    .subject-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    }
+    @media (max-width: 980px) { .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .subject-grid { grid-template-columns: 1fr; } }
+
+    .subject-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+      padding: 22px 20px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+      text-decoration: none; color: inherit; cursor: pointer; position: relative; overflow: hidden;
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+    }
+    .subject-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent, var(--navy));
+      opacity: 0.9;
+    }
+    .subject-card:hover, .subject-card:active {
+      transform: translateY(-3px); border-color: var(--line-strong);
+      box-shadow: 0 16px 32px rgba(34, 32, 30, 0.1);
+    }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .subject-icon {
+      width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center;
+      font-size: 28px; font-weight: 800; color: #FFFDF8; flex-shrink: 0;
+      background: var(--accent, var(--navy)); box-shadow: 0 4px 10px rgba(34, 32, 30, 0.14);
+    }
+    .subject-name { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 0; }
+    .subject-meta { font-size: 13.5px; font-weight: 800; color: var(--accent-dark, var(--navy)); }
+    .subject-desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); font-weight: 600; line-height: 1.55; }
+    .topic-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--card-soft); border: 1px solid var(--line); color: var(--ink-muted);
+    }
+
+    .goal-badge {
+      margin-top: 2px; padding: 10px 12px; border-radius: 14px; background: var(--card-soft);
+      border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px;
+    }
+    .goal-badge .goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+    .goal-badge .goal-top .goal-label { color: var(--ink-muted); font-weight: 700; }
+    .goal-track { height: 8px; border-radius: 999px; background: #EFE8D8; border: 1px solid var(--line); overflow: hidden; }
+    .goal-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3E6692, var(--navy)); }
+    .goal-badge.done { background: var(--sage-bg); border-color: #BFD9C7; }
+    .goal-badge.done .goal-fill { background: linear-gradient(90deg, var(--sage), var(--amber)); }
+    .goal-badge.done .goal-top { color: var(--sage-dark); }
+
+    .card-cta {
+      margin-top: auto; padding: 13px 16px; border-radius: 15px; font-size: 15px; font-weight: 800;
+      text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--accent, var(--navy)); color: #FFFDF8; box-shadow: 0 4px 12px rgba(34, 32, 30, 0.12);
+    }
+
+    .footer-note {
+      margin-top: 24px; text-align: center; font-size: 13px; color: var(--ink-muted); font-weight: 600; line-height: 1.6;
+    }
+
+    /* ---------- Modals ---------- */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(34, 32, 30, 0.42); display: none;
+      align-items: center; justify-content: center; padding: 18px; z-index: 60;
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; max-width: 520px;
+      width: 100%; padding: 24px; box-shadow: 0 24px 60px rgba(34, 32, 30, 0.22);
+      max-height: 90dvh; overflow-y: auto;
+    }
+    .modal h2 { margin: 0 0 6px; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .log-head h2 { margin: 0; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
+    .field input[type="password"] {
+      width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      font-size: 14.5px; background: var(--card);
+    }
+    .warn-note {
+      background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #E4C98E;
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5;
+      font-weight: 600; margin: 12px 0;
+    }
+    .mini-btn {
+      border: 1px solid var(--line); background: var(--card-soft); color: var(--ink);
+      border-radius: 12px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 44px;
+    }
+    .btn-primary {
+      border: none; background: var(--navy); color: #FFFDF8; border-radius: 13px;
+      padding: 10px 18px; font-size: 15px; font-weight: 800; cursor: pointer; min-height: 46px;
+      box-shadow: 0 4px 12px rgba(37, 64, 97, 0.22);
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+      background: var(--navy-dark); color: #FFFDF8; padding: 12px 20px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s; z-index: 70; box-shadow: 0 10px 26px rgba(34, 32, 30, 0.25);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 620px) {
+      .topbar { padding: 10px 12px 10px; gap: 8px 10px; }
+      .back-wrap { padding: 10px 12px 0; }
+      .container { padding: 14px 14px 32px; }
+      .brand { gap: 9px; }
+      .brand-badge { width: 38px; height: 38px; border-radius: 11px; font-size: 18px; }
+      .brand-title { font-size: 16px; }
+      .brand-sub { font-size: 11px; }
+      .top-actions { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+      .stat-pill, .icon-btn {
+        padding: 6px 9px; font-size: 12px; min-height: 38px; gap: 3px;
+        border-radius: 11px; white-space: nowrap; flex-shrink: 0;
+      }
+      .icon-btn { padding: 6px 10px; }
+      .hero { margin-bottom: 18px; }
+      .hero h1 { font-size: 25px; }
+      .hero p { font-size: 14px; }
+      .day-note { font-size: 12.5px; padding: 7px 13px; }
+      .subject-name { font-size: 22px; }
+      .modal { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔒 가족 PIN 잠금 화면 (index.html · math.html 공용) -->
+  <style>
+    #familyLock {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      background-color: #F6F2E8;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.9), transparent 45%),
+        radial-gradient(circle at 88% 92%, rgba(246, 240, 226, 0.95), transparent 46%);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+      color: #22201E;
+      -webkit-font-smoothing: antialiased;
+    }
+    #familyLock.fl-hidden { display: none; }
+    #familyLock .fl-card {
+      width: 100%; max-width: 420px;
+      background: #FFFDF8;
+      border: 1px solid #E2D9C8;
+      border-radius: 26px;
+      padding: 34px 28px 30px;
+      box-shadow: 0 14px 36px rgba(34, 32, 30, 0.09), 0 2px 6px rgba(34, 32, 30, 0.04);
+      text-align: center;
+      animation: fl-rise 0.32s ease both;
+    }
+    #familyLock .fl-card.fl-shake { animation: fl-shake 0.4s ease; }
+    @keyframes fl-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fl-shake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-9px); }
+      38% { transform: translateX(8px); }
+      58% { transform: translateX(-6px); }
+      78% { transform: translateX(4px); }
+    }
+    #familyLock .fl-title {
+      font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #254061;
+      margin: 0 0 8px; line-height: 1.3;
+    }
+    #familyLock .fl-sub {
+      font-size: 14px; font-weight: 600; color: #6E6659; margin: 0 0 24px;
+    }
+    #familyLock .fl-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; }
+    #familyLock .fl-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid #CFC3AC; background: transparent;
+      transition: background 0.14s, border-color 0.14s, transform 0.14s;
+    }
+    #familyLock .fl-dot.filled { background: #254061; border-color: #254061; transform: scale(1.08); }
+    #familyLock .fl-msg {
+      min-height: 22px; margin: 0 0 16px;
+      font-size: 13.5px; font-weight: 700; color: #C25539;
+      letter-spacing: -0.01em;
+    }
+    #familyLock .fl-pad {
+      display: grid; grid-template-columns: repeat(3, 84px);
+      gap: 12px; justify-content: center;
+    }
+    #familyLock .fl-key {
+      height: 68px; border-radius: 16px;
+      border: 1px solid #E2D9C8; background: #FFFDF8; color: #254061;
+      font-family: inherit; font-size: 28px; font-weight: 800; line-height: 1;
+      cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+      box-shadow: 0 2px 5px rgba(34, 32, 30, 0.05);
+      transition: background 0.1s, transform 0.08s, box-shadow 0.1s;
+    }
+    #familyLock .fl-key:hover { background: #F7F2E7; }
+    #familyLock .fl-key:active { transform: scale(0.95); background: #E9EEF4; box-shadow: none; }
+    #familyLock .fl-key:focus-visible { outline: 2px solid #254061; outline-offset: 2px; }
+    #familyLock .fl-key.fl-fn { font-size: 22px; color: #6E6659; }
+    #familyLock .fl-key.fl-blank { visibility: hidden; pointer-events: none; }
+    #familyLock .fl-foot { margin-top: 18px; font-size: 12px; font-weight: 600; color: #9A917F; }
+    @media (max-width: 380px) {
+      #familyLock .fl-card { padding: 26px 16px 22px; }
+      #familyLock .fl-pad { grid-template-columns: repeat(3, 72px); gap: 10px; }
+      #familyLock .fl-key { height: 60px; font-size: 25px; }
+    }
+    @media (max-height: 620px) {
+      #familyLock .fl-card { padding: 20px 22px 18px; }
+      #familyLock .fl-pad { grid-template-columns: repeat(3, 68px); gap: 8px; }
+      #familyLock .fl-key { height: 54px; font-size: 23px; }
+      #familyLock .fl-sub { margin-bottom: 14px; }
+      #familyLock .fl-title { font-size: 21px; }
+    }
+    body.fl-locked { overflow: hidden; }
+  </style>
+  <section id="familyLock" role="dialog" aria-modal="true" aria-label="가족 PIN 잠금">
+    <div class="fl-card" id="flCard">
+      <h1 class="fl-title">📓 나정이 학습노트</h1>
+      <p class="fl-sub">가족 PIN 번호 4자리를 눌러 주세요</p>
+      <div class="fl-dots" id="flDots" aria-hidden="true">
+        <span class="fl-dot"></span><span class="fl-dot"></span><span class="fl-dot"></span><span class="fl-dot"></span>
+      </div>
+      <div class="fl-msg" id="flMsg" role="alert" aria-live="polite"></div>
+      <div class="fl-pad" id="flPad">
+        <button type="button" class="fl-key" data-key="1">1</button>
+        <button type="button" class="fl-key" data-key="2">2</button>
+        <button type="button" class="fl-key" data-key="3">3</button>
+        <button type="button" class="fl-key" data-key="4">4</button>
+        <button type="button" class="fl-key" data-key="5">5</button>
+        <button type="button" class="fl-key" data-key="6">6</button>
+        <button type="button" class="fl-key" data-key="7">7</button>
+        <button type="button" class="fl-key" data-key="8">8</button>
+        <button type="button" class="fl-key" data-key="9">9</button>
+        <button type="button" class="fl-key fl-blank" tabindex="-1" aria-hidden="true">·</button>
+        <button type="button" class="fl-key" data-key="0">0</button>
+        <button type="button" class="fl-key fl-fn" data-key="del" aria-label="지우기">⌫</button>
+      </div>
+      <div class="fl-foot">우리 가족만 아는 4자리 번호예요</div>
+      <a class="fl-home" href="./index.html">← 우리 가족 학습관으로 돌아가기</a>
+    </div>
+  </section>
+  <script>
+  (function () {
+    "use strict";
+    var PIN_HASH = "a5c3dd48facf21ed5f916d0ae979091fead570e6aea6c1d8038d1f68b26fa51f";
+    var UNLOCK_KEY = "najeong_family_unlocked_v1";
+
+    var lockEl = document.getElementById("familyLock");
+    if (!lockEl) return;
+    var card = document.getElementById("flCard");
+    var dots = lockEl.querySelectorAll(".fl-dot");
+    var msgEl = document.getElementById("flMsg");
+    var pad = document.getElementById("flPad");
+    var entry = "";
+    var busy = false;
+    var shakeTimer = null;
+
+    /* ---------- SHA-256 (순수 JS · crypto.subtle 없는 환경용) ---------- */
+    function sha256(ascii) {
+      function rr(x, n) { return (x >>> n) | (x << (32 - n)); }
+      var bytes = [];
+      for (var bi = 0; bi < ascii.length; bi++) {
+        var code = ascii.charCodeAt(bi);
+        if (code < 128) bytes.push(code);
+        else if (code < 2048) { bytes.push(192 | (code >> 6), 128 | (code & 63)); }
+        else { bytes.push(224 | (code >> 12), 128 | ((code >> 6) & 63), 128 | (code & 63)); }
+      }
+      var bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      var hiLen = Math.floor(bitLen / 4294967296);
+      bytes.push((hiLen >>> 24) & 255, (hiLen >>> 16) & 255, (hiLen >>> 8) & 255, hiLen & 255);
+      bytes.push((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+      var K = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+      ];
+      var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      var w = new Array(64);
+      for (var off = 0; off < bytes.length; off += 64) {
+        for (var i = 0; i < 16; i++) {
+          w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
+        }
+        for (i = 16; i < 64; i++) {
+          var s0 = (rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+          var s1 = (rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (i = 0; i < 64; i++) {
+          var S1 = (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) >>> 0;
+          var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          var t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+          var S0 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) >>> 0;
+          var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+          var t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      var out = "";
+      for (i = 0; i < 8; i++) out += ("00000000" + H[i].toString(16)).slice(-8);
+      return out;
+    }
+
+    function digestPin(pin) {
+      try {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(pin)).then(function (buf) {
+            var bytes = new Uint8Array(buf);
+            var hex = "";
+            for (var i = 0; i < bytes.length; i++) hex += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+            return hex;
+          }).catch(function () { return sha256(pin); });
+        }
+      } catch (e) {}
+      return Promise.resolve(sha256(pin));
+    }
+
+    function isUnlocked() {
+      try { return localStorage.getItem(UNLOCK_KEY) === PIN_HASH; } catch (e) { return false; }
+    }
+
+    function paint() {
+      for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("filled", i < entry.length);
+    }
+
+    function lock() {
+      entry = "";
+      busy = false;
+      clearTimeout(shakeTimer);
+      card.classList.remove("fl-shake");
+      msgEl.textContent = "";
+      paint();
+      lockEl.classList.remove("fl-hidden");
+      document.body.classList.add("fl-locked");
+    }
+
+    function unlock() {
+      try { localStorage.setItem(UNLOCK_KEY, PIN_HASH); } catch (e) {}
+      entry = "";
+      busy = false;
+      paint();
+      msgEl.textContent = "";
+      lockEl.classList.add("fl-hidden");
+      document.body.classList.remove("fl-locked");
+    }
+
+    function fail() {
+      busy = true;
+      msgEl.textContent = "번호가 맞지 않아요. 다시 눌러 주세요.";
+      card.classList.remove("fl-shake");
+      void card.offsetWidth;
+      card.classList.add("fl-shake");
+      clearTimeout(shakeTimer);
+      shakeTimer = setTimeout(function () {
+        entry = "";
+        busy = false;
+        paint();
+        card.classList.remove("fl-shake");
+      }, 400);
+    }
+
+    function submitIfFull() {
+      if (entry.length !== 4 || busy) return;
+      busy = true;
+      var guess = entry;
+      digestPin(guess).then(function (hex) {
+        if (hex === PIN_HASH) {
+          unlock();
+        } else {
+          fail();
+        }
+      });
+    }
+
+    function press(key) {
+      if (busy || lockEl.classList.contains("fl-hidden")) return;
+      if (key === "del") {
+        entry = entry.slice(0, -1);
+        msgEl.textContent = "";
+        paint();
+        return;
+      }
+      if (!/^[0-9]$/.test(key) || entry.length >= 4) return;
+      msgEl.textContent = "";
+      entry += key;
+      paint();
+      if (entry.length === 4) submitIfFull();
+    }
+
+    pad.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest(".fl-key") : null;
+      if (!btn || btn.classList.contains("fl-blank")) return;
+      press(btn.getAttribute("data-key"));
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (lockEl.classList.contains("fl-hidden")) return;
+      if (e.key && e.key.length === 1 && e.key >= "0" && e.key <= "9") {
+        e.preventDefault();
+        press(e.key);
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        press("del");
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+      }
+    }, true);
+
+    function wireRelock() {
+      var btn = document.getElementById("lockNowBtn");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        try { localStorage.removeItem(UNLOCK_KEY); } catch (e) {}
+        lock();
+      });
+    }
+
+    /* 초기 상태: 잠금 해제되어 있으면 즉시 숨김(깜빡임 방지) */
+    if (isUnlocked()) {
+      lockEl.classList.add("fl-hidden");
+      document.body.classList.remove("fl-locked");
+    } else {
+      document.body.classList.add("fl-locked");
+    }
+    paint();
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", wireRelock);
+    } else {
+      wireRelock();
+    }
+  })();
+  </script>
+
+  <div class="back-wrap">
+    <a class="family-back" href="./index.html">← 우리 가족 학습관</a>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">📓</div>
+      <div>
+        <div class="brand-title">나정이 학습노트</div>
+        <div class="brand-sub">초4 5과목 공부방 · 매일 조금씩, 꾸준히</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="stat-pill stars">⭐ 총 별 <span id="totalStars">0</span></div>
+      <div class="stat-pill" id="aiPill">💬 기본 선생님</div>
+      <button type="button" class="icon-btn" id="openSettingsBtn">⚙️ AI 설정</button>
+      <button type="button" class="icon-btn" id="lockNowBtn" title="다시 잠그기" aria-label="다시 잠그기">🔒 잠금</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-tag">초등학교 4학년 · 5과목 학습노트</div>
+      <h1>오늘은 어떤 과목을 공부할까요?</h1>
+      <p>과목을 고르면 오늘의 문제·풀이·음성 설명이 바로 시작돼요.</p>
+      <div class="day-note" id="dayNote"></div>
+    </section>
+
+
+    <section class="subject-grid" id="subjectGrid" aria-label="과목 선택"></section>
+
+    <div class="footer-note">
+      🗓️ 평일에는 🎯 오늘의 공부 30문제, 토·일요일에는 🗓️ 주말 보강 20문제가 자동으로 열려요.<br>
+      💡 Safari에서 <strong>홈 화면에 추가</strong>해 두시면 학습노트가 앱처럼 바로 열립니다!
+    </div>
+  </main>
+
+  <!-- Shared Gemini API Key Modal (shared localStorage across all subjects) -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="공통 AI 선생님 설정">
+      <div class="log-head">
+        <h2>⚙️ 공통 AI 선생님 설정</h2>
+        <button type="button" class="mini-btn" id="closeSettingsBtn">닫기</button>
+      </div>
+      <p>여기서 Gemini API 키를 한 번 저장하면 <strong>수학·국어·영어·과학·사회</strong> 모든 과목에서 함께 쓸 수 있어요.</p>
+      <div class="field">
+        <label for="apiKeyInput">Gemini API 키</label>
+        <input type="password" id="apiKeyInput" placeholder="AIza... 또는 발급받은 Gemini API 키" autocomplete="off" />
+        <div style="display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <button type="button" class="mini-btn" id="testKeyBtn">🔌 연결 테스트</button>
+          <span id="testKeyStatus" style="font-size:12.5px; font-weight:700; color:var(--ink-muted);"></span>
+        </div>
+      </div>
+      <div class="warn-note">
+        🔒 API 키는 이 기기 브라우저(localStorage)에만 저장됩니다. Google AI Studio에서 <strong>Gemini API only</strong> 제한을 걸어 두면 더 안전해요.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="mini-btn" id="clearKeyBtn">키 삭제</button>
+        <button type="button" class="btn-primary" id="saveSettingsBtn">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const STORAGE_KEY = "grade4_div_tutor_v1";   // 수학 학습노트와 같은 공통 설정 키 (별·Gemini 키)
+    const GEMINI_MODEL_CANDIDATES = [
+      "gemini-4-hydrogen",
+      "gemini-3.5-flash-lite",
+      "gemini-3.8-flash",
+      "gemini-helium"
+    ];
+
+    /* 5과목 — 각 과목 학습노트와 같은 순서·이름·색을 써서 한 바인더처럼 보이게 */
+    const SUBJECTS = [
+      {
+        id: "math",
+        name: "수학",
+        icon: "÷",
+        accent: "#254061",
+        accentDark: "#254061",
+        meta: "13단원 · 1,320문제 · 하루 30문제",
+        desc: "큰 수·곱셈·나눗셈·분수·소수·규칙·각도·도형이동·그래프까지 13단원을 한 번에",
+        tags: ["13단원", "1,320문제", "하루 30문제", "세로셈 풀이"],
+        href: "./math.html",
+        cta: "수학 공부 시작하기 ▶",
+        logKey: "najeong_math_daily_log_v1",
+        prefsKey: "grade4_div_tutor_v1"
+      },
+      {
+        id: "korean",
+        name: "국어",
+        icon: "가",
+        accent: "#C25539",
+        accentDark: "#9E3F27",
+        meta: "4영역 · 400문제 · 하루 30문제",
+        desc: "맞춤법·띄어쓰기, 어휘, 속담·관용표현, 독해와 추론까지 4영역",
+        tags: ["4영역", "400문제", "하루 30문제", "받아쓰기 연습장"],
+        href: "./korean.html",
+        cta: "국어 공부 시작하기 ▶",
+        logKey: "najeong_ko_daily_log_v1",
+        prefsKey: "najeong_ko_prefs_v1"
+      },
+      {
+        id: "english",
+        name: "영어",
+        icon: "A",
+        accent: "#3F7D58",
+        accentDark: "#2F6344",
+        meta: "4영역 · 400문제 · 단어장 포함",
+        desc: "필수 단어·듣기·생활 표현·기초 문법을 듣고 말하며 익히는 단어장 포함",
+        tags: ["4영역", "400문제", "단어장", "듣기 TTS"],
+        href: "./english.html",
+        cta: "영어 공부 시작하기 ▶",
+        logKey: "najeong_en_daily_log_v1",
+        prefsKey: "najeong_en_prefs_v1"
+      },
+      {
+        id: "science",
+        name: "과학",
+        icon: "🔬",
+        accent: "#B27A12",
+        accentDark: "#8A5F12",
+        meta: "6단원 · 300문제 · 하루 30문제",
+        desc: "지층과 화석, 식물의 한살이, 무게 재기, 혼합물 분리, 물의 상태 변화, 빛과 그림자",
+        tags: ["6단원", "300문제", "하루 30문제"],
+        href: "./science.html",
+        cta: "과학 공부 시작하기 ▶",
+        logKey: "najeong_sci_daily_log_v1",
+        prefsKey: "najeong_sci_prefs_v1"
+      },
+      {
+        id: "social",
+        name: "사회",
+        icon: "🌏",
+        accent: "#7A5230",
+        accentDark: "#5E3E22",
+        meta: "6단원 · 300문제 · 하루 30문제",
+        desc: "지역의 위치와 지도, 문화유산, 경제활동, 촌락과 도시, 사회 변화까지 6단원",
+        tags: ["6단원", "300문제", "하루 30문제"],
+        href: "./social.html",
+        cta: "사회 공부 시작하기 ▶",
+        logKey: "najeong_soc_daily_log_v1",
+        prefsKey: "najeong_soc_prefs_v1"
+      }
+    ];
+
+
+    /* ---------- 날짜 도우미 ---------- */
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function dateKeyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+    function todayKey() { return dateKeyOf(new Date()); }
+    function weekdayKo(key) {
+      const p = String(key).split("-").map(Number);
+      return "일월화수목금토".charAt(new Date(p[0], p[1] - 1, p[2]).getDay());
+    }
+    function isWeekendKey(key) {
+      const p = String(key).split("-").map(Number);
+      const day = new Date(p[0], p[1] - 1, p[2]).getDay();
+      return day === 0 || day === 6;
+    }
+    function goalOfToday() { return isWeekendKey(todayKey()) ? 20 : 30; }
+
+    /* ---------- 저장소 (읽기 전용으로 과목별 기록을 살짝 엿봄) ---------- */
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) { return {}; }
+    }
+    function saveState(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+    function readJson(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null || raw === undefined) return null;
+        return JSON.parse(raw);
+      } catch (e) { return null; }
+    }
+    function readTodayLog(logKey) {
+      const log = readJson(logKey);
+      if (!log || typeof log !== "object") return null;
+      const rec = log[todayKey()];
+      if (!rec) return null;
+      return { solved: Number(rec.solved) || 0, correct: Number(rec.correct) || 0 };
+    }
+    function readTotalStars() {
+      let total = 0;
+      SUBJECTS.forEach(function (sub) {
+        const p = readJson(sub.prefsKey);
+        if (p && typeof p.stars === "number") total += p.stars;
+      });
+      return total;
+    }
+
+    let state = loadState();
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+    }
+
+    function renderHeader() {
+      const ts = document.getElementById("totalStars");
+      if (ts) ts.textContent = String(readTotalStars());
+      const aiPill = document.getElementById("aiPill");
+      const btn = document.getElementById("openSettingsBtn");
+      if (state.apiKey && String(state.apiKey).trim()) {
+        if (aiPill) { aiPill.textContent = "✨ Gemini 연결됨"; aiPill.classList.add("ai-on"); }
+        if (btn) btn.classList.add("ai-on");
+      } else {
+        if (aiPill) { aiPill.textContent = "💬 기본 선생님"; aiPill.classList.remove("ai-on"); }
+        if (btn) btn.classList.remove("ai-on");
+      }
+    }
+
+    function renderDayNote() {
+      const el = document.getElementById("dayNote");
+      if (!el) return;
+      const today = todayKey();
+      const weekend = isWeekendKey(today);
+      el.className = "day-note" + (weekend ? " weekend" : "");
+      const dateText = (weekend ? "🗓️ " : "🎯 ") + "오늘은 " + today + " " + weekdayKo(today) + "요일";
+      const msgText = weekend ? "주말 보강 20문제가 열려요!" : "오늘의 공부 30문제가 열려요!";
+      el.innerHTML = '<span class="dn-date">' + dateText + '</span><span class="dn-msg">' + msgText + "</span>";
+    }
+
+    function goalBadgeHtml(sub) {
+      const goal = goalOfToday();
+      const rec = readTodayLog(sub.logKey);
+      const solved = rec ? rec.solved : 0;
+      const shown = Math.min(solved, goal);
+      const pct = Math.max(0, Math.min(100, Math.round((solved / goal) * 100)));
+      const done = solved >= goal;
+      const label = done
+        ? "🎉 오늘 목표 달성!"
+        : (solved > 0 ? "오늘 " + shown + " / " + goal + "문제 · " + (goal - solved) + "개 더!" : "오늘 0 / " + goal + "문제 · 아직 시작 전");
+      return '<div class="goal-badge' + (done ? " done" : "") + '" data-goal-subject="' + sub.id + '">' +
+        '<div class="goal-top"><span class="goal-label">오늘의 목표</span><span class="goal-count">' + shown + " / " + goal + "문제</span></div>" +
+        '<div class="goal-track"><div class="goal-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="goal-top"><span class="goal-label" style="font-weight:700;">' + label + "</span></div>" +
+        "</div>";
+    }
+
+    function renderSubjects() {
+      const grid = document.getElementById("subjectGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      SUBJECTS.forEach(function (sub) {
+        const card = document.createElement("a");
+        card.className = "subject-card ready";
+        card.href = sub.href;
+        card.setAttribute("data-subject", sub.id);
+        card.style.setProperty("--accent", sub.accent);
+        card.style.setProperty("--accent-dark", sub.accentDark);
+        card.innerHTML =
+          '<div class="card-top"><div class="subject-icon">' + sub.icon + "</div></div>" +
+          '<div><h2 class="subject-name">' + sub.name + '</h2><div class="subject-meta">' + sub.meta + "</div></div>" +
+          '<p class="subject-desc">' + sub.desc + "</p>" +
+          '<div class="topic-tags">' + sub.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</div>" +
+          goalBadgeHtml(sub) +
+          '<div class="card-cta">' + sub.cta + "</div>";
+        grid.appendChild(card);
+      });
+    }
+
+
+    /* ---------- Shared API Key Settings (기존 index.html에서 이어짐) ---------- */
+    const modal = document.getElementById("settingsModal");
+    const openBtn = document.getElementById("openSettingsBtn");
+    if (openBtn) openBtn.addEventListener("click", function () {
+      state = loadState();
+      const keyInput = document.getElementById("apiKeyInput");
+      if (keyInput) keyInput.value = state.apiKey || "";
+      const st = document.getElementById("testKeyStatus");
+      if (st) st.textContent = "";
+      if (modal) modal.classList.add("show");
+    });
+    const closeBtn = document.getElementById("closeSettingsBtn");
+    if (closeBtn) closeBtn.addEventListener("click", function () { if (modal) modal.classList.remove("show"); });
+    if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("show"); });
+    const clearBtn = document.getElementById("clearKeyBtn");
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      const keyInput = document.getElementById("apiKeyInput");
+      if (keyInput) keyInput.value = "";
+      const st = document.getElementById("testKeyStatus");
+      if (st) { st.textContent = "입력칸을 비웠어요. '저장'을 누르면 삭제됩니다."; st.style.color = "var(--ink-muted)"; }
+    });
+    const testBtn = document.getElementById("testKeyBtn");
+    if (testBtn) testBtn.addEventListener("click", async function () {
+      const keyInput = document.getElementById("apiKeyInput");
+      const st = document.getElementById("testKeyStatus");
+      const key = keyInput ? keyInput.value.trim() : "";
+      if (!key) {
+        if (st) { st.textContent = "먼저 API 키를 입력해 주세요."; st.style.color = "var(--terra)"; }
+        return;
+      }
+      if (st) { st.textContent = "연결 확인 중..."; st.style.color = "var(--ink-muted)"; }
+      let lastErr = null;
+      for (const model of GEMINI_MODEL_CANDIDATES) {
+        try {
+          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions?key=" + encodeURIComponent(key), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ model: model, input: "안녕! 연결 확인이야. 짧게 인사해 줘." })
+          });
+          if (res.ok) {
+            state.activeModel = model;
+            if (st) { st.textContent = "✅ 연결 성공! (" + model + ") '저장'을 눌러 주세요."; st.style.color = "var(--sage)"; }
+            return;
+          }
+          let errMsg = "";
+          try { const j = await res.json(); errMsg = (j && j.error && j.error.message) || ""; } catch (e) {}
+          lastErr = "[" + res.status + " · " + model + "] " + (errMsg || res.statusText);
+          if (res.status === 403 || /api[_ ]?key/i.test(errMsg)) break;
+        } catch (err) {
+          lastErr = "네트워크/차단 오류: " + (err && err.message ? err.message : err);
+          break;
+        }
+      }
+      if (st) { st.textContent = "❌ 연결 실패: " + (lastErr || "알 수 없는 오류"); st.style.color = "var(--terra)"; }
+    });
+    const saveBtn = document.getElementById("saveSettingsBtn");
+    if (saveBtn) saveBtn.addEventListener("click", function () {
+      state = loadState();
+      const keyInput = document.getElementById("apiKeyInput");
+      state.apiKey = keyInput ? keyInput.value.trim() : "";
+      if (!state.apiKey) delete state.activeModel;
+      saveState(state);
+      renderHeader();
+      if (modal) modal.classList.remove("show");
+      showToast(state.apiKey ? "Gemini AI 키를 저장했어요!" : "기본 선생님 모드로 전환했어요.");
+    });
+
+    /* ---------- Boot ---------- */
+    function renderAll() {
+      renderHeader();
+      renderDayNote();
+      renderSubjects();
+    }
+    renderAll();
+    // 과목 공부를 마치고 돌아오면 오늘의 목표 배지를 새로 읽음
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) renderAll(); });
+    window.addEventListener("pageshow", function () { renderAll(); });
+  })();
+  </script>
+</body>
+</html>
