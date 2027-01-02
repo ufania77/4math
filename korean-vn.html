@@ -1477,6 +1477,18 @@
     /* =====================================================================
        7. Danh sach bai hoc
     ===================================================================== */
+    function b00CardHtml() {
+      return '<button type="button" class="b00-card" data-act="tab" data-tab="hangul" style="width:100%;padding:15px 14px 14px;border-radius:22px;border:2px solid var(--pink-line);background:var(--card);box-shadow:0 4px 0 var(--pink-lip);display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-items:center;text-align:left;position:relative;overflow:hidden;">' +
+        '<span aria-hidden="true" style="width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--terra-bg);border:1.5px solid var(--pink-line);">🔤</span>' +
+        '<span style="min-width:0;display:block;">' +
+          '<span style="display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--terra-bg);border:1.5px solid var(--pink-line);color:var(--pink-ink);font-size:11.5px;font-weight:800;line-height:1.2;">Bài 00 · Bắt đầu tại đây</span>' +
+          '<span style="display:block;font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.28;margin-top:6px;color:var(--ink);">Bảng chữ cái Hangul</span>' +
+          '<span style="display:block;font-size:13px;font-weight:600;color:var(--ink-muted);line-height:1.45;margin-top:3px;overflow-wrap:anywhere;">Nguyên âm · Phụ âm · Âm cuối (7 nhóm) · Nối âm</span>' +
+          '<span style="display:block;font-size:12.5px;font-weight:800;color:var(--pink-ink);margin-top:8px;line-height:1.3;">7 phần · Chạm để học trước Bài 01 →</span>' +
+        '</span>' +
+      '</button>';
+    }
+
     function renderLessonsHome() {
       var p = loadProgress();
       var totalDone = 0, knownWordCount = countKnown();
@@ -1498,7 +1510,7 @@
 
       var list = $("lessonList");
       if (!list) return;
-      var html = "";
+      var html = b00CardHtml();
       for (var j = 0; j < LESSONS.length; j++) {
         var L = LESSONS[j];
         var done = lessonDoneCount(L.id);
