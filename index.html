@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="나정이 학습노트" />
+  <meta name="apple-mobile-web-app-title" content="우리 가족 학습관" />
   <meta name="theme-color" content="#254061" />
-  <title>나정이 학습노트 · 초4 5과목 공부방</title>
+  <title>우리 가족 학습관</title>
   <style>
     :root {
       /* 📓 아이패드 학습노트 팔레트 (모든 과목과 같은 색) */
@@ -31,233 +31,118 @@
       --amber: #D99A26;
       --amber-dark: #8A5F12;
       --amber-bg: #FBF2DE;
-      --radius: 22px;
-      --shadow: 0 4px 16px rgba(34, 32, 30, 0.05);
-      --shadow-soft: 0 1px 3px rgba(34, 32, 30, 0.04);
       --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; min-height: 100%;
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      min-height: 100dvh;
+      display: flex; flex-direction: column;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       background-color: var(--paper);
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.85), transparent 42%),
-        radial-gradient(circle at 88% 92%, rgba(246, 240, 226, 0.9), transparent 46%);
+        radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.92), transparent 44%),
+        radial-gradient(circle at 88% 92%, rgba(246, 240, 226, 0.95), transparent 46%),
+        linear-gradient(rgba(160, 143, 112, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(160, 143, 112, 0.11) 1px, transparent 1px);
+      background-size: auto, auto, 24px 24px, 24px 24px;
       color: var(--ink);
       font-family: var(--font);
-      overscroll-behavior: none;
       -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: hidden;
     }
-    body {
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      display: flex; flex-direction: column; min-height: 100dvh;
-    }
-    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
-    button { touch-action: manipulation; }
+    button { font-family: inherit; font-size: inherit; color: inherit; touch-action: manipulation; }
     *[hidden] { display: none !important; }
 
-    /* ---------- Header ---------- */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 12px 22px; background: var(--card); border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(34, 32, 30, 0.035);
+    /* ---------- 우리 가족 학습관 (커버) ---------- */
+    .cover {
+      width: 100%; max-width: 480px; margin: 0 auto;
+      padding: 26px 18px 16px;
+      flex: 1 1 auto; display: flex; flex-direction: column;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-badge {
-      width: 44px; height: 44px; border-radius: 13px; background: var(--navy); color: #FFFDF8;
-      display: grid; place-items: center; font-size: 21px; font-weight: 800; flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(37, 64, 97, 0.22);
+    .cover-head { text-align: center; padding: 6px 4px 0; }
+    .cover-title {
+      margin: 0; font-size: clamp(26px, 7.4vw, 34px); font-weight: 800; letter-spacing: -0.03em;
+      color: var(--navy); line-height: 1.25;
     }
-    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
-    .brand-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
-
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-    .stat-pill {
-      display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 8px 13px;
-      border-radius: 999px; background: var(--card-soft); border: 1px solid var(--line);
-      font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap;
-    }
-    .stat-pill.stars { background: var(--amber-bg); border-color: #EBD5A3; color: var(--amber-dark); }
-    .stat-pill.ai-on { background: var(--navy-soft); border-color: #C6D4E3; color: var(--navy); }
-    .icon-btn {
-      border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 13px;
-      padding: 9px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none;
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
-    }
-    .icon-btn:hover { background: var(--card-soft); border-color: var(--line-strong); }
-    .icon-btn:active { transform: scale(0.97); }
-
-    /* ---------- Hero ---------- */
-    .container {
-      width: 100%; max-width: 1160px; margin: 0 auto; padding: 28px 22px 40px;
-      flex: 1; display: flex; flex-direction: column;
-    }
-    .hero { text-align: center; margin-bottom: 24px; }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
-      background: var(--navy-soft); color: var(--navy); font-size: 13px; font-weight: 800; margin-bottom: 12px;
-    }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 4.2vw, 36px); font-weight: 800; letter-spacing: -0.03em; }
-    .hero p { margin: 0; font-size: 15.5px; color: var(--ink-muted); font-weight: 600; line-height: 1.55; }
-    .day-note {
-      display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 8px 15px;
-      border-radius: 999px; background: var(--card); border: 1px solid var(--line);
-      font-size: 13px; font-weight: 700; color: var(--ink);
-    }
-    .day-note.weekend { background: var(--sage-bg); border-color: #C6DCCD; color: var(--sage-dark); }
-
-    /* ---------- 🏠 가족 학습관 (커버 페이지 고르기) ---------- */
-    .family-hub {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
-      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-      padding: 12px 16px; margin: 0 0 20px; box-shadow: var(--shadow-soft);
-    }
-    .family-head { min-width: 170px; }
-    .family-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
-    .family-sub { font-size: 12px; color: var(--ink-muted); font-weight: 600; margin-top: 2px; line-height: 1.4; }
-    .family-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; justify-content: flex-end; flex: 1 1 auto; }
-    .family-chip {
-      display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 7px 13px 7px 9px;
-      border-radius: 14px; border: 1.5px solid var(--line); background: var(--card-soft); color: var(--ink);
-      cursor: pointer; text-align: left; font-family: inherit; text-decoration: none; transition: background 0.15s, border-color 0.15s, transform 0.08s;
-    }
-    .family-chip .fc-icon {
-      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-      font-size: 19px; background: #EFE8D8; flex-shrink: 0;
-    }
-    .family-chip .fc-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .family-chip .fc-name { font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
-    .family-chip .fc-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; line-height: 1.25; white-space: nowrap; }
-    .family-chip .fc-badge {
-      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
-      background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #EBD5A3;
-    }
-    .family-chip.current { border-color: var(--navy); background: var(--navy-soft); }
-    .family-chip.current .fc-badge { background: var(--navy); color: #FFFDF8; border-color: var(--navy); }
-    .family-chip.current .fc-icon { background: #FFFDF8; }
-    .family-chip.open { border-color: var(--line-strong); background: var(--card); }
-    .family-chip.open .fc-badge { background: var(--sage-bg); color: var(--sage-dark); border-color: #C6DCCD; }
-    .family-chip.open:hover, .family-chip.open:focus-visible { background: var(--navy-soft); border-color: var(--navy); }
-    .family-chip:active { transform: scale(0.98); }
-    @media (max-width: 640px) {
-      .family-hub { padding: 12px; }
-      .family-row { justify-content: flex-start; }
-      .family-chip { flex: 1 1 100%; }
+    .cover-sub {
+      margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-muted);
+      letter-spacing: 0.01em; line-height: 1.4;
     }
 
-    /* ---------- 5과목 바인더 카드 ---------- */
-    .subject-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    .member-list {
+      flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+      margin: 22px 0; min-height: 0;
     }
-    @media (max-width: 980px) { .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { .subject-grid { grid-template-columns: 1fr; } }
-
-    .subject-card {
+    .member-card {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; gap: 14px;
+      min-height: 112px; padding: 16px 18px 16px 22px;
       background: var(--card); border: 1px solid var(--line); border-radius: 24px;
-      padding: 22px 20px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
-      text-decoration: none; color: inherit; cursor: pointer; position: relative; overflow: hidden;
-      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+      box-shadow: 0 6px 18px rgba(34, 32, 30, 0.06), 0 1px 3px rgba(34, 32, 30, 0.04);
+      text-decoration: none; color: inherit;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
-    .subject-card::before {
-      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent, var(--navy));
-      opacity: 0.9;
+    .member-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent);
+      opacity: 0.95;
     }
-    .subject-card:hover, .subject-card:active {
-      transform: translateY(-3px); border-color: var(--line-strong);
-      box-shadow: 0 16px 32px rgba(34, 32, 30, 0.1);
+    .member-card:active { transform: scale(0.985); }
+    .member-card:hover, .member-card:focus-visible {
+      border-color: var(--line-strong);
+      box-shadow: 0 10px 24px rgba(34, 32, 30, 0.09);
+      outline: none;
     }
-    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .subject-icon {
-      width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center;
-      font-size: 28px; font-weight: 800; color: #FFFDF8; flex-shrink: 0;
-      background: var(--accent, var(--navy)); box-shadow: 0 4px 10px rgba(34, 32, 30, 0.14);
+    .member-card:focus-visible { box-shadow: 0 0 0 3px rgba(37, 64, 97, 0.22), 0 10px 24px rgba(34, 32, 30, 0.09); }
+    .mc-icon {
+      width: 60px; height: 60px; border-radius: 18px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: var(--accent-bg); font-size: 32px; line-height: 1;
     }
-    .subject-name { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 0; }
-    .subject-meta { font-size: 13.5px; font-weight: 800; color: var(--accent-dark, var(--navy)); }
-    .subject-desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); font-weight: 600; line-height: 1.55; }
-    .topic-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: var(--card-soft); border: 1px solid var(--line); color: var(--ink-muted);
+    .mc-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
+    .mc-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; }
+    .mc-sub { font-size: 13px; font-weight: 700; color: var(--ink-muted); line-height: 1.4; }
+    .mc-arrow {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: var(--accent); color: #FFFDF8;
+      font-size: 22px; font-weight: 800; line-height: 1; padding-bottom: 2px;
+      box-shadow: 0 3px 8px rgba(34, 32, 30, 0.16);
     }
+    .member-card[data-member="mom"] { --accent: #C25539; --accent-bg: #FBECE7; }
+    .member-card[data-member="najeong"] { --accent: #254061; --accent-bg: #E6ECF3; }
+    .member-card[data-member="beomsu"] { --accent: #3F7D58; --accent-bg: #E8F2EB; }
 
-    .goal-badge {
-      margin-top: 2px; padding: 10px 12px; border-radius: 14px; background: var(--card-soft);
-      border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px;
+    .cover-foot { display: flex; justify-content: center; padding: 2px 0; }
+    .lock-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      min-height: 40px; padding: 8px 16px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--ink-muted); cursor: pointer;
+      box-shadow: 0 1px 3px rgba(34, 32, 30, 0.05);
     }
-    .goal-badge .goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--ink); }
-    .goal-badge .goal-top .goal-label { color: var(--ink-muted); font-weight: 700; }
-    .goal-track { height: 8px; border-radius: 999px; background: #EFE8D8; border: 1px solid var(--line); overflow: hidden; }
-    .goal-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3E6692, var(--navy)); }
-    .goal-badge.done { background: var(--sage-bg); border-color: #BFD9C7; }
-    .goal-badge.done .goal-fill { background: linear-gradient(90deg, var(--sage), var(--amber)); }
-    .goal-badge.done .goal-top { color: var(--sage-dark); }
+    .lock-btn:hover { background: var(--card-soft); border-color: var(--line-strong); color: var(--ink); }
+    .lock-btn:active { transform: scale(0.96); }
 
-    .card-cta {
-      margin-top: auto; padding: 13px 16px; border-radius: 15px; font-size: 15px; font-weight: 800;
-      text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px;
-      background: var(--accent, var(--navy)); color: #FFFDF8; box-shadow: 0 4px 12px rgba(34, 32, 30, 0.12);
+    @media (max-height: 700px) {
+      .cover { padding-top: 16px; padding-bottom: 10px; }
+      .cover-title { font-size: 26px; }
+      .member-list { gap: 12px; margin: 14px 0; }
+      .member-card { min-height: 98px; padding: 12px 16px 12px 20px; }
+      .mc-icon { width: 52px; height: 52px; font-size: 28px; border-radius: 15px; }
+      .mc-name { font-size: 20px; }
     }
-
-    .footer-note {
-      margin-top: 24px; text-align: center; font-size: 13px; color: var(--ink-muted); font-weight: 600; line-height: 1.6;
-    }
-
-    /* ---------- Modals ---------- */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(34, 32, 30, 0.42); display: none;
-      align-items: center; justify-content: center; padding: 18px; z-index: 60;
-      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal {
-      background: var(--card); border: 1px solid var(--line); border-radius: 22px; max-width: 520px;
-      width: 100%; padding: 24px; box-shadow: 0 24px 60px rgba(34, 32, 30, 0.22);
-      max-height: 90dvh; overflow-y: auto;
-    }
-    .modal h2 { margin: 0 0 6px; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
-    .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
-    .log-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .log-head h2 { margin: 0; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
-    .field input[type="password"] {
-      width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px;
-      font-size: 14.5px; background: var(--card);
-    }
-    .warn-note {
-      background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #E4C98E;
-      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5;
-      font-weight: 600; margin: 12px 0;
-    }
-    .mini-btn {
-      border: 1px solid var(--line); background: var(--card-soft); color: var(--ink);
-      border-radius: 12px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 44px;
-    }
-    .btn-primary {
-      border: none; background: var(--navy); color: #FFFDF8; border-radius: 13px;
-      padding: 10px 18px; font-size: 15px; font-weight: 800; cursor: pointer; min-height: 46px;
-      box-shadow: 0 4px 12px rgba(37, 64, 97, 0.22);
-    }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
-
-    .toast {
-      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
-      background: var(--navy-dark); color: #FFFDF8; padding: 12px 20px; border-radius: 999px;
-      font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s; z-index: 70; box-shadow: 0 10px 26px rgba(34, 32, 30, 0.25);
-      white-space: nowrap;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 620px) {
-      .topbar { padding: 12px 14px; }
-      .container { padding: 20px 14px 32px; }
-      .brand-title { font-size: 17px; }
-      .subject-name { font-size: 22px; }
-      .modal { padding: 18px; }
+    @media (max-width: 360px) {
+      .cover { padding-left: 14px; padding-right: 14px; }
+      .member-card { padding-left: 18px; padding-right: 14px; gap: 11px; }
+      .mc-icon { width: 52px; height: 52px; font-size: 28px; }
+      .mc-name { font-size: 20px; }
+      .mc-sub { font-size: 12px; }
+      .mc-arrow { width: 34px; height: 34px; font-size: 20px; }
     }
   </style>
 </head>
@@ -349,7 +234,7 @@
   </style>
   <section id="familyLock" role="dialog" aria-modal="true" aria-label="가족 PIN 잠금">
     <div class="fl-card" id="flCard">
-      <h1 class="fl-title">📓 나정이 학습노트</h1>
+      <h1 class="fl-title">🏠 우리 가족 학습관</h1>
       <p class="fl-sub">가족 PIN 번호 4자리를 눌러 주세요</p>
       <div class="fl-dots" id="flDots" aria-hidden="true">
         <span class="fl-dot"></span><span class="fl-dot"></span><span class="fl-dot"></span><span class="fl-dot"></span>
@@ -574,422 +459,42 @@
   })();
   </script>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">📓</div>
-      <div>
-        <div class="brand-title">나정이 학습노트</div>
-        <div class="brand-sub">초4 5과목 공부방 · 매일 조금씩, 꾸준히</div>
-      </div>
-    </div>
-    <div class="top-actions">
-      <div class="stat-pill stars">⭐ 총 별 <span id="totalStars">0</span></div>
-      <div class="stat-pill" id="aiPill">💬 기본 선생님</div>
-      <button type="button" class="icon-btn" id="openSettingsBtn">⚙️ AI 설정</button>
-      <button type="button" class="icon-btn" id="lockNowBtn" title="다시 잠그기" aria-label="다시 잠그기">🔒 잠금</button>
-    </div>
-  </header>
+  <main class="cover">
+    <header class="cover-head">
+      <h1 class="cover-title">우리 가족 학습관</h1>
+      <p class="cover-sub">Góc học gia đình · Family Study Hub</p>
+    </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-tag">초등학교 4학년 · 5과목 학습노트</div>
-      <h1>오늘은 어떤 과목을 공부할까요?</h1>
-      <p>과목을 고르면 오늘의 문제·풀이·음성 설명이 바로 시작돼요.</p>
-      <div class="day-note" id="dayNote"></div>
-    </section>
+    <nav class="member-list" aria-label="가족 학습방 선택">
+      <a class="member-card" href="./korean-vn.html" data-member="mom">
+        <span class="mc-icon" aria-hidden="true">🇻🇳</span>
+        <span class="mc-text">
+          <span class="mc-name">엄마 한국어</span>
+          <span class="mc-sub">Học tiếng Hàn · Giáo trình 12 bài</span>
+        </span>
+        <span class="mc-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="member-card" href="./g4.html" data-member="najeong">
+        <span class="mc-icon" aria-hidden="true">🎒</span>
+        <span class="mc-text">
+          <span class="mc-name">나정이 학습노트</span>
+          <span class="mc-sub">초4 · 수학·국어·영어·과학·사회</span>
+        </span>
+        <span class="mc-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="member-card" href="./g1/index.html" data-member="beomsu">
+        <span class="mc-icon" aria-hidden="true">🐣</span>
+        <span class="mc-text">
+          <span class="mc-name">범수 학습노트</span>
+          <span class="mc-sub">초1 · 국어·영어·수학</span>
+        </span>
+        <span class="mc-arrow" aria-hidden="true">›</span>
+      </a>
+    </nav>
 
-    <!-- 🏠 가족 학습관 — 커버 페이지 고르기 (초4 · 초1 · 엄마 한국어) -->
-    <section class="family-hub" id="familyHub" aria-label="가족 학습관 커버 고르기">
-      <div class="family-head">
-        <div class="family-title">🏠 가족 학습관</div>
-        <div class="family-sub">커버 페이지 고르기 · 초4 · 초1 · 엄마 한국어</div>
-      </div>
-      <div class="family-row" id="familyRow" role="group" aria-label="가족 학습관 커버"></div>
-    </section>
-
-    <section class="subject-grid" id="subjectGrid" aria-label="과목 선택"></section>
-
-    <div class="footer-note">
-      🗓️ 평일에는 🎯 오늘의 공부 30문제, 토·일요일에는 🗓️ 주말 보강 20문제가 자동으로 열려요.<br>
-      💡 Safari에서 <strong>홈 화면에 추가</strong>해 두시면 학습노트가 앱처럼 바로 열립니다!
-    </div>
+    <footer class="cover-foot">
+      <button type="button" class="lock-btn" id="lockNowBtn" title="다시 잠그기" aria-label="다시 잠그기">🔒 잠금</button>
+    </footer>
   </main>
-
-  <!-- Shared Gemini API Key Modal (shared localStorage across all subjects) -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-label="공통 AI 선생님 설정">
-      <div class="log-head">
-        <h2>⚙️ 공통 AI 선생님 설정</h2>
-        <button type="button" class="mini-btn" id="closeSettingsBtn">닫기</button>
-      </div>
-      <p>여기서 Gemini API 키를 한 번 저장하면 <strong>수학·국어·영어·과학·사회</strong> 모든 과목에서 함께 쓸 수 있어요.</p>
-      <div class="field">
-        <label for="apiKeyInput">Gemini API 키</label>
-        <input type="password" id="apiKeyInput" placeholder="AIza... 또는 발급받은 Gemini API 키" autocomplete="off" />
-        <div style="display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
-          <button type="button" class="mini-btn" id="testKeyBtn">🔌 연결 테스트</button>
-          <span id="testKeyStatus" style="font-size:12.5px; font-weight:700; color:var(--ink-muted);"></span>
-        </div>
-      </div>
-      <div class="warn-note">
-        🔒 API 키는 이 기기 브라우저(localStorage)에만 저장됩니다. Google AI Studio에서 <strong>Gemini API only</strong> 제한을 걸어 두면 더 안전해요.
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="mini-btn" id="clearKeyBtn">키 삭제</button>
-        <button type="button" class="btn-primary" id="saveSettingsBtn">저장</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-  (function () {
-    "use strict";
-
-    const STORAGE_KEY = "grade4_div_tutor_v1";   // 수학 학습노트와 같은 공통 설정 키 (별·Gemini 키)
-    const GEMINI_MODEL_CANDIDATES = [
-      "gemini-4-hydrogen",
-      "gemini-3.5-flash-lite",
-      "gemini-3.8-flash",
-      "gemini-helium"
-    ];
-
-    /* 5과목 — 각 과목 학습노트와 같은 순서·이름·색을 써서 한 바인더처럼 보이게 */
-    const SUBJECTS = [
-      {
-        id: "math",
-        name: "수학",
-        icon: "÷",
-        accent: "#254061",
-        accentDark: "#254061",
-        meta: "13단원 · 1,320문제 · 하루 30문제",
-        desc: "큰 수·곱셈·나눗셈·분수·소수·규칙·각도·도형이동·그래프까지 13단원을 한 번에",
-        tags: ["13단원", "1,320문제", "하루 30문제", "세로셈 풀이"],
-        href: "./math.html",
-        cta: "수학 공부 시작하기 ▶",
-        logKey: "najeong_math_daily_log_v1",
-        prefsKey: "grade4_div_tutor_v1"
-      },
-      {
-        id: "korean",
-        name: "국어",
-        icon: "가",
-        accent: "#C25539",
-        accentDark: "#9E3F27",
-        meta: "4영역 · 400문제 · 하루 30문제",
-        desc: "맞춤법·띄어쓰기, 어휘, 속담·관용표현, 독해와 추론까지 4영역",
-        tags: ["4영역", "400문제", "하루 30문제", "받아쓰기 연습장"],
-        href: "./korean.html",
-        cta: "국어 공부 시작하기 ▶",
-        logKey: "najeong_ko_daily_log_v1",
-        prefsKey: "najeong_ko_prefs_v1"
-      },
-      {
-        id: "english",
-        name: "영어",
-        icon: "A",
-        accent: "#3F7D58",
-        accentDark: "#2F6344",
-        meta: "4영역 · 400문제 · 단어장 포함",
-        desc: "필수 단어·듣기·생활 표현·기초 문법을 듣고 말하며 익히는 단어장 포함",
-        tags: ["4영역", "400문제", "단어장", "듣기 TTS"],
-        href: "./english.html",
-        cta: "영어 공부 시작하기 ▶",
-        logKey: "najeong_en_daily_log_v1",
-        prefsKey: "najeong_en_prefs_v1"
-      },
-      {
-        id: "science",
-        name: "과학",
-        icon: "🔬",
-        accent: "#B27A12",
-        accentDark: "#8A5F12",
-        meta: "6단원 · 300문제 · 하루 30문제",
-        desc: "지층과 화석, 식물의 한살이, 무게 재기, 혼합물 분리, 물의 상태 변화, 빛과 그림자",
-        tags: ["6단원", "300문제", "하루 30문제"],
-        href: "./science.html",
-        cta: "과학 공부 시작하기 ▶",
-        logKey: "najeong_sci_daily_log_v1",
-        prefsKey: "najeong_sci_prefs_v1"
-      },
-      {
-        id: "social",
-        name: "사회",
-        icon: "🌏",
-        accent: "#7A5230",
-        accentDark: "#5E3E22",
-        meta: "6단원 · 300문제 · 하루 30문제",
-        desc: "지역의 위치와 지도, 문화유산, 경제활동, 촌락과 도시, 사회 변화까지 6단원",
-        tags: ["6단원", "300문제", "하루 30문제"],
-        href: "./social.html",
-        cta: "사회 공부 시작하기 ▶",
-        logKey: "najeong_soc_daily_log_v1",
-        prefsKey: "najeong_soc_prefs_v1"
-      }
-    ];
-
-    /* 🏠 가족 학습관 — 커버 페이지 고르기 (초4 · 초1 · 엄마 한국어 모두 열림) */
-    const FAMILY_TRACKS = [
-      {
-        id: "grade4",
-        icon: "🎒",
-        name: "초4 학습노트",
-        sub: "수학 · 국어 · 영어 · 과학 · 사회",
-        badge: "지금 공부 중",
-        state: "current",
-        href: "#subjectGrid"
-      },
-      {
-        id: "grade1",
-        icon: "🐣",
-        name: "초1 학습노트",
-        sub: "국어 · 영어 · 수학",
-        badge: "열기 →",
-        state: "open",
-        href: "./g1/index.html"
-      },
-      {
-        id: "korean-vn",
-        icon: "🇻🇳",
-        name: "Học tiếng Hàn",
-        sub: "엄마 한국어 · 완전 기초",
-        badge: "열기 →",
-        state: "open",
-        href: "./korean-vn.html"
-      }
-    ];
-
-    /* ---------- 날짜 도우미 ---------- */
-    function pad2(n) { return String(n).padStart(2, "0"); }
-    function dateKeyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
-    function todayKey() { return dateKeyOf(new Date()); }
-    function weekdayKo(key) {
-      const p = String(key).split("-").map(Number);
-      return "일월화수목금토".charAt(new Date(p[0], p[1] - 1, p[2]).getDay());
-    }
-    function isWeekendKey(key) {
-      const p = String(key).split("-").map(Number);
-      const day = new Date(p[0], p[1] - 1, p[2]).getDay();
-      return day === 0 || day === 6;
-    }
-    function goalOfToday() { return isWeekendKey(todayKey()) ? 20 : 30; }
-
-    /* ---------- 저장소 (읽기 전용으로 과목별 기록을 살짝 엿봄) ---------- */
-    function loadState() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) { return {}; }
-    }
-    function saveState(obj) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
-    }
-    function readJson(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw === null || raw === undefined) return null;
-        return JSON.parse(raw);
-      } catch (e) { return null; }
-    }
-    function readTodayLog(logKey) {
-      const log = readJson(logKey);
-      if (!log || typeof log !== "object") return null;
-      const rec = log[todayKey()];
-      if (!rec) return null;
-      return { solved: Number(rec.solved) || 0, correct: Number(rec.correct) || 0 };
-    }
-    function readTotalStars() {
-      let total = 0;
-      SUBJECTS.forEach(function (sub) {
-        const p = readJson(sub.prefsKey);
-        if (p && typeof p.stars === "number") total += p.stars;
-      });
-      return total;
-    }
-
-    let state = loadState();
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
-    }
-
-    function renderHeader() {
-      const ts = document.getElementById("totalStars");
-      if (ts) ts.textContent = String(readTotalStars());
-      const aiPill = document.getElementById("aiPill");
-      const btn = document.getElementById("openSettingsBtn");
-      if (state.apiKey && String(state.apiKey).trim()) {
-        if (aiPill) { aiPill.textContent = "✨ Gemini 연결됨"; aiPill.classList.add("ai-on"); }
-        if (btn) btn.classList.add("ai-on");
-      } else {
-        if (aiPill) { aiPill.textContent = "💬 기본 선생님"; aiPill.classList.remove("ai-on"); }
-        if (btn) btn.classList.remove("ai-on");
-      }
-    }
-
-    function renderDayNote() {
-      const el = document.getElementById("dayNote");
-      if (!el) return;
-      const today = todayKey();
-      const weekend = isWeekendKey(today);
-      el.className = "day-note" + (weekend ? " weekend" : "");
-      el.textContent = weekend
-        ? "🗓️ 오늘은 " + today + " " + weekdayKo(today) + "요일 — 주말 보강 20문제가 열려요!"
-        : "🎯 오늘은 " + today + " " + weekdayKo(today) + "요일 — 오늘의 공부 30문제가 열려요!";
-    }
-
-    function goalBadgeHtml(sub) {
-      const goal = goalOfToday();
-      const rec = readTodayLog(sub.logKey);
-      const solved = rec ? rec.solved : 0;
-      const shown = Math.min(solved, goal);
-      const pct = Math.max(0, Math.min(100, Math.round((solved / goal) * 100)));
-      const done = solved >= goal;
-      const label = done
-        ? "🎉 오늘 목표 달성!"
-        : (solved > 0 ? "오늘 " + shown + " / " + goal + "문제 · " + (goal - solved) + "개 더!" : "오늘 0 / " + goal + "문제 · 아직 시작 전");
-      return '<div class="goal-badge' + (done ? " done" : "") + '" data-goal-subject="' + sub.id + '">' +
-        '<div class="goal-top"><span class="goal-label">오늘의 목표</span><span class="goal-count">' + shown + " / " + goal + "문제</span></div>" +
-        '<div class="goal-track"><div class="goal-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="goal-top"><span class="goal-label" style="font-weight:700;">' + label + "</span></div>" +
-        "</div>";
-    }
-
-    function renderSubjects() {
-      const grid = document.getElementById("subjectGrid");
-      if (!grid) return;
-      grid.innerHTML = "";
-      SUBJECTS.forEach(function (sub) {
-        const card = document.createElement("a");
-        card.className = "subject-card ready";
-        card.href = sub.href;
-        card.setAttribute("data-subject", sub.id);
-        card.style.setProperty("--accent", sub.accent);
-        card.style.setProperty("--accent-dark", sub.accentDark);
-        card.innerHTML =
-          '<div class="card-top"><div class="subject-icon">' + sub.icon + "</div></div>" +
-          '<div><h2 class="subject-name">' + sub.name + '</h2><div class="subject-meta">' + sub.meta + "</div></div>" +
-          '<p class="subject-desc">' + sub.desc + "</p>" +
-          '<div class="topic-tags">' + sub.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</div>" +
-          goalBadgeHtml(sub) +
-          '<div class="card-cta">' + sub.cta + "</div>";
-        grid.appendChild(card);
-      });
-    }
-
-    function renderFamily() {
-      const row = document.getElementById("familyRow");
-      if (!row) return;
-      row.innerHTML = "";
-      FAMILY_TRACKS.forEach(function (tr) {
-        const chip = document.createElement("a");
-        chip.setAttribute("href", tr.href);
-        chip.setAttribute("data-family", tr.id);
-        chip.className = "family-chip " + (tr.state === "current" ? "current" : "open");
-        if (tr.state === "current") {
-          chip.setAttribute("aria-current", "true");
-          chip.setAttribute("aria-label", tr.name + " · " + tr.badge);
-          chip.addEventListener("click", function (ev) {
-            const grid = document.getElementById("subjectGrid");
-            if (grid && grid.scrollIntoView) {
-              ev.preventDefault();
-              grid.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-            showToast("🎒 지금은 초4 학습노트를 공부 중이에요. 아래에서 과목을 골라 주세요!");
-          });
-        } else {
-          chip.setAttribute("aria-label", tr.name + " · " + tr.sub + " · " + tr.badge);
-        }
-        chip.innerHTML =
-          '<span class="fc-icon" aria-hidden="true">' + tr.icon + "</span>" +
-          '<span class="fc-text"><span class="fc-name">' + tr.name + '</span><span class="fc-sub">' + tr.sub + "</span></span>" +
-          '<span class="fc-badge">' + tr.badge + "</span>";
-        row.appendChild(chip);
-      });
-    }
-
-    /* ---------- Shared API Key Settings (기존 index.html에서 이어짐) ---------- */
-    const modal = document.getElementById("settingsModal");
-    const openBtn = document.getElementById("openSettingsBtn");
-    if (openBtn) openBtn.addEventListener("click", function () {
-      state = loadState();
-      const keyInput = document.getElementById("apiKeyInput");
-      if (keyInput) keyInput.value = state.apiKey || "";
-      const st = document.getElementById("testKeyStatus");
-      if (st) st.textContent = "";
-      if (modal) modal.classList.add("show");
-    });
-    const closeBtn = document.getElementById("closeSettingsBtn");
-    if (closeBtn) closeBtn.addEventListener("click", function () { if (modal) modal.classList.remove("show"); });
-    if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("show"); });
-    const clearBtn = document.getElementById("clearKeyBtn");
-    if (clearBtn) clearBtn.addEventListener("click", function () {
-      const keyInput = document.getElementById("apiKeyInput");
-      if (keyInput) keyInput.value = "";
-      const st = document.getElementById("testKeyStatus");
-      if (st) { st.textContent = "입력칸을 비웠어요. '저장'을 누르면 삭제됩니다."; st.style.color = "var(--ink-muted)"; }
-    });
-    const testBtn = document.getElementById("testKeyBtn");
-    if (testBtn) testBtn.addEventListener("click", async function () {
-      const keyInput = document.getElementById("apiKeyInput");
-      const st = document.getElementById("testKeyStatus");
-      const key = keyInput ? keyInput.value.trim() : "";
-      if (!key) {
-        if (st) { st.textContent = "먼저 API 키를 입력해 주세요."; st.style.color = "var(--terra)"; }
-        return;
-      }
-      if (st) { st.textContent = "연결 확인 중..."; st.style.color = "var(--ink-muted)"; }
-      let lastErr = null;
-      for (const model of GEMINI_MODEL_CANDIDATES) {
-        try {
-          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions?key=" + encodeURIComponent(key), {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ model: model, input: "안녕! 연결 확인이야. 짧게 인사해 줘." })
-          });
-          if (res.ok) {
-            state.activeModel = model;
-            if (st) { st.textContent = "✅ 연결 성공! (" + model + ") '저장'을 눌러 주세요."; st.style.color = "var(--sage)"; }
-            return;
-          }
-          let errMsg = "";
-          try { const j = await res.json(); errMsg = (j && j.error && j.error.message) || ""; } catch (e) {}
-          lastErr = "[" + res.status + " · " + model + "] " + (errMsg || res.statusText);
-          if (res.status === 403 || /api[_ ]?key/i.test(errMsg)) break;
-        } catch (err) {
-          lastErr = "네트워크/차단 오류: " + (err && err.message ? err.message : err);
-          break;
-        }
-      }
-      if (st) { st.textContent = "❌ 연결 실패: " + (lastErr || "알 수 없는 오류"); st.style.color = "var(--terra)"; }
-    });
-    const saveBtn = document.getElementById("saveSettingsBtn");
-    if (saveBtn) saveBtn.addEventListener("click", function () {
-      state = loadState();
-      const keyInput = document.getElementById("apiKeyInput");
-      state.apiKey = keyInput ? keyInput.value.trim() : "";
-      if (!state.apiKey) delete state.activeModel;
-      saveState(state);
-      renderHeader();
-      if (modal) modal.classList.remove("show");
-      showToast(state.apiKey ? "Gemini AI 키를 저장했어요!" : "기본 선생님 모드로 전환했어요.");
-    });
-
-    /* ---------- Boot ---------- */
-    function renderAll() {
-      renderHeader();
-      renderDayNote();
-      renderFamily();
-      renderSubjects();
-    }
-    renderAll();
-    // 과목 공부를 마치고 돌아오면 오늘의 목표 배지를 새로 읽음
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) renderAll(); });
-    window.addEventListener("pageshow", function () { renderAll(); });
-  })();
-  </script>
 </body>
 </html>
