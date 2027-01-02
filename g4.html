@@ -1017,10 +1017,17 @@
         label = st.supplemented ? "🎉 보충까지 모두 완료!" : "🎉 오늘 완료 · 보충 필요 없어요!";
       } else if (st.state === "need") {
         topLabel = "오늘의 보충";
-        goal = st.suppTotal || 0;
-        shown = Math.min(st.suppAnswered, goal);
-        pct = goal ? Math.round((shown / goal) * 100) : 0;
-        label = shown > 0 ? "보충 " + (goal - shown) + "개 남았어요!" : "보충 " + goal + "문제를 풀면 완료!";
+        if (st.weekendDay && !st.suppTotal) {
+          goal = st.baseTotal;
+          shown = st.baseCorrect;
+          pct = goal ? Math.max(0, Math.min(100, Math.round((shown / goal) * 100))) : 0;
+          label = "틀린 문제를 다시 풀면 완료!";
+        } else {
+          goal = st.suppTotal || 0;
+          shown = Math.min(st.suppAnswered, goal);
+          pct = goal ? Math.round((shown / goal) * 100) : 0;
+          label = shown > 0 ? "보충 " + (goal - shown) + "개 남았어요!" : "보충 " + goal + "문제를 풀면 완료!";
+        }
       } else {
         goal = st.baseTotal;
         shown = st.baseAnswered;
