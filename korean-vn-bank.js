@@ -633,7 +633,7 @@ window.HANGUL_GUIDE = {
        "tipVi": "Đọc âm 'k' chặn ngay ở cổ họng. ㄱ, ㅋ, ㄲ đứng cuối đều đọc [ㄱ].",
        "exampleKo": "수박",
        "exampleVi": "Dưa hấu",
-       "readKo": "수박",
+       "readKo": "",
        "badge": "",
        "speak": "수박",
        "words": [
@@ -659,7 +659,7 @@ window.HANGUL_GUIDE = {
        "tipVi": "Đầu lưỡi chạm lợi trên rồi giữ âm mũi.",
        "exampleKo": "산",
        "exampleVi": "Núi",
-       "readKo": "산",
+       "readKo": "",
        "badge": "",
        "speak": "산",
        "words": [
@@ -685,7 +685,7 @@ window.HANGUL_GUIDE = {
        "tipVi": "ㄷ, ㅅ, ㅆ, ㅈ, ㅊ, ㅌ, ㅎ đứng cuối đều đọc thành [ㄷ], không bật hơi.",
        "exampleKo": "옷",
        "exampleVi": "Áo",
-       "readKo": "옫",
+       "readKo": "",
        "badge": "",
        "speak": "옷",
        "words": [
@@ -715,7 +715,7 @@ window.HANGUL_GUIDE = {
        "tipVi": "Đọc 'l' mềm như tiếng Việt.",
        "exampleKo": "물",
        "exampleVi": "Nước",
-       "readKo": "물",
+       "readKo": "",
        "badge": "",
        "speak": "물",
        "words": [
@@ -741,7 +741,7 @@ window.HANGUL_GUIDE = {
        "tipVi": "Mím chặt hai môi rồi giữ âm mũi.",
        "exampleKo": "밤",
        "exampleVi": "Đêm / hạt dẻ",
-       "readKo": "밤",
+       "readKo": "",
        "badge": "",
        "speak": "밤",
        "words": [
@@ -767,7 +767,7 @@ window.HANGUL_GUIDE = {
        "tipVi": "Hai môi khép lại chặn hơi. ㅂ và ㅍ đứng cuối đều đọc [ㅂ].",
        "exampleKo": "집",
        "exampleVi": "Nhà",
-       "readKo": "집",
+       "readKo": "",
        "badge": "",
        "speak": "집",
        "words": [
@@ -793,7 +793,7 @@ window.HANGUL_GUIDE = {
        "tipVi": "Đây là âm duy nhất không nuốt hơi: phát âm rõ 'ng'.",
        "exampleKo": "강",
        "exampleVi": "Sông",
-       "readKo": "강",
+       "readKo": "",
        "badge": "",
        "speak": "강",
        "words": [
