@@ -2552,9 +2552,13 @@
       }
       if (currentTopic === "today") {
         if (!set.reinforced) {
-          buildReinforcement();
-          showProblem();
-          openReinforceNotice();
+          if (todayBaseScore(set) > 80) {
+            finishTodayWithoutReinforce(set);
+          } else {
+            buildReinforcement();
+            showProblem();
+            openReinforceNotice();
+          }
         } else {
           set.completed = true;
           saveDailySet();
@@ -2571,6 +2575,50 @@
       }
     }
 
+    /* ---------- 80점 이하 보충 필요 · 보충 문제 바로가기 (?refill=1) ---------- */
+    function todayBaseScore(set) {
+      var rs = (set && set.results ? set.results : []).filter(function (r) { return Number(r.index) < DIAG_LEN; });
+      var c = 0;
+      for (var i = 0; i < rs.length; i++) if (rs[i].correct) c++;
+      return DIAG_LEN ? Math.round((c / DIAG_LEN) * 100) : 0;
+    }
+    function finishTodayWithoutReinforce(set) {
+      set.completed = true;
+      saveDailySet();
+      renderTodayPill();
+      renderGoalStrip();
+      openTodayReport();
+    }
+    function gotoFirstUnansweredReinforce() {
+      if (!dailySet) return;
+      var done = {};
+      (dailySet.results || []).forEach(function (r) { if (Number(r.index) >= DIAG_LEN) done[r.index] = true; });
+      for (var i = DIAG_LEN; i < dailySet.items.length; i++) {
+        if (!done[i]) { dailySet.index = i; saveDailySet(); return; }
+      }
+      dailySet.completed = true;
+      dailySet.index = Math.max(0, dailySet.items.length - 1);
+      saveDailySet();
+    }
+    function enterRefill(mode) {
+      if (mode === "weekend") {
+        if (weekendSet && weekendSet.completed) openWeekendReport();
+        return;
+      }
+      if (!dailySet) return;
+      if (dailySet.completed) { openTodayReport(); return; }
+      if (!dailySet.reinforced) {
+        var baseRes = (dailySet.results || []).filter(function (r) { return Number(r.index) < DIAG_LEN; });
+        if (baseRes.length < DIAG_LEN || todayBaseScore(dailySet) > 80) return;
+        buildReinforcement();
+        showProblem();
+        openReinforceNotice();
+        return;
+      }
+      gotoFirstUnansweredReinforce();
+      if (dailySet.completed) openTodayReport();
+      else showProblem();
+    }
     function openReinforceNotice() {
       var body = $("reinforceBody");
       var modal = $("reinforceModal");
@@ -2645,12 +2693,12 @@
         : '<div class="report-note">틀린 문제가 없어요! 모든 문제를 완벽하게 풀었어요. 🎉</div>';
 
       var weakText = wrongs.length
-        ? "가장 많이 틀린 단원: <b>" + escapeHtml(topUnit || "-") + "</b> (" + unitWrong[topUnit] + "문제) · 보강 단원: <b>" + escapeHtml(unitLabelOf(dailySet.reinforceUnit || "")) + "</b> · 틀린 문제 " + wrongs.length + "개는 아래에서 바로 다시 풀 수 있어요."
+        ? "가장 많이 틀린 단원: <b>" + escapeHtml(topUnit || "-") + "</b> (" + unitWrong[topUnit] + "문제)" + (dailySet.reinforced ? " · 보강 단원: <b>" + escapeHtml(unitLabelOf(dailySet.reinforceUnit || "")) + "</b>" : "") + " · 틀린 문제 " + wrongs.length + "개는 아래에서 바로 다시 풀 수 있어요."
         : "틀린 문제가 없어요! 오늘 진단과 보강을 모두 잘 해냈어요. 🎉";
 
       body.innerHTML = '<div class="report-wrap">' +
         '<div class="report-hero"><div class="report-score">' + score + '<span>점</span></div>' +
-        '<div class="report-hero-sub">정답 ' + correct + " / " + total + " · 🎯 오늘의 공부 완료 (진단 10 + 보강 5)</div>" + scoreRow + "</div>" +
+        '<div class="report-hero-sub">정답 ' + correct + " / " + total + " · 🎯 오늘의 공부 완료 " + (reinfRes.length ? "(진단 10 + 보강 5)" : "(진단 10)") + "</div>" + scoreRow + "</div>" +
         '<div class="report-section"><h3>📌 오늘의 요약</h3><div class="report-note">' + weakText + "</div></div>" +
         '<div class="report-section"><h3>📚 단원별 정답률</h3><div class="diag-grid" style="grid-template-columns:1fr;">' + unitSummaryBlocks(results) + "</div></div>" +
         '<div class="report-section"><h3>✏️ 틀린 문제 (' + wrongs.length + ")</h3>" + wrongHtml + "</div>" +
@@ -3903,6 +3951,7 @@
       showProblem();
       if (mode === "today" && dailySet && dailySet.completed) openTodayReport();
       if (mode === "weekend" && weekendSet && weekendSet.completed) openWeekendReport();
+      if (/[?&]refill=1/.test(location.search)) enterRefill(mode);
       setInterval(function () {
         if (document.hidden) return;
         syncDayModeUI();

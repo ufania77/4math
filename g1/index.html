@@ -113,6 +113,25 @@
     body #familyLock .fl-foot { color: #9CA3AF; }
     body #familyLock .fl-home { color: #3D66BE; }
 
+    /* ---------- 과목 상태: 보충 필요(강렬 레드) · 수업 완료(차분 그린) ---------- */
+    .card.state-need { background: #FFF1F2; border: 2.5px solid #E11D48; box-shadow: 0 5px 0 #BE123C; }
+    .card.state-need::before { background: #E11D48; }
+    .card.state-need .big, .card.state-need .big.kor { background: #FB7185; color: #FFFFFF; border-color: #E11D48; box-shadow: 0 3px 0 #BE123C; }
+    .card.state-need ul li::marker { color: #BE123C; }
+    .card.state-done { background: #ECFDF5; border: 2px solid #34D399; box-shadow: 0 4px 0 #10B981; }
+    .card.state-done::before { background: #34D399; }
+    .card.state-done .big, .card.state-done .big.kor { background: #34D399; color: #064E3B; border-color: #34D399; box-shadow: 0 3px 0 #10B981; }
+    .card.state-done ul li::marker { color: #10B981; }
+    .card-state { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .state-badge { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 900; line-height: 1.25; }
+    .state-badge.need { background: #E11D48; color: #FFFFFF; box-shadow: 0 2px 0 #BE123C; }
+    .state-badge.done { background: #D1FAE5; color: #047857; border: 1.5px solid #6EE7B7; }
+    .state-badge.progress { background: #F2F6FE; color: #3D66BE; border: 1.5px solid #CBDDF9; }
+    .state-progress { font-size: 12px; font-weight: 800; color: #6B7280; }
+    .go.go-need { background: #E11D48; color: #FFFFFF; box-shadow: 0 4px 0 #BE123C; }
+    .go.go-need:active { box-shadow: 0 2px 0 #BE123C; }
+    .go.go-done { background: #A7F3D0; color: #065F46; box-shadow: none; border: none; cursor: default; pointer-events: none; font-family: inherit; }
+
     @media (max-width: 640px) {
       .wrap { padding: 12px 14px 36px; }
       .hero { margin: 6px 0 16px; }
@@ -453,7 +472,7 @@
     </header>
 
     <div class="cards">
-      <section class="card kor">
+      <section class="card kor" data-subject="korean">
         <div class="big kor" aria-hidden="true">가</div>
         <h2>국어 학습노트</h2>
         <p>한글 자음·모음부터 받침 낱말, 짧은 문장, 짧은 이야기 읽기까지 240문제!</p>
@@ -465,7 +484,7 @@
         </ul>
         <a class="go" href="./g1-korean.html">국어 학습노트 열기 →</a>
       </section>
-      <section class="card en">
+      <section class="card en" data-subject="english">
         <div class="big" aria-hidden="true">🔡</div>
         <h2>영어 학습노트</h2>
         <p>알파벳과 첫소리 파닉스, 기초 단어, 듣기, 생활 영어 240문제와 단어장 80개!</p>
@@ -478,7 +497,7 @@
         </ul>
         <a class="go en" href="./g1-english.html">영어 학습노트 열기 →</a>
       </section>
-      <section class="card math">
+      <section class="card math" data-subject="math">
         <div class="big" aria-hidden="true">🔢</div>
         <h2>수학 학습노트</h2>
         <p>9까지의 수부터 시계 보기·두 자리 덧뺄셈까지 6단원 300문제와 무한 생성!</p>
@@ -497,5 +516,240 @@
       부모님 분석(📊)은 <b>부모님 PIN 번호</b>가 따로 있어요. 학습 기록은 아이패드 안에만 안전하게 저장돼요.
     </div>
   </div>
+  <script>
+  (function () {
+    "use strict";
+
+    const SUBJECTS = {
+      korean: {
+        id: "korean", name: "국어", href: "./g1-korean.html", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+        logKey: "najeong_g1_ko_daily_log_v1", dailySetKey: "najeong_g1_ko_daily_set_v1",
+        weekendSetKey: "najeong_g1_ko_weekend_set_v1", weakKey: "najeong_g1_ko_weak_stats_v1",
+        units: { hangul_basic: "한글 기초", batchim_words: "받침 낱말", sentences: "짧은 문장", story_reading: "이야기 읽기" }
+      },
+      english: {
+        id: "english", name: "영어", href: "./g1-english.html", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+        logKey: "najeong_g1_en_daily_log_v1", dailySetKey: "najeong_g1_en_daily_set_v1",
+        weekendSetKey: "najeong_g1_en_weekend_set_v1", weakKey: "najeong_g1_en_weak_stats_v1",
+        units: { alphabet: "알파벳", basic_words: "기초 단어", listening_g1: "듣기", simple_talk: "생활 영어" }
+      },
+      math: {
+        id: "math", name: "수학", href: "./g1-math.html", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+        logKey: "najeong_g1_math_daily_log_v1", dailySetKey: "najeong_g1_math_daily_set_v1",
+        weekendSetKey: "najeong_g1_math_weekend_set_v1", weakKey: "najeong_g1_math_weak_stats_v1",
+        units: { numbers_9: "9까지", shapes_1: "모양", add_sub_1: "덧뺄셈", compare_1: "비교", numbers_100: "100까지", clock_add_2: "시계·계산" }
+      }
+    };
+
+    /* =====================================================================
+       📊 오늘의 과목 상태 — 과목 페이지 localStorage 실제 기록으로 계산
+       상태: todo(미시작) / progress(진행 중) / need(보충 필요) / done(수업 완료)
+    ===================================================================== */
+    const STATE_PASS_SCORE = 80;
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function dateKeyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+    function todayKey() { return dateKeyOf(new Date()); }
+    function dateKeyAdd(key, delta) {
+      const p = String(key).split("-").map(Number);
+      return dateKeyOf(new Date(p[0], p[1] - 1, p[2] + delta));
+    }
+    function weekdayKo(key) {
+      const p = String(key).split("-").map(Number);
+      return "일월화수목금토".charAt(new Date(p[0], p[1] - 1, p[2]).getDay());
+    }
+    function isWeekendKey(key) {
+      const p = String(key).split("-").map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2]).getDay();
+      return d === 0 || d === 6;
+    }
+    function mondayKeyOf(key) {
+      const p = String(key).split("-").map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2]);
+      const wd = d.getDay();
+      d.setDate(d.getDate() + (wd === 0 ? -6 : 1 - wd));
+      return dateKeyOf(d);
+    }
+    function readJsonStore(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null || raw === undefined) return null;
+        return JSON.parse(raw);
+      } catch (e) { return null; }
+    }
+
+    function subjectDayState(sub, today) {
+      today = today || todayKey();
+      const weekendDay = isWeekendKey(today);
+      const diagLen = sub.diagLen;
+      const weekendLen = sub.weekendLen || diagLen;
+      const log = readJsonStore(sub.logKey) || {};
+      const todayLog = log[today] || { solved: 0, correct: 0 };
+      const todaySolved = Number(todayLog.solved) || 0;
+      const weak = readJsonStore(sub.weakKey) || {};
+
+      let baseTotal = weekendDay ? weekendLen : diagLen;
+      let baseAnswered = 0, baseCorrect = 0;
+      let suppTotal = 0, suppAnswered = 0, suppCorrect = 0;
+      let supplementDone = false, hasSet = false;
+
+      if (weekendDay) {
+        const ws = readJsonStore(sub.weekendSetKey);
+        if (ws && Array.isArray(ws.items) && String(ws.weekStart || "") === mondayKeyOf(today)) {
+          hasSet = true;
+          baseTotal = ws.items.length || weekendLen;
+          const res = (Array.isArray(ws.results) ? ws.results : []).filter(function (r) { return r && Number(r.index) >= 0 && Number(r.index) < baseTotal; });
+          const byIdx = {};
+          res.forEach(function (r) { byIdx[Number(r.index)] = r; });
+          baseAnswered = Object.keys(byIdx).length;
+          baseCorrect = Object.keys(byIdx).filter(function (k) { return byIdx[k].correct; }).length;
+        }
+      } else {
+        const ds = readJsonStore(sub.dailySetKey);
+        if (ds && Array.isArray(ds.items) && String(ds.date || "") === today) {
+          hasSet = true;
+          baseTotal = diagLen;
+          const res = Array.isArray(ds.results) ? ds.results : [];
+          const baseRes = res.filter(function (r) { return r && Number(r.index) < diagLen; });
+          baseAnswered = baseRes.length;
+          baseCorrect = baseRes.filter(function (r) { return r.correct; }).length;
+          const extra = Math.max(0, ds.items.length - diagLen);
+          const suppRes = res.filter(function (r) { return r && Number(r.index) >= diagLen; });
+          suppAnswered = suppRes.length;
+          suppCorrect = suppRes.filter(function (r) { return r.correct; }).length;
+          suppTotal = extra > 0 ? extra : Math.max(0, (sub.weekdayGoal || diagLen) - diagLen);
+          supplementDone = !!ds.completed || (extra > 0 && suppAnswered >= extra);
+        }
+      }
+
+      const baseDone = hasSet && baseAnswered >= baseTotal;
+      const score = baseDone ? Math.round((baseCorrect / Math.max(1, baseTotal)) * 100) : null;
+      let state;
+      if (!baseDone) state = baseAnswered > 0 ? "progress" : "todo";
+      else if (supplementDone) state = "done";
+      else if (score > STATE_PASS_SCORE) state = "done";
+      else state = "need";
+
+      let goal = baseTotal;
+      if (state === "need") goal = baseTotal + suppTotal;
+      else if (state === "done" && supplementDone) goal = baseTotal + suppTotal;
+
+      return {
+        state: state, baseDone: baseDone, supplementDone: supplementDone, supplemented: supplementDone,
+        score: score, baseAnswered: baseAnswered, baseCorrect: baseCorrect, baseTotal: baseTotal,
+        suppAnswered: suppAnswered, suppCorrect: suppCorrect, suppTotal: suppTotal,
+        todaySolved: todaySolved, goal: goal, weekendDay: weekendDay, hasSet: hasSet,
+        liveScore: baseAnswered > 0 ? Math.round((baseCorrect / Math.max(1, baseAnswered)) * 100) : null,
+        todayLog: todayLog, log: log, weak: weak
+      };
+    }
+
+    function topWeakUnits(sub, weak, limit) {
+      const byUnit = (weak && weak.byUnit) || {};
+      const labels = sub.units || {};
+      const rows = [];
+      Object.keys(byUnit).forEach(function (k) {
+        const st = byUnit[k];
+        if (!st || !st.solved) return;
+        const acc = (st.correct || 0) / st.solved;
+        if (acc >= 1) return;
+        rows.push({ key: k, label: labels[k] || k, correct: st.correct || 0, solved: st.solved, acc: Math.round(acc * 100), wrong: st.solved - (st.correct || 0) });
+      });
+      rows.sort(function (a, b) { return (a.acc - b.acc) || (b.wrong - a.wrong) || (a.label < b.label ? -1 : 1); });
+      return rows.slice(0, limit || 2);
+    }
+
+    function cumulativeAccuracy(st) {
+      const byUnit = (st.weak && st.weak.byUnit) || {};
+      let s = 0, c = 0;
+      Object.keys(byUnit).forEach(function (k) { s += byUnit[k].solved || 0; c += byUnit[k].correct || 0; });
+      if (!s) {
+        Object.keys(st.log || {}).forEach(function (d) { s += st.log[d].solved || 0; c += st.log[d].correct || 0; });
+      }
+      return s ? { pct: Math.round((c / s) * 100), solved: s, correct: c } : null;
+    }
+
+    function recentScoreInfo(st, today) {
+      if (st.baseAnswered > 0) {
+        if (st.baseDone) return { pct: st.score, label: "오늘", ongoing: false };
+        return { pct: st.liveScore, label: "오늘 진행 중", ongoing: true };
+      }
+      const tl = st.todayLog;
+      if (tl && (tl.solved || 0) > 0) return { pct: Math.round(((tl.correct || 0) / tl.solved) * 100), label: "오늘", ongoing: false };
+      const days = Object.keys(st.log || {}).filter(function (d) { return d <= today && (st.log[d].solved || 0) > 0; }).sort();
+      if (days.length) {
+        const d = days[days.length - 1];
+        const r = st.log[d];
+        return { pct: Math.round(((r.correct || 0) / r.solved) * 100), label: d.slice(5), ongoing: false };
+      }
+      return null;
+    }
+    function renderCards() {
+      const cards = document.querySelectorAll(".cards .card[data-subject]");
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        const sub = SUBJECTS[card.getAttribute("data-subject")];
+        if (!sub) continue;
+        const st = subjectDayState(sub, todayKey());
+        card.classList.remove("state-need", "state-done", "state-progress");
+        if (st.state === "need") card.classList.add("state-need");
+        else if (st.state === "done") card.classList.add("state-done");
+        else if (st.state === "progress") card.classList.add("state-progress");
+        card.setAttribute("data-state", st.state);
+
+        const oldSlot = card.querySelector(".card-state");
+        if (oldSlot) oldSlot.remove();
+        let slotHtml = "";
+        if (st.state === "need") {
+          slotHtml = '<div class="card-state"><span class="state-badge need">🔥 ' + st.score + '점 · 보충 필요!</span>' +
+            '<span class="state-progress">보충 ' + Math.min(st.suppAnswered, st.suppTotal) + ' / ' + st.suppTotal + '문제</span></div>';
+        } else if (st.state === "done") {
+          slotHtml = '<div class="card-state"><span class="state-badge done">' + (st.supplemented ? "✅ 보충까지 완료 · " : "✅ 오늘 완료 · ") + st.score + '점</span></div>';
+        } else if (st.state === "progress") {
+          slotHtml = '<div class="card-state"><span class="state-badge progress">📖 진행 중 · ' + st.baseAnswered + ' / ' + st.baseTotal + '문제</span></div>';
+        }
+        const big = card.querySelector(".big");
+        if (slotHtml && big) big.insertAdjacentHTML("afterend", slotHtml);
+
+        let go = card.querySelector(".go");
+        if (st.state === "done") {
+          if (!go || go.tagName !== "BUTTON") {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "go go-done";
+            btn.disabled = true;
+            btn.setAttribute("aria-disabled", "true");
+            btn.textContent = "✅ 수업 완료";
+            if (go) go.parentNode.replaceChild(btn, go); else card.appendChild(btn);
+          }
+        } else {
+          if (!go || go.tagName !== "A") {
+            const a = document.createElement("a");
+            a.className = "go";
+            if (go) go.parentNode.replaceChild(a, go); else card.appendChild(a);
+            go = a;
+          }
+          go.classList.remove("go-done");
+          go.classList.toggle("go-need", st.state === "need");
+          if (st.state === "need") {
+            go.href = sub.href + "?refill=1";
+            go.textContent = "⚡ 보충 문제 풀기 ▶";
+          } else if (st.state === "progress") {
+            go.href = sub.href;
+            go.textContent = "이어서 풀기 ▶ (" + st.baseAnswered + "/" + st.baseTotal + ")";
+          } else {
+            go.href = sub.href;
+            go.textContent = sub.name + " 공부 시작하기 ▶";
+          }
+        }
+      }
+    }
+
+    renderCards();
+    window.addEventListener("pageshow", renderCards);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) renderCards(); });
+    window.__G1_HOME__ = { SUBJECTS: SUBJECTS, subjectDayState: subjectDayState, renderCards: renderCards };
+  })();
+  </script>
 </body>
 </html>
