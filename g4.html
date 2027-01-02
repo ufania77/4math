@@ -183,6 +183,41 @@
     }
     .subject-card:active .card-cta { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-dark, var(--sky-dark)); }
 
+    /* ---------- 과목 상태: 보충 필요(강렬 레드) · 수업 완료(차분 그린) ---------- */
+    .subject-card.state-need {
+      background: #FFF1F2; border: 2.5px solid #E11D48; box-shadow: 0 5px 0 #BE123C;
+      --accent: #E11D48; --accent-dark: #BE123C; --accent-ink: #BE123C; --accent-soft: #FFE4E6;
+    }
+    .subject-card.state-need:hover { border-color: #E11D48; box-shadow: 0 6px 0 #BE123C, 0 14px 24px rgba(190, 18, 60, 0.14); }
+    .subject-card.state-need:active { box-shadow: 0 2px 0 #BE123C; }
+    .subject-card.state-need .subject-icon { background: #FB7185; color: #FFFFFF; box-shadow: 0 3px 0 #BE123C; }
+    .subject-card.state-need .subject-meta { color: #BE123C; }
+    .subject-card.state-need .goal-badge { background: #FFE4E6; border-color: #FECDD3; }
+    .subject-card.state-need .goal-track { background: #FECDD3; }
+    .subject-card.state-need .goal-fill { background: #E11D48; }
+    .subject-card.state-need .goal-badge .goal-top { color: #9F1239; }
+    .subject-card.state-need .card-cta.need-cta { background: #E11D48; color: #FFFFFF; box-shadow: 0 4px 0 #BE123C; }
+    .subject-card.state-done {
+      background: #ECFDF5; border: 2px solid #34D399; box-shadow: 0 4px 0 #10B981; cursor: default;
+      --accent: #34D399; --accent-dark: #10B981; --accent-ink: #047857; --accent-soft: #D1FAE5;
+    }
+    .subject-card.state-done:hover { transform: none; border-color: #34D399; box-shadow: 0 4px 0 #10B981; }
+    .subject-card.state-done:active { transform: none; box-shadow: 0 4px 0 #10B981; }
+    .subject-card.state-done .subject-icon { background: #34D399; color: #064E3B; box-shadow: 0 3px 0 #10B981; }
+    .subject-card.state-done .subject-meta { color: #047857; }
+    .subject-card.state-done .goal-badge { background: #D1FAE5; border-color: #A7F3D0; }
+    .subject-card.state-done .goal-track { background: #A7F3D0; }
+    .subject-card.state-done .goal-fill { background: #10B981; }
+    .subject-card.state-done .goal-badge .goal-top { color: #065F46; }
+    .state-badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 900; line-height: 1.25; white-space: nowrap; text-align: right;
+    }
+    .state-badge.need { background: #E11D48; color: #FFFFFF; box-shadow: 0 2px 0 #BE123C; }
+    .state-badge.done { background: #D1FAE5; color: #047857; border: 1.5px solid #6EE7B7; }
+    .card-cta.done-lock { background: #A7F3D0; color: #065F46; box-shadow: none; cursor: default; pointer-events: none; border: none; width: 100%; }
+    .subject-card.state-done .card-cta, .subject-card.state-done .card-cta:hover { pointer-events: none; }
+
     .footer-note {
       margin-top: 24px; text-align: center; font-size: 13px; color: var(--ink-muted); font-weight: 600; line-height: 1.6;
     }
@@ -675,7 +710,10 @@
         href: "./math.html",
         cta: "수학 공부 시작하기 ▶",
         logKey: "najeong_math_daily_log_v1",
-        prefsKey: "grade4_div_tutor_v1"
+        prefsKey: "grade4_div_tutor_v1",
+        dailySetKey: "najeong_math_daily_set_v2", weekendSetKey: "najeong_math_weekend_set_v2", weakKey: "najeong_math_weak_stats_v1",
+        diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { big_numbers: "큰 수", multiplication: "곱셈", division: "나눗셈", fractions: "분수", decimals: "소수", patterns: "규칙", angles: "각도", transforms: "도형이동", bar_graph: "막대그래프", triangles: "삼각형", quadrilaterals: "사각형", line_graph: "꺾은선", polygons: "다각형" }
       },
       {
         id: "korean",
@@ -690,7 +728,10 @@
         href: "./korean.html",
         cta: "국어 공부 시작하기 ▶",
         logKey: "najeong_ko_daily_log_v1",
-        prefsKey: "najeong_ko_prefs_v1"
+        prefsKey: "najeong_ko_prefs_v1",
+        dailySetKey: "najeong_ko_daily_set_v1", weekendSetKey: "najeong_ko_weekend_set_v1", weakKey: "najeong_ko_weak_stats_v1",
+        diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { spelling: "맞춤법", vocab: "어휘", proverbs: "속담·관용표현", reading: "독해" }
       },
       {
         id: "english",
@@ -705,7 +746,10 @@
         href: "./english.html",
         cta: "영어 공부 시작하기 ▶",
         logKey: "najeong_en_daily_log_v1",
-        prefsKey: "najeong_en_prefs_v1"
+        prefsKey: "najeong_en_prefs_v1",
+        dailySetKey: "najeong_en_daily_set_v1", weekendSetKey: "najeong_en_weekend_set_v1", weakKey: "najeong_en_weak_stats_v1",
+        diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { words: "필수 단어", listening: "듣기", expressions: "생활 표현", grammar: "기초 문법" }
       },
       {
         id: "science",
@@ -720,7 +764,10 @@
         href: "./science.html",
         cta: "과학 공부 시작하기 ▶",
         logKey: "najeong_sci_daily_log_v1",
-        prefsKey: "najeong_sci_prefs_v1"
+        prefsKey: "najeong_sci_prefs_v1",
+        dailySetKey: "najeong_sci_daily_set_v1", weekendSetKey: "najeong_sci_weekend_set_v1", weakKey: "najeong_sci_weak_stats_v1",
+        diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { strata: "지층·화석", plants: "식물 한살이", weights: "무게 재기", mixtures: "혼합물 분리", water_changes: "물 상태 변화", light_shadow: "거울·그림자" }
       },
       {
         id: "social",
@@ -735,24 +782,158 @@
         href: "./social.html",
         cta: "사회 공부 시작하기 ▶",
         logKey: "najeong_soc_daily_log_v1",
-        prefsKey: "najeong_soc_prefs_v1"
+        prefsKey: "najeong_soc_prefs_v1",
+        dailySetKey: "najeong_soc_daily_set_v1", weekendSetKey: "najeong_soc_weekend_set_v1", weakKey: "najeong_soc_weak_stats_v1",
+        diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { maps: "위치·지도", heritage: "문화유산", region_life: "인물·생활", economy: "경제활동", villages_cities: "촌락·도시", changes: "사회 변화" }
       }
     ];
 
 
-    /* ---------- 날짜 도우미 ---------- */
+    /* =====================================================================
+       📊 오늘의 과목 상태 — 과목 페이지 localStorage 실제 기록으로 계산
+       상태: todo(미시작) / progress(진행 중) / need(보충 필요) / done(수업 완료)
+    ===================================================================== */
+    const STATE_PASS_SCORE = 80;
+
     function pad2(n) { return String(n).padStart(2, "0"); }
     function dateKeyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
     function todayKey() { return dateKeyOf(new Date()); }
+    function dateKeyAdd(key, delta) {
+      const p = String(key).split("-").map(Number);
+      return dateKeyOf(new Date(p[0], p[1] - 1, p[2] + delta));
+    }
     function weekdayKo(key) {
       const p = String(key).split("-").map(Number);
       return "일월화수목금토".charAt(new Date(p[0], p[1] - 1, p[2]).getDay());
     }
     function isWeekendKey(key) {
       const p = String(key).split("-").map(Number);
-      const day = new Date(p[0], p[1] - 1, p[2]).getDay();
-      return day === 0 || day === 6;
+      const d = new Date(p[0], p[1] - 1, p[2]).getDay();
+      return d === 0 || d === 6;
     }
+    function mondayKeyOf(key) {
+      const p = String(key).split("-").map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2]);
+      const wd = d.getDay();
+      d.setDate(d.getDate() + (wd === 0 ? -6 : 1 - wd));
+      return dateKeyOf(d);
+    }
+    function readJsonStore(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null || raw === undefined) return null;
+        return JSON.parse(raw);
+      } catch (e) { return null; }
+    }
+
+    function subjectDayState(sub, today) {
+      today = today || todayKey();
+      const weekendDay = isWeekendKey(today);
+      const diagLen = sub.diagLen;
+      const weekendLen = sub.weekendLen || diagLen;
+      const log = readJsonStore(sub.logKey) || {};
+      const todayLog = log[today] || { solved: 0, correct: 0 };
+      const todaySolved = Number(todayLog.solved) || 0;
+      const weak = readJsonStore(sub.weakKey) || {};
+
+      let baseTotal = weekendDay ? weekendLen : diagLen;
+      let baseAnswered = 0, baseCorrect = 0;
+      let suppTotal = 0, suppAnswered = 0, suppCorrect = 0;
+      let supplementDone = false, hasSet = false;
+
+      if (weekendDay) {
+        const ws = readJsonStore(sub.weekendSetKey);
+        if (ws && Array.isArray(ws.items) && String(ws.weekStart || "") === mondayKeyOf(today)) {
+          hasSet = true;
+          baseTotal = ws.items.length || weekendLen;
+          const res = (Array.isArray(ws.results) ? ws.results : []).filter(function (r) { return r && Number(r.index) >= 0 && Number(r.index) < baseTotal; });
+          const byIdx = {};
+          res.forEach(function (r) { byIdx[Number(r.index)] = r; });
+          baseAnswered = Object.keys(byIdx).length;
+          baseCorrect = Object.keys(byIdx).filter(function (k) { return byIdx[k].correct; }).length;
+        }
+      } else {
+        const ds = readJsonStore(sub.dailySetKey);
+        if (ds && Array.isArray(ds.items) && String(ds.date || "") === today) {
+          hasSet = true;
+          baseTotal = diagLen;
+          const res = Array.isArray(ds.results) ? ds.results : [];
+          const baseRes = res.filter(function (r) { return r && Number(r.index) < diagLen; });
+          baseAnswered = baseRes.length;
+          baseCorrect = baseRes.filter(function (r) { return r.correct; }).length;
+          const extra = Math.max(0, ds.items.length - diagLen);
+          const suppRes = res.filter(function (r) { return r && Number(r.index) >= diagLen; });
+          suppAnswered = suppRes.length;
+          suppCorrect = suppRes.filter(function (r) { return r.correct; }).length;
+          suppTotal = extra > 0 ? extra : Math.max(0, (sub.weekdayGoal || diagLen) - diagLen);
+          supplementDone = !!ds.completed || (extra > 0 && suppAnswered >= extra);
+        }
+      }
+
+      const baseDone = hasSet && baseAnswered >= baseTotal;
+      const score = baseDone ? Math.round((baseCorrect / Math.max(1, baseTotal)) * 100) : null;
+      let state;
+      if (!baseDone) state = baseAnswered > 0 ? "progress" : "todo";
+      else if (supplementDone) state = "done";
+      else if (score > STATE_PASS_SCORE) state = "done";
+      else state = "need";
+
+      let goal = baseTotal;
+      if (state === "need") goal = baseTotal + suppTotal;
+      else if (state === "done" && supplementDone) goal = baseTotal + suppTotal;
+
+      return {
+        state: state, baseDone: baseDone, supplementDone: supplementDone, supplemented: supplementDone,
+        score: score, baseAnswered: baseAnswered, baseCorrect: baseCorrect, baseTotal: baseTotal,
+        suppAnswered: suppAnswered, suppCorrect: suppCorrect, suppTotal: suppTotal,
+        todaySolved: todaySolved, goal: goal, weekendDay: weekendDay, hasSet: hasSet,
+        liveScore: baseAnswered > 0 ? Math.round((baseCorrect / Math.max(1, baseAnswered)) * 100) : null,
+        todayLog: todayLog, log: log, weak: weak
+      };
+    }
+
+    function topWeakUnits(sub, weak, limit) {
+      const byUnit = (weak && weak.byUnit) || {};
+      const labels = sub.units || {};
+      const rows = [];
+      Object.keys(byUnit).forEach(function (k) {
+        const st = byUnit[k];
+        if (!st || !st.solved) return;
+        const acc = (st.correct || 0) / st.solved;
+        if (acc >= 1) return;
+        rows.push({ key: k, label: labels[k] || k, correct: st.correct || 0, solved: st.solved, acc: Math.round(acc * 100), wrong: st.solved - (st.correct || 0) });
+      });
+      rows.sort(function (a, b) { return (a.acc - b.acc) || (b.wrong - a.wrong) || (a.label < b.label ? -1 : 1); });
+      return rows.slice(0, limit || 2);
+    }
+
+    function cumulativeAccuracy(st) {
+      const byUnit = (st.weak && st.weak.byUnit) || {};
+      let s = 0, c = 0;
+      Object.keys(byUnit).forEach(function (k) { s += byUnit[k].solved || 0; c += byUnit[k].correct || 0; });
+      if (!s) {
+        Object.keys(st.log || {}).forEach(function (d) { s += st.log[d].solved || 0; c += st.log[d].correct || 0; });
+      }
+      return s ? { pct: Math.round((c / s) * 100), solved: s, correct: c } : null;
+    }
+
+    function recentScoreInfo(st, today) {
+      if (st.baseAnswered > 0) {
+        if (st.baseDone) return { pct: st.score, label: "오늘", ongoing: false };
+        return { pct: st.liveScore, label: "오늘 진행 중", ongoing: true };
+      }
+      const tl = st.todayLog;
+      if (tl && (tl.solved || 0) > 0) return { pct: Math.round(((tl.correct || 0) / tl.solved) * 100), label: "오늘", ongoing: false };
+      const days = Object.keys(st.log || {}).filter(function (d) { return d <= today && (st.log[d].solved || 0) > 0; }).sort();
+      if (days.length) {
+        const d = days[days.length - 1];
+        const r = st.log[d];
+        return { pct: Math.round(((r.correct || 0) / r.solved) * 100), label: d.slice(5), ongoing: false };
+      }
+      return null;
+    }
+
     function goalOfToday() { return isWeekendKey(todayKey()) ? 20 : 30; }
 
     /* ---------- 저장소 (읽기 전용으로 과목별 기록을 살짝 엿봄) ---------- */
@@ -821,18 +1002,33 @@
       el.innerHTML = '<span class="dn-date">' + dateText + '</span><span class="dn-msg">' + msgText + "</span>";
     }
 
-    function goalBadgeHtml(sub) {
-      const goal = goalOfToday();
-      const rec = readTodayLog(sub.logKey);
-      const solved = rec ? rec.solved : 0;
-      const shown = Math.min(solved, goal);
-      const pct = Math.max(0, Math.min(100, Math.round((solved / goal) * 100)));
-      const done = solved >= goal;
-      const label = done
-        ? "🎉 오늘 목표 달성!"
-        : (solved > 0 ? "오늘 " + shown + " / " + goal + "문제 · " + (goal - solved) + "개 더!" : "오늘 0 / " + goal + "문제 · 아직 시작 전");
-      return '<div class="goal-badge' + (done ? " done" : "") + '" data-goal-subject="' + sub.id + '">' +
-        '<div class="goal-top"><span class="goal-label">오늘의 목표</span><span class="goal-count">' + shown + " / " + goal + "문제</span></div>" +
+    function statusBadgeHtml(st) {
+      if (st.state === "need") return '<span class="state-badge need">🔥 ' + st.score + '점 · 보충 필요!</span>';
+      if (st.state === "done") return '<span class="state-badge done">' + (st.supplemented ? "✅ 보충까지 완료 · " : "✅ 오늘 완료 · ") + st.score + '점</span>';
+      return "";
+    }
+
+    function goalBadgeHtml(sub, st) {
+      let pct = 0, shown = 0, goal = st.baseTotal, label = "", topLabel = "오늘의 목표";
+      if (st.state === "done") {
+        goal = st.baseTotal + (st.supplemented ? st.suppTotal : 0);
+        shown = goal;
+        pct = 100;
+        label = st.supplemented ? "🎉 보충까지 모두 완료!" : "🎉 오늘 완료 · 보충 필요 없어요!";
+      } else if (st.state === "need") {
+        topLabel = "오늘의 보충";
+        goal = st.suppTotal || 0;
+        shown = Math.min(st.suppAnswered, goal);
+        pct = goal ? Math.round((shown / goal) * 100) : 0;
+        label = shown > 0 ? "보충 " + (goal - shown) + "개 남았어요!" : "보충 " + goal + "문제를 풀면 완료!";
+      } else {
+        goal = st.baseTotal;
+        shown = st.baseAnswered;
+        pct = goal ? Math.max(0, Math.min(100, Math.round((shown / goal) * 100))) : 0;
+        label = shown > 0 ? (goal - shown) + "개 더 풀면 완료!" : "아직 시작 전";
+      }
+      return '<div class="goal-badge' + (st.state === "done" ? " done" : "") + '" data-goal-subject="' + sub.id + '">' +
+        '<div class="goal-top"><span class="goal-label">' + topLabel + '</span><span class="goal-count">' + shown + " / " + goal + "문제</span></div>" +
         '<div class="goal-track"><div class="goal-fill" style="width:' + pct + '%"></div></div>' +
         '<div class="goal-top"><span class="goal-label" style="font-weight:700;">' + label + "</span></div>" +
         "</div>";
@@ -843,21 +1039,43 @@
       if (!grid) return;
       grid.innerHTML = "";
       SUBJECTS.forEach(function (sub) {
-        const card = document.createElement("a");
-        card.className = "subject-card ready";
-        card.href = sub.href;
+        const st = subjectDayState(sub, todayKey());
+        const isDone = st.state === "done";
+        const isNeed = st.state === "need";
+        const card = document.createElement(isDone ? "div" : "a");
+        card.className = "subject-card " + (isDone ? "state-done done" : isNeed ? "state-need need" : "ready");
+        if (!isDone) card.href = isNeed ? (sub.href + "?refill=1") : sub.href;
+        if (isDone) card.setAttribute("aria-disabled", "true");
         card.setAttribute("data-subject", sub.id);
-        card.style.setProperty("--accent", sub.accent);
-        card.style.setProperty("--accent-dark", sub.accentDark);
-        card.style.setProperty("--accent-soft", sub.soft);
-        card.style.setProperty("--accent-ink", "#2A7EA6");
+        card.setAttribute("data-state", st.state);
+        if (isNeed) {
+          card.style.setProperty("--accent", "#E11D48");
+          card.style.setProperty("--accent-dark", "#BE123C");
+          card.style.setProperty("--accent-soft", "#FFE4E6");
+          card.style.setProperty("--accent-ink", "#BE123C");
+        } else if (isDone) {
+          card.style.setProperty("--accent", "#34D399");
+          card.style.setProperty("--accent-dark", "#10B981");
+          card.style.setProperty("--accent-soft", "#D1FAE5");
+          card.style.setProperty("--accent-ink", "#047857");
+        } else {
+          card.style.setProperty("--accent", sub.accent);
+          card.style.setProperty("--accent-dark", sub.accentDark);
+          card.style.setProperty("--accent-soft", sub.soft);
+          card.style.setProperty("--accent-ink", "#2A7EA6");
+        }
+        let ctaHtml;
+        if (isDone) ctaHtml = '<button type="button" class="card-cta done-lock" disabled aria-disabled="true">✅ 수업 완료</button>';
+        else if (isNeed) ctaHtml = '<div class="card-cta need-cta">⚡ 보충 문제 풀기 ▶</div>';
+        else if (st.state === "progress") ctaHtml = '<div class="card-cta">이어서 풀기 ▶ (' + st.baseAnswered + "/" + st.baseTotal + ")</div>";
+        else ctaHtml = '<div class="card-cta">' + sub.cta + "</div>";
         card.innerHTML =
-          '<div class="card-top"><div class="subject-icon">' + sub.icon + "</div></div>" +
+          '<div class="card-top"><div class="subject-icon">' + sub.icon + "</div>" + statusBadgeHtml(st) + "</div>" +
           '<div><h2 class="subject-name">' + sub.name + '</h2><div class="subject-meta">' + sub.meta + "</div></div>" +
           '<p class="subject-desc">' + sub.desc + "</p>" +
           '<div class="topic-tags">' + sub.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</div>" +
-          goalBadgeHtml(sub) +
-          '<div class="card-cta">' + sub.cta + "</div>";
+          goalBadgeHtml(sub, st) +
+          ctaHtml;
         grid.appendChild(card);
       });
     }
@@ -937,6 +1155,7 @@
       renderSubjects();
     }
     renderAll();
+    window.__G4_HOME__ = { SUBJECTS: SUBJECTS, subjectDayState: subjectDayState, renderAll: renderAll };
     // 과목 공부를 마치고 돌아오면 오늘의 목표 배지를 새로 읽음
     document.addEventListener("visibilitychange", function () { if (!document.hidden) renderAll(); });
     window.addEventListener("pageshow", function () { renderAll(); });

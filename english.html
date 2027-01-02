@@ -1798,6 +1798,7 @@
       const isLastWeekend = p.topic === "weekend" && weekendSet && p.weekendIndex >= weekendSet.items.length - 1;
       let nextLabel = "다음 문제 →";
       if (p.topic === "today" && p.todayIsRetry) nextLabel = "🎉 성적표로 돌아가기 →";
+      else if (p.topic === "weekend" && p.weekendIsRetry) nextLabel = "🎉 성적표로 돌아가기 →";
       else if (isLastToday) nextLabel = "🎉 오늘의 공부 완료 보기 →";
       else if (isLastWeekend) nextLabel = "🎉 주말 보강 완료 보기 →";
       else if (p.topic === "single") nextLabel = "← 돌아가기";
@@ -1937,6 +1938,7 @@
         if (p.todayIsRetry) { finishTodayRetry(); return; }
         nextTodayProblem();
       } else if (p.topic === "weekend") {
+        if (p.weekendIsRetry) { finishWeekendRetry(); return; }
         nextWeekendProblem();
       } else {
         startNewProblem(dayModeTopic());
@@ -1946,6 +1948,14 @@
     function nextTodayProblem() {
       ensureDailySet();
       if (!dailySet) return;
+      if (dailySet.index === DIAG_LEN - 1 && baseDoneToday() && todayBaseScore() > 80) {
+        dailySet.completed = true;
+        saveDailySet();
+        renderTodayPill();
+        renderDailyStrip();
+        openTodayReport();
+        return;
+      }
       if (dailySet.index >= dailySet.items.length - 1) { completeTodaySet(); return; }
       dailySet.index += 1;
       saveDailySet();
@@ -1981,6 +1991,75 @@
       openWeekendReport();
     }
 
+    /* ---------- 80점 이하 보충 필요 · 보충 문제 바로가기 (?refill=1) ---------- */
+    function baseDoneToday() {
+      if (!dailySet) return false;
+      var rs = (dailySet.results || []).filter(function (r) { return Number(r.index) < DIAG_LEN; });
+      return rs.length >= DIAG_LEN;
+    }
+    function todayBaseScore() {
+      if (!dailySet) return 0;
+      var rs = (dailySet.results || []).filter(function (r) { return Number(r.index) < DIAG_LEN; });
+      var c = 0;
+      for (var i = 0; i < rs.length; i++) if (rs[i].correct) c++;
+      return DIAG_LEN ? Math.round((c / DIAG_LEN) * 100) : 0;
+    }
+    function enterRefill(mode) {
+      if (mode === "weekend") {
+        if (weekendSet && weekendSet.completed) openWeekendReport();
+        return;
+      }
+      if (!dailySet) return;
+      if (dailySet.completed) { openTodayReport(); return; }
+      if (!baseDoneToday() || todayBaseScore() > 80) return;
+      var done = {};
+      (dailySet.results || []).forEach(function (r) { if (Number(r.index) >= DIAG_LEN) done[r.index] = true; });
+      for (var i = DIAG_LEN; i < dailySet.items.length; i++) {
+        if (!done[i]) {
+          currentTopic = "today";
+          setActiveTopicButton("today");
+          document.getElementById("vocabWorkspace").hidden = true;
+          document.getElementById("studyWorkspace").hidden = false;
+          startTodayProblem(i);
+          return;
+        }
+      }
+      dailySet.completed = true;
+      dailySet.index = Math.max(0, dailySet.items.length - 1);
+      saveDailySet();
+      openTodayReport();
+    }
+    function startWeekendRetry(idx) {
+      ensureWeekendSet();
+      if (!weekendSet || idx < 0 || idx >= weekendSet.items.length) return;
+      closeWeekendReport();
+      var item = weekendSet.items[idx];
+      var raw = bankItemFor(item.id);
+      if (!raw) return;
+      var p = makeProblemObj(raw, "weekend");
+      p.weekendIndex = idx;
+      p.weekendPid = item.pid;
+      p.weekendTarget = weekendSet.items.length;
+      p.weekendIsRetry = true;
+      if (item.fromWrong) { p.weekendFromWrong = true; p.weekendClearId = item.clearId; p.weekendWrongCount = item.wrongCount || 1; }
+      var existing = weekendSet.results.find(function (r) { return r.pid === item.pid; });
+      if (existing) {
+        p.__countedSolved = true;
+        p.__countedCorrect = !!existing.correct;
+        if (!existing.correct) p.__wrongLogged = true;
+      }
+      stopVoice();
+      currentTopic = "weekend";
+      setActiveTopicButton("weekend");
+      currentProblem = p;
+      answeredThis = false;
+      resetProblemView();
+    }
+    function finishWeekendRetry() {
+      ensureWeekendSet();
+      saveWeekendSet();
+      openWeekendReport();
+    }
     function todayStartFreshSet() {
       closeTodayReport();
       dailySet = null;
@@ -2018,8 +2097,8 @@
       const title = document.getElementById("todayReportTitle");
       if (!body) return;
       if (title) title.textContent = "🎉 오늘의 공부 완료! 성적표";
-      const total = dailySet.items.length;
-      const results = dailySet.results;
+      const results = dailySet.results || [];
+      const total = results.length || dailySet.items.length;
       const correct = results.filter(function (r) { return r.correct; }).length;
       const score = total ? Math.round((correct / total) * 100) : 0;
       const diagRes = results.filter(function (r) { return (r.phase || "") !== "weak" && Number(r.index) < DIAG_LEN; });
@@ -2037,15 +2116,15 @@
       const unitHtml = unitBreakdownHtml(results);
       const summaryText = wrongs.length
         ? "틀린 문제 " + wrongs.length + "개를 아래에서 바로 다시 풀 수 있어요. 같은 유형을 더 연습해 볼까요?"
-        : "틀린 문제가 없어요! 오늘의 30문제를 완벽하게 풀었어요. 🎉";
+        : "틀린 문제가 없어요! 오늘의 " + total + "문제를 완벽하게 풀었어요. 🎉";
 
       let html = '<div class="report-wrap">' +
         '<div class="report-hero">' +
           '<div class="report-score">' + score + "<span>점</span></div>" +
-          '<div class="report-hero-sub">정답 ' + correct + " / " + total + " · 🎯 오늘의 공부 (진단 20 + 약점 보강 10)</div>" +
+          '<div class="report-hero-sub">정답 ' + correct + " / " + total + " · 🎯 오늘의 공부 " + (weakRes.length ? "(진단 20 + 약점 보강 10)" : "(진단 20)") + "</div>" +
           '<div class="report-score-row">' +
             '<div class="report-score-cell"><b>' + Math.round((diagOk / Math.max(1, DIAG_LEN)) * 100) + "점</b><span>진단 20문제 (" + diagOk + "/" + Math.max(diagRes.length, 0) + ")</span></div>" +
-            '<div class="report-score-cell"><b>' + Math.round((weakOk / Math.max(1, WEAK_LEN)) * 100) + "점</b><span>약점 보강 10문제 (" + weakOk + "/" + weakRes.length + ")</span></div>" +
+            '<div class="report-score-cell"><b>' + (weakRes.length ? Math.round((weakOk / Math.max(1, WEAK_LEN)) * 100) + "점" : "-") + '</b><span>약점 보강 10문제 (' + weakOk + "/" + weakRes.length + ")</span></div>" +
             '<div class="report-score-cell"><b>' + score + "점</b><span>전체 (" + correct + "/" + total + ")</span></div>" +
           "</div>" +
         "</div>" +
@@ -2084,7 +2163,8 @@
       const wrongHtml = wrongs.length
         ? '<div class="report-wrong-list">' + wrongs.map(function (r) {
             return '<div class="report-wrong-item"><div class="report-wrong-text">' + escapeHtml(r.prompt || "") +
-              '<div class="report-wrong-meta">' + escapeHtml(unitMeta(r.unit).icon + " " + unitMeta(r.unit).short) + " · " + (r.level ? r.level + "단계" : "") + "</div></div></div>";
+              '<div class="report-wrong-meta">' + escapeHtml(unitMeta(r.unit).icon + " " + unitMeta(r.unit).short) + " · " + (r.level ? r.level + "단계" : "") + "</div></div>" +
+              '<button type="button" class="mini-btn" data-weekend-act="retry" data-idx="' + r.index + '">오답 다시 풀기</button></div>';
           }).join("") + "</div>"
         : "";
       body.innerHTML = '<div class="report-wrap">' +
@@ -3260,6 +3340,7 @@
           if (!btn) return;
           const act = btn.getAttribute("data-weekend-act");
           if (act === "fresh") { weekendStartFreshSet(); }
+          else if (act === "retry") { startWeekendRetry(Number(btn.getAttribute("data-idx"))); }
           else if (act === "study-log") { closeWeekendReport(); openStudyLog(); }
           else if (act === "close") { closeWeekendReport(); }
         });
@@ -3405,6 +3486,7 @@
       document.getElementById("vocabWorkspace").hidden = true;
       document.getElementById("studyWorkspace").hidden = false;
       startNewProblem(want);
+      if (/[?&]refill=1/.test(location.search)) enterRefill(want);
     }
 
     function applyDayMode() {

@@ -127,6 +127,113 @@
     .lock-btn:hover { border-color: var(--line-strong); color: var(--ink); }
     .lock-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
 
+    /* ---------- 📊 분석 버튼 (오른쪽 위 · 무채색 알약) ---------- */
+    .cover { position: relative; }
+    .analysis-pill {
+      position: absolute; top: 12px; right: 16px; z-index: 5;
+      display: inline-flex; align-items: center; gap: 4px;
+      min-height: 34px; padding: 6px 12px; border-radius: 999px;
+      background: var(--card); border: 1.5px solid var(--line);
+      box-shadow: 0 3px 0 var(--lip);
+      font-size: 12.5px; font-weight: 800; color: var(--ink);
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
+    }
+    .analysis-pill:hover { border-color: var(--line-strong); }
+    .analysis-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
+    .analysis-pill:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 2px; }
+
+    /* ---------- 📊 부모님 전용 분석 모달 ---------- */
+    .an-backdrop {
+      position: fixed; inset: 0; z-index: 60; display: none; align-items: flex-start; justify-content: center;
+      padding: 14px; background: rgba(20, 23, 28, 0.45);
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); overflow-y: auto;
+    }
+    .an-backdrop.show { display: flex; }
+    .an-sheet {
+      width: 100%; max-width: 520px; margin: 0 auto 28px; background: var(--card);
+      border: 2px solid var(--line); border-radius: 24px;
+      box-shadow: 0 6px 0 var(--lip), 0 22px 50px rgba(31, 35, 41, 0.22);
+      padding: 16px 14px 20px;
+    }
+    .an-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .an-head h2 { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+    .an-head h2 small { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); margin-left: 4px; }
+    .an-close {
+      border: 1.5px solid var(--line); background: var(--card); color: #374151; border-radius: 14px;
+      padding: 8px 12px; font-size: 13px; font-weight: 800; cursor: pointer; min-height: 40px; box-shadow: 0 3px 0 var(--lip);
+    }
+    .an-close:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
+    .parent-gate { text-align: center; padding: 6px 0 4px; }
+    .parent-gate[hidden] { display: none; }
+    .pg-title { font-size: 16px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+    .pg-sub { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin: 0 0 14px; }
+    .pg-dots { display: flex; justify-content: center; gap: 14px; margin-bottom: 10px; }
+    .pg-dot {
+      width: 15px; height: 15px; border-radius: 50%; border: 2px solid #D1D5DB; background: transparent;
+      transition: background 0.14s, border-color 0.14s, transform 0.14s;
+    }
+    .pg-dot.filled { background: var(--charcoal); border-color: var(--charcoal); transform: scale(1.08); }
+    .pg-msg { min-height: 20px; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: #C25B5B; }
+    .pg-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 10px; justify-content: center; }
+    .pg-key {
+      height: 58px; border-radius: 16px; border: 2px solid var(--line); background: #FFFFFF; color: var(--ink);
+      font-family: inherit; font-size: 25px; font-weight: 900; line-height: 1; cursor: pointer;
+      box-shadow: 0 3px 0 var(--lip); transition: background 0.1s, transform 0.08s, box-shadow 0.08s;
+    }
+    .pg-key:hover { background: #F7F8FA; }
+    .pg-key:active { transform: translateY(2px); background: #F1F3F5; box-shadow: 0 1px 0 var(--lip); }
+    .pg-key.fn { font-size: 20px; color: var(--ink-muted); }
+    .pg-key.blank { visibility: hidden; pointer-events: none; }
+    .parent-gate.pg-shake { animation: fl-shake 0.4s ease; }
+    .parent-body[hidden] { display: none; }
+
+    .an-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
+    .an-sum { background: var(--card-soft); border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 6px; text-align: center; }
+    .an-sum .k { display: block; font-size: 11px; font-weight: 800; color: var(--ink-muted); margin-bottom: 3px; }
+    .an-sum .v { display: block; font-size: 18px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+    .an-sum .v small { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
+    .an-sec { margin-top: 16px; }
+    .an-sec h3 { margin: 0 0 8px; font-size: 15px; font-weight: 900; letter-spacing: -0.015em; color: var(--ink); }
+    .an-sec h3 small { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); margin-left: 4px; }
+    .an-subj { border: 1.5px solid var(--line); border-left: 5px solid var(--line-strong); border-radius: 16px; background: var(--card-soft); padding: 10px 12px; margin-bottom: 8px; }
+    .an-subj.state-done { border-color: #A7F3D0; border-left-color: #10B981; background: #F0FDF9; }
+    .an-subj.state-need { border-color: #FECDD3; border-left-color: #E11D48; background: #FFF7F8; }
+    .an-subj.state-progress { border-left-color: #7BC8EE; }
+    .an-subj.state-todo { border-left-color: #D1D5DB; }
+    .an-subj-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .an-subj-name { font-size: 14.5px; font-weight: 900; color: var(--ink); }
+    .an-badge { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 900; white-space: nowrap; }
+    .an-badge.done { background: #D1FAE5; color: #047857; border: 1.5px solid #6EE7B7; }
+    .an-badge.need { background: #E11D48; color: #FFFFFF; }
+    .an-badge.progress { background: #E0F2FE; color: #0369A1; border: 1.5px solid #BAE6FD; }
+    .an-badge.todo { background: var(--chip); color: #6B7280; border: 1.5px solid var(--line); }
+    .an-subj-meta { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 12px; font-weight: 700; color: #4B5563; line-height: 1.5; }
+    .an-subj-meta b { color: var(--ink); font-weight: 900; }
+    .an-subj-weak { margin-top: 4px; font-size: 11.5px; font-weight: 700; color: #9F1239; line-height: 1.45; }
+    .an-subj-weak.none { color: var(--ink-muted); }
+    .an-week { border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); }
+    .an-week-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 800; color: #374151; }
+    .an-week-row:last-child { border-bottom: none; }
+    .an-week-row .d { color: var(--ink-muted); font-weight: 800; white-space: nowrap; }
+    .an-week-row .r { font-weight: 800; text-align: right; line-height: 1.45; }
+    .an-week-row.empty .r { color: #9CA3AF; font-weight: 700; }
+    .an-copy-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .an-copy-btn {
+      flex: 1 1 200px; border: none; background: var(--charcoal); color: #FFFFFF; border-radius: 14px;
+      padding: 12px 16px; font-size: 14.5px; font-weight: 900; cursor: pointer; min-height: 48px;
+      box-shadow: 0 4px 0 var(--charcoal-dark);
+    }
+    .an-copy-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--charcoal-dark); }
+    .an-copy-status { font-size: 12px; font-weight: 800; color: var(--ink-muted); }
+    .an-copy-fallback { width: 100%; min-height: 120px; margin-top: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; line-height: 1.5; background: var(--card-soft); }
+    @media (max-width: 380px) {
+      .pg-pad { grid-template-columns: repeat(3, 64px); gap: 8px; }
+      .pg-key { height: 52px; font-size: 22px; }
+      .an-summary { gap: 6px; }
+      .an-sum .v { font-size: 16px; }
+    }
+
     @media (max-width: 480px) {
       .member-card { gap: 10px; padding: 14px 12px 14px 18px; min-height: 124px; }
       .mc-icon { width: 56px; height: 56px; font-size: 27px; border-radius: 18px; }
@@ -464,6 +571,7 @@
   </script>
 
   <main class="cover">
+    <button type="button" class="analysis-pill" id="openAnalysisBtn" title="부모님 전용 분석 (별도 PIN)" aria-label="부모님 전용 분석 열기">📊 분석</button>
     <header class="cover-head">
       <div class="cover-pill">🏠 가족 공부방</div>
       <h1 class="cover-title">우리 가족 학습관</h1>
@@ -501,5 +609,601 @@
       <button type="button" class="lock-btn" id="lockNowBtn" title="다시 잠그기" aria-label="다시 잠그기">🔒 잠금</button>
     </footer>
   </main>
+  <!-- 📊 부모님 전용 분석 (별도 PIN · 열 때마다 잠김 · 닫으면 자동 재잠금) -->
+  <div class="an-backdrop" id="analysisModal">
+    <div class="an-sheet" role="dialog" aria-modal="true" aria-label="부모님 전용 분석">
+      <div class="an-head">
+        <h2>📊 부모님 분석<small>부모님 전용 🔒</small></h2>
+        <button type="button" class="an-close" id="closeAnalysisBtn">닫기</button>
+      </div>
+      <div class="parent-gate" id="parentGate">
+        <div class="pg-title">🔒 부모님 PIN 번호</div>
+        <p class="pg-sub">부모님만 아는 PIN 번호 4자리를 눌러 주세요</p>
+        <div class="pg-dots" id="parentDots" aria-hidden="true">
+          <span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-dot"></span>
+        </div>
+        <div class="pg-msg" id="parentMsg" role="alert" aria-live="polite"></div>
+        <div class="pg-pad" id="parentPad">
+          <button type="button" class="pg-key" data-pkey="1">1</button>
+          <button type="button" class="pg-key" data-pkey="2">2</button>
+          <button type="button" class="pg-key" data-pkey="3">3</button>
+          <button type="button" class="pg-key" data-pkey="4">4</button>
+          <button type="button" class="pg-key" data-pkey="5">5</button>
+          <button type="button" class="pg-key" data-pkey="6">6</button>
+          <button type="button" class="pg-key" data-pkey="7">7</button>
+          <button type="button" class="pg-key" data-pkey="8">8</button>
+          <button type="button" class="pg-key" data-pkey="9">9</button>
+          <button type="button" class="pg-key blank" tabindex="-1" aria-hidden="true">·</button>
+          <button type="button" class="pg-key" data-pkey="0">0</button>
+          <button type="button" class="pg-key fn" data-pkey="del" aria-label="지우기">⌫</button>
+        </div>
+      </div>
+      <div class="parent-body" id="parentBody" hidden></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* =====================================================================
+       📊 부모님 전용 분석 — 별도 PIN(해시만 보관) · 메모리에서만 풀림 · 닫으면 자동 재잠금
+    ===================================================================== */
+    const PARENT_PIN_HASH = "37f6d9c7335d7a61a44de3aef5d6c209d043713bcdcf8ec362fa31764e510bc6";
+    let parentUnlocked = false;
+    let parentEntry = "";
+    let parentBusy = false;
+    let parentShakeTimer = null;
+
+    function $(id) { return document.getElementById(id); }
+    function escapeHtml(s) {
+      return String(s === null || s === undefined ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    /* ---------- SHA-256 (순수 JS · crypto.subtle 없는 환경용) ---------- */
+    function sha256(ascii) {
+      function rr(x, n) { return (x >>> n) | (x << (32 - n)); }
+      const bytes = [];
+      for (let bi = 0; bi < ascii.length; bi++) {
+        const code = ascii.charCodeAt(bi);
+        if (code < 128) bytes.push(code);
+        else if (code < 2048) { bytes.push(192 | (code >> 6), 128 | (code & 63)); }
+        else { bytes.push(224 | (code >> 12), 128 | ((code >> 6) & 63), 128 | (code & 63)); }
+      }
+      const bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      const hiLen = Math.floor(bitLen / 4294967296);
+      bytes.push((hiLen >>> 24) & 255, (hiLen >>> 16) & 255, (hiLen >>> 8) & 255, hiLen & 255);
+      bytes.push((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+      const K = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const w = new Array(64);
+      for (let off = 0; off < bytes.length; off += 64) {
+        for (let i = 0; i < 16; i++) {
+          w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
+        }
+        for (let i = 16; i < 64; i++) {
+          const s0 = (rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+          const s1 = (rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (let i = 0; i < 64; i++) {
+          const S1 = (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) >>> 0;
+          const ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+          const S0 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) >>> 0;
+          const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      let out = "";
+      for (let i = 0; i < 8; i++) out += ("00000000" + H[i].toString(16)).slice(-8);
+      return out;
+    }
+    function digestPin(pin) {
+      try {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(pin)).then(function (buf) {
+            const bytes = new Uint8Array(buf);
+            let hex = "";
+            for (let i = 0; i < bytes.length; i++) hex += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+            return hex;
+          }).catch(function () { return sha256(pin); });
+        }
+      } catch (e) {}
+      return Promise.resolve(sha256(pin));
+    }
+
+    /* ---------- 가족 8과목 설정 (과목 페이지와 같은 localStorage 키) ---------- */
+    const G4_SUBJECTS = [
+      { id: "math", name: "수학", icon: "÷", logKey: "najeong_math_daily_log_v1", dailySetKey: "najeong_math_daily_set_v2", weekendSetKey: "najeong_math_weekend_set_v2", weakKey: "najeong_math_weak_stats_v1", diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { big_numbers: "큰 수", multiplication: "곱셈", division: "나눗셈", fractions: "분수", decimals: "소수", patterns: "규칙", angles: "각도", transforms: "도형이동", bar_graph: "막대그래프", triangles: "삼각형", quadrilaterals: "사각형", line_graph: "꺾은선", polygons: "다각형" } },
+      { id: "korean", name: "국어", icon: "가", logKey: "najeong_ko_daily_log_v1", dailySetKey: "najeong_ko_daily_set_v1", weekendSetKey: "najeong_ko_weekend_set_v1", weakKey: "najeong_ko_weak_stats_v1", diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { spelling: "맞춤법", vocab: "어휘", proverbs: "속담·관용표현", reading: "독해" } },
+      { id: "english", name: "영어", icon: "A", logKey: "najeong_en_daily_log_v1", dailySetKey: "najeong_en_daily_set_v1", weekendSetKey: "najeong_en_weekend_set_v1", weakKey: "najeong_en_weak_stats_v1", diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { words: "필수 단어", listening: "듣기", expressions: "생활 표현", grammar: "기초 문법" } },
+      { id: "science", name: "과학", icon: "🔬", logKey: "najeong_sci_daily_log_v1", dailySetKey: "najeong_sci_daily_set_v1", weekendSetKey: "najeong_sci_weekend_set_v1", weakKey: "najeong_sci_weak_stats_v1", diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { strata: "지층·화석", plants: "식물 한살이", weights: "무게 재기", mixtures: "혼합물 분리", water_changes: "물 상태 변화", light_shadow: "거울·그림자" } },
+      { id: "social", name: "사회", icon: "🌏", logKey: "najeong_soc_daily_log_v1", dailySetKey: "najeong_soc_daily_set_v1", weekendSetKey: "najeong_soc_weekend_set_v1", weakKey: "najeong_soc_weak_stats_v1", diagLen: 20, weekendLen: 20, weekdayGoal: 30,
+        units: { maps: "위치·지도", heritage: "문화유산", region_life: "인물·생활", economy: "경제활동", villages_cities: "촌락·도시", changes: "사회 변화" } }
+    ];
+    const G1_SUBJECTS = [
+      { id: "korean", name: "국어", icon: "가", logKey: "najeong_g1_ko_daily_log_v1", dailySetKey: "najeong_g1_ko_daily_set_v1", weekendSetKey: "najeong_g1_ko_weekend_set_v1", weakKey: "najeong_g1_ko_weak_stats_v1", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+        units: { hangul_basic: "한글 기초", batchim_words: "받침 낱말", sentences: "짧은 문장", story_reading: "이야기 읽기" } },
+      { id: "english", name: "영어", icon: "🔡", logKey: "najeong_g1_en_daily_log_v1", dailySetKey: "najeong_g1_en_daily_set_v1", weekendSetKey: "najeong_g1_en_weekend_set_v1", weakKey: "najeong_g1_en_weak_stats_v1", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+        units: { alphabet: "알파벳", basic_words: "기초 단어", listening_g1: "듣기", simple_talk: "생활 영어" } },
+      { id: "math", name: "수학", icon: "🔢", logKey: "najeong_g1_math_daily_log_v1", dailySetKey: "najeong_g1_math_daily_set_v1", weekendSetKey: "najeong_g1_math_weekend_set_v1", weakKey: "najeong_g1_math_weak_stats_v1", diagLen: 10, weekendLen: 10, weekdayGoal: 15,
+        units: { numbers_9: "9까지", shapes_1: "모양", add_sub_1: "덧뺄셈", compare_1: "비교", numbers_100: "100까지", clock_add_2: "시계·계산" } }
+    ];
+
+    /* =====================================================================
+       📊 오늘의 과목 상태 — 과목 페이지 localStorage 실제 기록으로 계산
+       상태: todo(미시작) / progress(진행 중) / need(보충 필요) / done(수업 완료)
+    ===================================================================== */
+    const STATE_PASS_SCORE = 80;
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function dateKeyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+    function todayKey() { return dateKeyOf(new Date()); }
+    function dateKeyAdd(key, delta) {
+      const p = String(key).split("-").map(Number);
+      return dateKeyOf(new Date(p[0], p[1] - 1, p[2] + delta));
+    }
+    function weekdayKo(key) {
+      const p = String(key).split("-").map(Number);
+      return "일월화수목금토".charAt(new Date(p[0], p[1] - 1, p[2]).getDay());
+    }
+    function isWeekendKey(key) {
+      const p = String(key).split("-").map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2]).getDay();
+      return d === 0 || d === 6;
+    }
+    function mondayKeyOf(key) {
+      const p = String(key).split("-").map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2]);
+      const wd = d.getDay();
+      d.setDate(d.getDate() + (wd === 0 ? -6 : 1 - wd));
+      return dateKeyOf(d);
+    }
+    function readJsonStore(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null || raw === undefined) return null;
+        return JSON.parse(raw);
+      } catch (e) { return null; }
+    }
+
+    function subjectDayState(sub, today) {
+      today = today || todayKey();
+      const weekendDay = isWeekendKey(today);
+      const diagLen = sub.diagLen;
+      const weekendLen = sub.weekendLen || diagLen;
+      const log = readJsonStore(sub.logKey) || {};
+      const todayLog = log[today] || { solved: 0, correct: 0 };
+      const todaySolved = Number(todayLog.solved) || 0;
+      const weak = readJsonStore(sub.weakKey) || {};
+
+      let baseTotal = weekendDay ? weekendLen : diagLen;
+      let baseAnswered = 0, baseCorrect = 0;
+      let suppTotal = 0, suppAnswered = 0, suppCorrect = 0;
+      let supplementDone = false, hasSet = false;
+
+      if (weekendDay) {
+        const ws = readJsonStore(sub.weekendSetKey);
+        if (ws && Array.isArray(ws.items) && String(ws.weekStart || "") === mondayKeyOf(today)) {
+          hasSet = true;
+          baseTotal = ws.items.length || weekendLen;
+          const res = (Array.isArray(ws.results) ? ws.results : []).filter(function (r) { return r && Number(r.index) >= 0 && Number(r.index) < baseTotal; });
+          const byIdx = {};
+          res.forEach(function (r) { byIdx[Number(r.index)] = r; });
+          baseAnswered = Object.keys(byIdx).length;
+          baseCorrect = Object.keys(byIdx).filter(function (k) { return byIdx[k].correct; }).length;
+        }
+      } else {
+        const ds = readJsonStore(sub.dailySetKey);
+        if (ds && Array.isArray(ds.items) && String(ds.date || "") === today) {
+          hasSet = true;
+          baseTotal = diagLen;
+          const res = Array.isArray(ds.results) ? ds.results : [];
+          const baseRes = res.filter(function (r) { return r && Number(r.index) < diagLen; });
+          baseAnswered = baseRes.length;
+          baseCorrect = baseRes.filter(function (r) { return r.correct; }).length;
+          const extra = Math.max(0, ds.items.length - diagLen);
+          const suppRes = res.filter(function (r) { return r && Number(r.index) >= diagLen; });
+          suppAnswered = suppRes.length;
+          suppCorrect = suppRes.filter(function (r) { return r.correct; }).length;
+          suppTotal = extra > 0 ? extra : Math.max(0, (sub.weekdayGoal || diagLen) - diagLen);
+          supplementDone = !!ds.completed || (extra > 0 && suppAnswered >= extra);
+        }
+      }
+
+      const baseDone = hasSet && baseAnswered >= baseTotal;
+      const score = baseDone ? Math.round((baseCorrect / Math.max(1, baseTotal)) * 100) : null;
+      let state;
+      if (!baseDone) state = baseAnswered > 0 ? "progress" : "todo";
+      else if (supplementDone) state = "done";
+      else if (score > STATE_PASS_SCORE) state = "done";
+      else state = "need";
+
+      let goal = baseTotal;
+      if (state === "need") goal = baseTotal + suppTotal;
+      else if (state === "done" && supplementDone) goal = baseTotal + suppTotal;
+
+      return {
+        state: state, baseDone: baseDone, supplementDone: supplementDone, supplemented: supplementDone,
+        score: score, baseAnswered: baseAnswered, baseCorrect: baseCorrect, baseTotal: baseTotal,
+        suppAnswered: suppAnswered, suppCorrect: suppCorrect, suppTotal: suppTotal,
+        todaySolved: todaySolved, goal: goal, weekendDay: weekendDay, hasSet: hasSet,
+        liveScore: baseAnswered > 0 ? Math.round((baseCorrect / Math.max(1, baseAnswered)) * 100) : null,
+        todayLog: todayLog, log: log, weak: weak
+      };
+    }
+
+    function topWeakUnits(sub, weak, limit) {
+      const byUnit = (weak && weak.byUnit) || {};
+      const labels = sub.units || {};
+      const rows = [];
+      Object.keys(byUnit).forEach(function (k) {
+        const st = byUnit[k];
+        if (!st || !st.solved) return;
+        const acc = (st.correct || 0) / st.solved;
+        if (acc >= 1) return;
+        rows.push({ key: k, label: labels[k] || k, correct: st.correct || 0, solved: st.solved, acc: Math.round(acc * 100), wrong: st.solved - (st.correct || 0) });
+      });
+      rows.sort(function (a, b) { return (a.acc - b.acc) || (b.wrong - a.wrong) || (a.label < b.label ? -1 : 1); });
+      return rows.slice(0, limit || 2);
+    }
+
+    function cumulativeAccuracy(st) {
+      const byUnit = (st.weak && st.weak.byUnit) || {};
+      let s = 0, c = 0;
+      Object.keys(byUnit).forEach(function (k) { s += byUnit[k].solved || 0; c += byUnit[k].correct || 0; });
+      if (!s) {
+        Object.keys(st.log || {}).forEach(function (d) { s += st.log[d].solved || 0; c += st.log[d].correct || 0; });
+      }
+      return s ? { pct: Math.round((c / s) * 100), solved: s, correct: c } : null;
+    }
+
+    function recentScoreInfo(st, today) {
+      if (st.baseAnswered > 0) {
+        if (st.baseDone) return { pct: st.score, label: "오늘", ongoing: false };
+        return { pct: st.liveScore, label: "오늘 진행 중", ongoing: true };
+      }
+      const tl = st.todayLog;
+      if (tl && (tl.solved || 0) > 0) return { pct: Math.round(((tl.correct || 0) / tl.solved) * 100), label: "오늘", ongoing: false };
+      const days = Object.keys(st.log || {}).filter(function (d) { return d <= today && (st.log[d].solved || 0) > 0; }).sort();
+      if (days.length) {
+        const d = days[days.length - 1];
+        const r = st.log[d];
+        return { pct: Math.round(((r.correct || 0) / r.solved) * 100), label: d.slice(5), ongoing: false };
+      }
+      return null;
+    }
+    const STATE_LABEL = { todo: "미시작", progress: "진행 중", need: "보충 필요", done: "완료" };
+
+    function collectFamily(today) {
+      const kids = [
+        { id: "najeong", name: "나정이", icon: "🎒", grade: "초4 · 5과목", subjects: G4_SUBJECTS },
+        { id: "beomsu", name: "범수", icon: "🐣", grade: "초1 · 3과목", subjects: G1_SUBJECTS }
+      ];
+      kids.forEach(function (k) {
+        k.rows = k.subjects.map(function (sub) {
+          const st = subjectDayState(sub, today);
+          return { sub: sub, st: st, weak: topWeakUnits(sub, st.weak, 2), cum: cumulativeAccuracy(st), recent: recentScoreInfo(st, today) };
+        });
+      });
+      return kids;
+    }
+
+    function summaryOf(kids) {
+      let total = 0, done = 0, need = 0, sumScore = 0, scoreCount = 0;
+      kids.forEach(function (k) {
+        k.rows.forEach(function (row) {
+          total++;
+          if (row.st.state === "done") done++;
+          if (row.st.state === "need") need++;
+          if (row.st.baseDone && row.st.score !== null) { sumScore += row.st.score; scoreCount++; }
+        });
+      });
+      return { total: total, done: done, need: need, avg: scoreCount ? Math.round(sumScore / scoreCount) : null, scoreCount: scoreCount };
+    }
+
+    function badgeHtml(st) {
+      if (st.state === "need") return '<span class="an-badge need">🔥 ' + STATE_LABEL.need + '</span>';
+      if (st.state === "done") return '<span class="an-badge done">✅ ' + STATE_LABEL.done + (st.supplemented ? " · 보충까지" : "") + '</span>';
+      if (st.state === "progress") return '<span class="an-badge progress">📖 ' + STATE_LABEL.progress + '</span>';
+      return '<span class="an-badge todo">' + STATE_LABEL.todo + '</span>';
+    }
+
+    function scoreTextOf(row) {
+      if (!row.recent) return "—";
+      return row.recent.pct + "점" + (row.recent.label === "오늘" ? "" : " (" + row.recent.label + ")");
+    }
+    function weakTextOf(row) {
+      if (!row.weak.length) return "취약 단원: 없음";
+      return "취약: " + row.weak.map(function (w) { return w.label + " " + w.acc + "% (" + w.correct + "/" + w.solved + ")"; }).join(" · ");
+    }
+
+    function rowHtml(row) {
+      const st = row.st;
+      const cumTxt = row.cum ? row.cum.pct + "% (" + row.cum.correct + "/" + row.cum.solved + ")" : "—";
+      return '<div class="an-subj state-' + st.state + '" data-subject="' + row.sub.id + '" data-state="' + st.state + '">' +
+        '<div class="an-subj-top"><span class="an-subj-name">' + row.sub.icon + " " + row.sub.name + '</span>' + badgeHtml(st) + '</div>' +
+        '<div class="an-subj-meta"><span>오늘 푼 수 <b>' + st.todaySolved + " / " + st.goal + '문제</b></span><span>점수 <b>' + scoreTextOf(row) + '</b></span><span>누적 정답률 <b>' + cumTxt + '</b></span></div>' +
+        '<div class="an-subj-weak' + (row.weak.length ? "" : " none") + '">' + escapeHtml(weakTextOf(row)) + '</div>' +
+        '</div>';
+    }
+
+    function weekSummary(k, d) {
+      let solved = 0, correct = 0;
+      k.subjects.forEach(function (sub) {
+        const log = readJsonStore(sub.logKey) || {};
+        const rec = log[d] || {};
+        solved += Number(rec.solved) || 0;
+        correct += Number(rec.correct) || 0;
+      });
+      return { solved: solved, correct: correct, pct: solved ? Math.round((correct / solved) * 100) : null };
+    }
+
+    function weekRowsHtml(kids, today) {
+      let html = '<div class="an-week">';
+      for (let i = 6; i >= 0; i--) {
+        const d = dateKeyAdd(today, -i);
+        let any = false;
+        const parts = kids.map(function (k) {
+          const w = weekSummary(k, d);
+          if (w.solved > 0) any = true;
+          return k.icon + " " + (w.solved > 0 ? (w.solved + "문제 " + w.pct + "%") : "기록 없음");
+        });
+        html += '<div class="an-week-row' + (any ? "" : " empty") + '"><span class="d">' + d.slice(5).replace("-", "/") + " (" + weekdayKo(d) + ")" + (d === today ? " · 오늘" : "") + '</span>' +
+          '<span class="r">' + parts.join(" · ") + "</span></div>";
+      }
+      html += "</div>";
+      return html;
+    }
+
+    function renderAnalysisBody() {
+      const body = $("parentBody");
+      if (!body) return;
+      const today = todayKey();
+      const kids = collectFamily(today);
+      const sum = summaryOf(kids);
+      let html = '<div class="an-summary">' +
+        '<div class="an-sum" id="sumDone"><span class="k">오늘 완료</span><span class="v">' + sum.done + "<small> / " + sum.total + '과목</small></span></div>' +
+        '<div class="an-sum" id="sumNeed"><span class="k">보충 필요</span><span class="v">' + sum.need + "<small>과목</small></span></div>" +
+        '<div class="an-sum" id="sumAvg"><span class="k">오늘 평균 점수</span><span class="v">' + (sum.avg === null ? "—" : sum.avg + "<small>점</small>") + "</span></div>" +
+        "</div>";
+      kids.forEach(function (k) {
+        html += '<div class="an-sec" data-kid="' + k.id + '"><h3>' + k.icon + " " + k.name + "<small>" + k.grade + "</small></h3>";
+        k.rows.forEach(function (row) { html += rowHtml(row); });
+        html += "</div>";
+      });
+      html += '<div class="an-sec"><h3>🗓️ 최근 7일 학습 기록<small>아이별 푼 문제 수 · 정답률</small></h3>' + weekRowsHtml(kids, today) + "</div>";
+      html += '<div class="an-copy-row"><button type="button" class="an-copy-btn" id="copyAllBtn">📋 전체 결과 복사</button><span class="an-copy-status" id="copyStatus"></span></div>' +
+        '<div id="copyFallbackWrap" hidden><textarea id="copyFallbackText" class="an-copy-fallback" readonly></textarea></div>';
+      body.innerHTML = html;
+      const copyBtn = $("copyAllBtn");
+      if (copyBtn) copyBtn.addEventListener("click", copyAllResults);
+    }
+
+    function buildCopyText() {
+      const today = todayKey();
+      const kids = collectFamily(today);
+      const sum = summaryOf(kids);
+      const lines = [];
+      lines.push("📊 우리 가족 학습관 — " + today + " (" + weekdayKo(today) + ")");
+      lines.push("요약: 오늘 완료 " + sum.done + "/" + sum.total + "과목 · 보충 필요 " + sum.need + "과목 · 오늘 평균 " + (sum.avg === null ? "-" : sum.avg + "점"));
+      lines.push("");
+      kids.forEach(function (k) {
+        lines.push(k.icon + " " + k.name + " (" + k.grade + ")");
+        k.rows.forEach(function (row) {
+          const st = row.st;
+          let stateTxt;
+          if (st.state === "need") stateTxt = "보충 필요 · " + st.score + "점";
+          else if (st.state === "done") stateTxt = (st.supplemented ? "보충까지 완료" : "완료") + " · " + st.score + "점";
+          else if (st.state === "progress") stateTxt = "진행 중 (" + st.baseAnswered + "/" + st.baseTotal + ")";
+          else stateTxt = "미시작";
+          const weakTxt = row.weak.length ? row.weak.map(function (w) { return w.label + " " + w.acc + "%"; }).join(", ") : "없음";
+          lines.push("- " + row.sub.name + ": " + stateTxt + " | 오늘 점수 " + (row.recent ? scoreTextOf(row) : "-") +
+            " | 오늘 " + st.todaySolved + "/" + st.goal + "문제 | 누적 " + (row.cum ? row.cum.pct + "%" : "-") + " | 취약: " + weakTxt);
+        });
+        lines.push("");
+      });
+      lines.push("🗓️ 최근 7일");
+      for (let i = 6; i >= 0; i--) {
+        const d = dateKeyAdd(today, -i);
+        const seg = kids.map(function (k) {
+          const w = weekSummary(k, d);
+          return k.name + " " + (w.solved > 0 ? w.solved + "문제 " + w.pct + "%" : "기록 없음");
+        });
+        if (i === 0 || kids.some(function (k) { return weekSummary(k, d).solved > 0; })) {
+          lines.push("- " + d.slice(5).replace("-", "/") + " (" + weekdayKo(d) + "): " + seg.join(" · "));
+        }
+      }
+      return lines.join("\n");
+    }
+
+    function copyAllResults() {
+      const statusEl = $("copyStatus");
+      const text = buildCopyText();
+      const fallbackWrap = $("copyFallbackWrap");
+      const fallbackText = $("copyFallbackText");
+      function showFallback() {
+        if (fallbackWrap && fallbackText) {
+          fallbackText.value = text;
+          fallbackWrap.hidden = false;
+          try { fallbackText.focus(); fallbackText.select(); fallbackText.setSelectionRange(0, text.length); } catch (e) {}
+        }
+        if (statusEl) statusEl.textContent = "자동 복사가 안 됐어요. 아래 글을 길게 눌러 직접 복사해 주세요.";
+      }
+      function done(success) {
+        if (success) {
+          if (statusEl) statusEl.textContent = "📋 전체 결과를 복사했어요! 메시지에 붙여 넣어 보세요.";
+          if (fallbackWrap) fallbackWrap.hidden = true;
+        } else showFallback();
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+          return;
+        }
+      } catch (e) {}
+      let ok = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, text.length);
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      done(ok);
+    }
+
+    /* ---------- PIN 잠금 게이트 ---------- */
+    function parentPaint() {
+      const dots = document.querySelectorAll("#parentDots .pg-dot");
+      for (let i = 0; i < dots.length; i++) dots[i].classList.toggle("filled", i < parentEntry.length);
+    }
+    function parentPress(key) {
+      if (parentUnlocked || parentBusy) return;
+      const msg = $("parentMsg");
+      if (key === "del") {
+        parentEntry = parentEntry.slice(0, -1);
+        if (msg) msg.textContent = "";
+        parentPaint();
+        return;
+      }
+      if (!/^[0-9]$/.test(String(key)) || parentEntry.length >= 4) return;
+      if (msg) msg.textContent = "";
+      parentEntry += String(key);
+      parentPaint();
+      if (parentEntry.length === 4) parentSubmit();
+    }
+    function parentSubmit() {
+      if (parentEntry.length !== 4 || parentBusy) return;
+      parentBusy = true;
+      const guess = parentEntry;
+      digestPin(guess).then(function (hex) {
+        const modal = $("analysisModal");
+        if (!modal || !modal.classList.contains("show")) { parentBusy = false; return; }
+        if (hex === PARENT_PIN_HASH) {
+          parentUnlocked = true;
+          parentBusy = false;
+          parentEntry = "";
+          parentPaint();
+          const gate = $("parentGate");
+          const body = $("parentBody");
+          if (gate) gate.hidden = true;
+          if (body) { body.hidden = false; renderAnalysisBody(); }
+        } else {
+          const msg = $("parentMsg");
+          if (msg) msg.textContent = "번호가 맞지 않아요. 다시 눌러 주세요.";
+          const gate = $("parentGate");
+          if (gate) {
+            gate.classList.remove("pg-shake");
+            void gate.offsetWidth;
+            gate.classList.add("pg-shake");
+          }
+          clearTimeout(parentShakeTimer);
+          parentShakeTimer = setTimeout(function () {
+            parentEntry = "";
+            parentBusy = false;
+            parentPaint();
+            if (gate) gate.classList.remove("pg-shake");
+          }, 400);
+        }
+      });
+    }
+
+    function openAnalysis() {
+      // 열 때마다 항상 잠긴 상태에서 시작 (닫으면 즉시 다시 잠김)
+      parentUnlocked = false;
+      parentEntry = "";
+      parentBusy = false;
+      const gate = $("parentGate");
+      const body = $("parentBody");
+      const msg = $("parentMsg");
+      if (gate) { gate.hidden = false; gate.classList.remove("pg-shake"); }
+      if (body) { body.hidden = true; body.innerHTML = ""; }
+      if (msg) msg.textContent = "";
+      parentPaint();
+      const modal = $("analysisModal");
+      if (modal) modal.classList.add("show");
+    }
+    function closeAnalysis() {
+      parentUnlocked = false;
+      parentEntry = "";
+      parentBusy = false;
+      clearTimeout(parentShakeTimer);
+      const modal = $("analysisModal");
+      if (modal) modal.classList.remove("show");
+      const body = $("parentBody");
+      if (body) { body.hidden = true; body.innerHTML = ""; }
+      const gate = $("parentGate");
+      if (gate) { gate.hidden = false; gate.classList.remove("pg-shake"); }
+      const msg = $("parentMsg");
+      if (msg) msg.textContent = "";
+      parentPaint();
+    }
+
+    const openBtn = $("openAnalysisBtn");
+    if (openBtn) openBtn.addEventListener("click", openAnalysis);
+    const closeBtn = $("closeAnalysisBtn");
+    if (closeBtn) closeBtn.addEventListener("click", closeAnalysis);
+    const modalEl = $("analysisModal");
+    if (modalEl) modalEl.addEventListener("click", function (e) { if (e.target === modalEl) closeAnalysis(); });
+    const pad = $("parentPad");
+    if (pad) pad.addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest(".pg-key") : null;
+      if (!btn || btn.classList.contains("blank")) return;
+      parentPress(btn.getAttribute("data-pkey"));
+    });
+    document.addEventListener("keydown", function (e) {
+      const m = $("analysisModal");
+      if (!m || !m.classList.contains("show")) return;
+      if (e.key === "Escape") { e.preventDefault(); closeAnalysis(); return; }
+      if (parentUnlocked) return;
+      if (e.key && e.key.length === 1 && e.key >= "0" && e.key <= "9") { e.preventDefault(); parentPress(e.key); }
+      else if (e.key === "Backspace") { e.preventDefault(); parentPress("del"); }
+    });
+    const lockNow = $("lockNowBtn");
+    if (lockNow) lockNow.addEventListener("click", closeAnalysis);
+    window.addEventListener("pageshow", function () {
+      if (parentUnlocked && $("parentBody") && !$("parentBody").hidden) renderAnalysisBody();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && parentUnlocked && $("parentBody") && !$("parentBody").hidden) renderAnalysisBody();
+    });
+
+    window.__FAMILY_ANALYSIS__ = {
+      openAnalysis: openAnalysis,
+      closeAnalysis: closeAnalysis,
+      renderAnalysisBody: renderAnalysisBody,
+      buildCopyText: buildCopyText,
+      subjectDayState: subjectDayState,
+      G4_SUBJECTS: G4_SUBJECTS,
+      G1_SUBJECTS: G1_SUBJECTS,
+      isParentUnlocked: function () { return parentUnlocked; }
+    };
+  })();
+  </script>
 </body>
 </html>
