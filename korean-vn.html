@@ -6,13 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Tiếng Hàn cơ bản" />
+  <meta name="apple-mobile-web-app-title" content="Tiếng Hàn Sejong" />
   <meta name="theme-color" content="#F6F2E8" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Tiếng Hàn cơ bản · Sổ học tiếng Hàn của Mẹ 🇻🇳</title>
+  <title>Tiếng Hàn Sejong · Sổ học tiếng Hàn của Mẹ 🇻🇳</title>
   <style>
     :root {
-      /* 📓 Bảng màu vở học tập ấm áp của gia đình (giống các môn học khác) */
+      /* Warm study-notebook palette shared with the other family pages */
       --paper: #F6F2E8;
       --card: #FFFDF8;
       --card-soft: #FBF8F0;
@@ -65,7 +65,7 @@
       outline: 3px solid rgba(37, 64, 97, 0.45); outline-offset: 2px;
     }
 
-    /* ---------- Header (iPhone safe-area aware) ---------- */
+    /* ---------- Top bar (safe-area aware) ---------- */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       padding-top: env(safe-area-inset-top);
@@ -84,7 +84,7 @@
       display: inline-flex; align-items: center; justify-content: center;
       min-height: 48px; padding: 0 10px; border-radius: 14px;
       background: var(--card-soft); border: 1px solid var(--line);
-      color: var(--navy); font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
+      color: var(--navy); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
     }
     .home-link:active { transform: scale(0.97); }
     .brand-mini { min-width: 0; text-align: center; line-height: 1.15; }
@@ -96,7 +96,7 @@
       font-size: 19px; line-height: 1; display: grid; place-items: center;
     }
     .lock-btn:active { transform: scale(0.95); }
-    @media (max-width: 359px) { .brand-sub { display: none; } }
+    @media (max-width: 369px) { .brand-sub { display: none; } }
 
     /* ---------- Main container ---------- */
     .container {
@@ -106,7 +106,7 @@
     }
     .tab-panel { min-width: 0; }
 
-    /* ---------- Bottom navigation (một tay, dễ bấm) ---------- */
+    /* ---------- Bottom navigation ---------- */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
@@ -140,7 +140,7 @@
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
       background: var(--navy-soft); color: var(--navy); font-size: 12.5px; font-weight: 800; margin-bottom: 10px;
     }
-    .hero-title { margin: 0 0 6px; font-size: 23px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.28; }
+    .hero-title { margin: 0 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.28; }
     .hero-desc { margin: 0 0 14px; font-size: 14.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.55; }
     .stat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .stat-pill {
@@ -165,13 +165,13 @@
       text-align: center; line-height: 1.3;
     }
     .btn-ghost:active { transform: scale(0.985); background: var(--card-soft); }
+    .btn-ghost.done-flag { background: var(--sage-bg); border-color: var(--sage); color: var(--sage-dark); }
 
-    /* ---------- Audio buttons: to & dễ bấm bằng ngón cái ---------- */
     .audio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-audio {
       min-height: 52px; padding: 10px 8px; border-radius: 16px;
       border: 1.5px solid var(--navy); background: var(--navy); color: #FFFDF8;
-      font-size: 15.5px; font-weight: 800; line-height: 1.2;
+      font-size: 15px; font-weight: 800; line-height: 1.2;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-align: center;
       box-shadow: 0 3px 9px rgba(37, 64, 97, 0.2);
       transition: transform 0.08s, background 0.12s;
@@ -180,26 +180,262 @@
     .btn-audio:active, .btn-audio.speaking { transform: scale(0.96); }
     .btn-audio.speaking { box-shadow: 0 0 0 4px rgba(37, 64, 97, 0.18); }
     .btn-audio.slow.speaking { box-shadow: 0 0 0 4px rgba(217, 154, 38, 0.25); }
+    .btn-mini {
+      min-height: 46px; padding: 8px 10px; border-radius: 13px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--navy);
+      font-size: 13px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .btn-mini:active { transform: scale(0.96); background: var(--card-soft); }
+    .btn-mini.slow { background: var(--amber-bg); border-color: #E3C98C; color: var(--amber-dark); }
+    .btn-mini.on { background: var(--sage-bg); border-color: var(--sage); color: var(--sage-dark); }
 
-    /* ---------- Quiz card ---------- */
+    /* ---------- Lesson list ---------- */
+    .list-title { margin: 20px 2px 10px; font-size: 17px; font-weight: 800; color: var(--ink); }
+    .lesson-list { display: flex; flex-direction: column; gap: 11px; }
+    .lesson-card {
+      width: 100%; padding: 13px 13px 12px; border-radius: 22px; border: 1px solid var(--line);
+      background: var(--card); box-shadow: var(--shadow-soft);
+      display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 11px; align-items: start;
+      text-align: left; position: relative; overflow: hidden;
+    }
+    .lesson-card:active { transform: scale(0.99); background: var(--card-soft); }
+    .lesson-card.is-open { border-color: #BFD7C7; }
+    .lesson-icon {
+      width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-size: 24px;
+      background: var(--navy-soft);
+    }
+    .lesson-body { min-width: 0; display: block; }
+    .lesson-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .lesson-no { font-size: 12px; font-weight: 800; color: var(--terra-dark); letter-spacing: 0.01em; }
+    .lesson-done { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
+    .lesson-vi { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; margin-top: 2px; overflow-wrap: anywhere; }
+    .lesson-ko { display: block; font-size: 12.5px; font-weight: 800; color: var(--navy); margin-top: 1px; }
+    .lesson-sub { display: block; font-size: 13px; font-weight: 600; color: var(--ink-muted); line-height: 1.45; margin-top: 3px; overflow-wrap: anywhere; }
+    .lesson-tags { display: block; font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-top: 4px; overflow-wrap: anywhere; }
+    .lesson-progress { display: block; height: 7px; border-radius: 999px; background: #EDE6D6; overflow: hidden; margin-top: 8px; }
+    .lesson-progress > span { display: block; height: 100%; border-radius: 999px; background: var(--sage); }
+    .lesson-meta { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink-muted); margin-top: 5px; }
+
+    /* ---------- Lesson detail ---------- */
+    .back-btn { margin-bottom: 10px; justify-content: flex-start; }
+    #lessonHead { margin-bottom: 10px; }
+    .lh-top { display: flex; align-items: center; gap: 10px; }
+    .lh-icon { width: 46px; height: 46px; border-radius: 15px; background: var(--navy-soft); display: grid; place-items: center; font-size: 23px; flex: 0 0 auto; }
+    .lh-no { font-size: 12px; font-weight: 800; color: var(--terra-dark); }
+    .lh-vi { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .lh-ko { font-size: 13px; font-weight: 800; color: var(--navy); margin-top: 1px; }
+    .lh-goal { margin: 10px 0 0; font-size: 13.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; }
+    .lh-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .step-chip {
+      display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 4px 10px; border-radius: 999px;
+      background: var(--card-soft); border: 1px solid var(--line); font-size: 11.5px; font-weight: 800; color: var(--ink-muted);
+    }
+    .step-chip.on { background: var(--sage-bg); border-color: #BFD7C7; color: var(--sage-dark); }
+
+    .subtabs { display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 2px 9px; scrollbar-width: none; }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtab {
+      flex: 0 0 auto; min-height: 48px; padding: 8px 13px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+      font-size: 13.5px; font-weight: 800; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .subtab.active { background: var(--navy); border-color: var(--navy); color: #FFFDF8; box-shadow: 0 3px 9px rgba(37, 64, 97, 0.22); }
+    .subtab .subtab-check { font-size: 12px; }
+
+    #subContent { display: flex; flex-direction: column; gap: 12px; }
+
+    .list-note {
+      display: flex; align-items: flex-start; gap: 7px; padding: 11px 13px; border-radius: 16px;
+      background: var(--navy-soft); border: 1px solid #C6D4E3; color: var(--navy);
+      font-size: 13px; font-weight: 700; line-height: 1.5;
+    }
+    .list-note.warm { background: var(--amber-bg); border-color: #EBD5A3; color: var(--amber-dark); }
+
+    /* Vocabulary cards in a lesson */
+    .lv-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      padding: 13px; box-shadow: var(--shadow-soft);
+    }
+    .lv-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 9px; }
+    .lv-ko { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; overflow-wrap: anywhere; }
+    .lv-romaji { font-size: 13px; font-weight: 700; color: var(--ink-muted); overflow-wrap: anywhere; }
+    .lv-pron { font-size: 13.5px; font-weight: 700; color: var(--ink-muted); margin-top: 2px; overflow-wrap: anywhere; }
+    .lv-vi { font-size: 17px; font-weight: 800; color: var(--navy); margin-top: 5px; line-height: 1.4; overflow-wrap: anywhere; }
+    .lv-ex { margin-top: 7px; padding: 9px 11px; border-radius: 14px; background: var(--card-soft); border: 1px solid var(--line); font-size: 13.5px; line-height: 1.48; overflow-wrap: anywhere; }
+    .lv-ex .ex-ko { font-weight: 700; }
+    .lv-ex .ex-vi { color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
+    .lv-card .audio-row { margin-top: 9px; }
+    .btn-save-word {
+      width: 100%; min-height: 48px; margin-top: 8px; border-radius: 15px;
+      border: 1.5px dashed var(--navy); background: var(--navy-soft); color: var(--navy);
+      font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-save-word.on { border-style: solid; background: var(--sage-bg); border-color: var(--sage); color: var(--sage-dark); }
+    .btn-save-word:active { transform: scale(0.985); }
+
+    /* Grammar cards */
+    .gram-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+      padding: 15px 14px; box-shadow: var(--shadow);
+    }
+    .gram-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .gram-badge {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      background: var(--terra-bg); color: var(--terra-dark); font-size: 11.5px; font-weight: 800;
+    }
+    .gram-title-ko { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: anywhere; }
+    .gram-title-vi { font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 2px; line-height: 1.4; overflow-wrap: anywhere; }
+    .gram-summary { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.58; margin: 8px 0 0; overflow-wrap: anywhere; }
+    .gram-formula {
+      margin-top: 10px; padding: 11px 12px; border-radius: 15px;
+      background: var(--navy); color: #FFFDF8; font-size: 15px; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere;
+    }
+    .gtable { margin-top: 11px; display: flex; flex-direction: column; gap: 7px; }
+    .grow {
+      display: grid; grid-template-columns: 1fr; gap: 2px; padding: 10px 11px; border-radius: 15px;
+      background: var(--card-soft); border: 1px solid var(--line);
+    }
+    .gcond { font-size: 12px; font-weight: 800; color: var(--ink-muted); }
+    .gform { font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.4; overflow-wrap: anywhere; }
+    .gex { font-size: 14px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+    .gmean { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.4; }
+    .gtips { margin-top: 11px; padding: 11px 12px; border-radius: 15px; background: var(--sage-bg); border: 1px solid #BFD7C7; }
+    .gtips .gt-title { font-size: 12.5px; font-weight: 800; color: var(--sage-dark); margin-bottom: 5px; }
+    .gtips ul { margin: 0; padding-left: 18px; }
+    .gtips li { font-size: 13.5px; font-weight: 600; color: #294C38; line-height: 1.55; margin-bottom: 3px; overflow-wrap: anywhere; }
+    .gmiss { margin-top: 9px; padding: 11px 12px; border-radius: 15px; background: var(--amber-bg); border: 1px solid #EBD5A3; }
+    .gmiss .gm-title { font-size: 12.5px; font-weight: 800; color: var(--amber-dark); margin-bottom: 5px; }
+    .gmiss ul { margin: 0; padding-left: 18px; }
+    .gmiss li { font-size: 13.5px; font-weight: 600; color: #5C410D; line-height: 1.55; margin-bottom: 3px; overflow-wrap: anywhere; }
+    .gex-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .gex-item { padding: 10px 11px; border-radius: 15px; background: var(--card-soft); border: 1px solid var(--line); }
+    .gex-item .gex-ko { font-size: 16.5px; font-weight: 800; line-height: 1.42; overflow-wrap: anywhere; }
+    .gex-item .gex-vi { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin-top: 2px; line-height: 1.45; overflow-wrap: anywhere; }
+    .gex-item .audio-row { margin-top: 8px; }
+    .gex-item .btn-audio { min-height: 46px; font-size: 13.5px; border-radius: 13px; }
+    .speak-note { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.45; margin-top: 6px; }
+
+    /* Practice cards */
+    .prac-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      padding: 13px; box-shadow: var(--shadow-soft);
+    }
+    .prac-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .chip { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .chip-unit { background: var(--navy-soft); color: var(--navy); }
+    .chip-amber { background: var(--amber-bg); color: var(--amber-dark); }
+    .prac-num { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
+    .prac-prompt { font-size: 15.5px; font-weight: 800; line-height: 1.45; margin-bottom: 9px; overflow-wrap: anywhere; }
+    .order-answer {
+      min-height: 58px; padding: 9px 10px; border-radius: 16px; background: var(--card-soft);
+      border: 1.5px dashed var(--line-strong); display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .order-answer.ok { border-style: solid; border-color: var(--sage); background: var(--sage-bg); }
+    .order-answer.bad { border-color: var(--amber); background: var(--amber-bg); }
+    .order-placeholder { font-size: 13px; font-weight: 700; color: #9A917F; }
+    .tok {
+      min-height: 46px; padding: 8px 12px; border-radius: 13px; border: 1.5px solid var(--line);
+      background: var(--card); font-size: 16px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere;
+    }
+    .tok:active { transform: scale(0.96); }
+    .tok.used { opacity: 0.35; border-style: dashed; }
+    .tok.picked { background: var(--navy-soft); border-color: var(--navy); color: var(--navy); }
+    .tok.correct { background: var(--sage); border-color: var(--sage); color: #FFFDF8; }
+    .order-pool { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .prac-btns { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 7px; margin-top: 10px; }
+    .prac-btns .btn-mini { width: 100%; }
+    .btn-check {
+      min-height: 46px; padding: 8px 10px; border-radius: 13px; border: 1.5px solid var(--navy);
+      background: var(--navy); color: #FFFDF8; font-size: 14px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%;
+    }
+    .btn-check:disabled { opacity: 0.45; }
+    .btn-check:active:not(:disabled) { transform: scale(0.97); }
+    .prac-feedback { margin-top: 10px; padding: 10px 12px; border-radius: 14px; font-size: 13.5px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+    .prac-feedback.ok { background: var(--sage-bg); color: var(--sage-dark); border: 1px solid #BFD7C7; }
+    .prac-feedback.bad { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #EBD5A3; }
+    .prac-explain { margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: var(--card-soft); border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+    .prac-explain .pe-ko { font-size: 16px; font-weight: 800; margin-top: 4px; }
+    .fill-sentence { font-size: 19px; font-weight: 800; line-height: 1.55; padding: 11px 12px; border-radius: 16px; background: var(--card-soft); border: 1px solid var(--line); overflow-wrap: anywhere; }
+    .blank { display: inline-block; min-width: 62px; padding: 0 7px; margin: 0 2px; border-bottom: 3px solid var(--navy); text-align: center; color: var(--navy); }
+    .blank.filled { border-bottom-style: solid; }
+    .fill-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .fill-chip {
+      min-height: 50px; padding: 9px 15px; border-radius: 15px; border: 1.5px solid var(--line);
+      background: var(--card); font-size: 16.5px; font-weight: 800; line-height: 1.2;
+    }
+    .fill-chip.selected { background: var(--navy); border-color: var(--navy); color: #FFFDF8; }
+    .fill-chip.correct { background: var(--sage); border-color: var(--sage); color: #FFFDF8; }
+    .fill-chip.wrong { background: var(--terra); border-color: var(--terra); color: #FFFDF8; }
+    .fill-chip:disabled { opacity: 0.75; }
+
+    /* Dialogue / listening & speaking */
+    .dlg-panel { padding: 15px 13px 14px; }
+    .dlg-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+    .dlg-guide { margin: 5px 0 11px; font-size: 13px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; }
+    .dlg-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dlg-controls .btn-ghost { min-height: 52px; font-size: 14px; padding: 8px 8px; }
+    .speed-row, .role-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .speed-lbl { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); margin-right: 1px; }
+    .speed-chip {
+      min-height: 44px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: var(--card); font-size: 12.5px; font-weight: 800; color: var(--navy); white-space: nowrap;
+    }
+    .speed-chip.active { background: var(--navy); border-color: var(--navy); color: #FFFDF8; }
+    .speed-chip:active { transform: scale(0.96); }
+    .dlg-status { margin-top: 10px; min-height: 22px; font-size: 13.5px; font-weight: 800; color: var(--navy); line-height: 1.45; overflow-wrap: anywhere; }
+    .countdown-wrap { margin-top: 8px; }
+    .countdown-bar { height: 10px; border-radius: 999px; background: #EDE6D6; overflow: hidden; }
+    .countdown-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--amber); transition: width 0.1s linear; }
+    .countdown-text { margin-top: 5px; font-size: 15px; font-weight: 800; color: var(--amber-dark); }
+    #dlgViBtn { margin-top: 10px; min-height: 48px; font-size: 14px; }
+
+    .dlg-lines { display: flex; flex-direction: column; gap: 10px; }
+    .dlg-line {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+      padding: 12px 12px 11px; box-shadow: var(--shadow-soft);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .dlg-line.active { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(37, 64, 97, 0.12); }
+    .dlg-line.masked { border-color: #E3C98C; background: var(--amber-bg); }
+    .dlg-line-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+    .dlg-who { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .dlg-role-tag {
+      display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px;
+      background: var(--navy-soft); color: var(--navy); font-size: 11.5px; font-weight: 800;
+    }
+    .dlg-role-tag.role-B { background: var(--terra-bg); color: var(--terra-dark); }
+    .dlg-ko { font-size: 19px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .dlg-vi { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.45; margin-top: 3px; overflow-wrap: anywhere; }
+    .dlg-mask { font-size: 16px; font-weight: 800; color: var(--amber-dark); line-height: 1.45; padding: 4px 0; }
+    .dlg-mask small { display: block; font-size: 12px; font-weight: 700; color: #8A5F12; margin-top: 2px; }
+    .dlg-line-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .dlg-line-btns .btn-mini { flex: 1 1 auto; min-width: 68px; }
+    .read-count { font-size: 13px; font-weight: 800; color: var(--ink-muted); text-align: center; margin-top: 2px; }
+
+    .rec-panel { padding: 15px 13px 14px; }
+    .rec-title { font-size: 17px; font-weight: 800; line-height: 1.35; }
+    .rec-note { margin: 5px 0 11px; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; }
+    .rec-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rec-controls .btn-ghost { min-height: 52px; font-size: 14px; padding: 8px 8px; }
+    .rec-status { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--card-soft); border: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
+    .rec-status.recording { background: var(--terra-bg); border-color: #EFC7BB; color: var(--terra-dark); }
+    .rec-status.error { background: var(--amber-bg); border-color: #EBD5A3; color: var(--amber-dark); }
+
+    /* Quiz card */
     .quiz-card {
       background: var(--card); border: 1px solid var(--line); border-radius: 24px;
       padding: 16px 14px 16px; box-shadow: var(--shadow);
     }
     .quiz-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .chip {
-      display: inline-flex; align-items: center; min-height: 28px; padding: 3px 11px; border-radius: 999px;
-      font-size: 12px; font-weight: 800; white-space: nowrap;
-    }
-    .chip-unit { background: var(--navy-soft); color: var(--navy); }
     .level-stars { font-size: 14px; font-weight: 800; color: var(--amber); letter-spacing: 1px; }
     .q-counter { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
     .bar { height: 8px; border-radius: 999px; background: #EDE6D6; overflow: hidden; margin-bottom: 14px; }
     .bar > span { display: block; height: 100%; border-radius: 999px; background: var(--sage); transition: width 0.25s ease; }
-    .q-prompt {
-      margin: 0 0 14px; font-size: 19px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em;
-      overflow-wrap: anywhere; word-break: normal;
-    }
+    .q-prompt { margin: 0 0 14px; font-size: 19px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .listen-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 13px; }
+    .listen-hint { font-size: 13px; font-weight: 700; color: var(--ink-muted); margin: -4px 0 12px; line-height: 1.45; }
     .choices { display: flex; flex-direction: column; gap: 10px; }
     .choice-btn {
       width: 100%; min-height: 58px; padding: 11px 12px; border-radius: 18px;
@@ -227,12 +463,10 @@
       animation: rise 0.22s ease both;
     }
     @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .verdict {
-      display: block; font-size: 14.5px; font-weight: 800; padding: 8px 12px; border-radius: 14px; margin-bottom: 12px; line-height: 1.4;
-    }
+    .verdict { display: block; font-size: 14.5px; font-weight: 800; padding: 8px 12px; border-radius: 14px; margin-bottom: 12px; line-height: 1.4; }
     .verdict.ok { background: var(--sage-bg); color: var(--sage-dark); }
     .verdict.bad { background: var(--amber-bg); color: var(--amber-dark); }
-    .reveal-ko { font-size: 27px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: anywhere; }
+    .reveal-ko { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: anywhere; }
     .reveal-pron { margin-top: 3px; font-size: 14px; font-weight: 700; color: var(--ink-muted); overflow-wrap: anywhere; }
     .reveal-mean { margin-top: 6px; margin-bottom: 12px; font-size: 17px; font-weight: 800; color: var(--navy); overflow-wrap: anywhere; }
     .saved-note {
@@ -254,7 +488,7 @@
     }
     .btn-next:active { transform: scale(0.985); background: var(--navy-dark); }
 
-    /* ---------- Result card ---------- */
+    /* Result card */
     .result-card {
       background: var(--card); border: 1px solid var(--line); border-radius: 24px;
       padding: 20px 15px 16px; box-shadow: var(--shadow); text-align: center;
@@ -268,19 +502,15 @@
     .all-good { background: var(--sage-bg); color: var(--sage-dark); border-radius: 14px; padding: 11px 12px; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
     .missed-block { text-align: left; margin: 4px 0 14px; }
     .missed-title { font-size: 13.5px; font-weight: 800; color: var(--terra-dark); margin-bottom: 8px; line-height: 1.45; }
-    .missed-row {
-      background: var(--card-soft); border: 1px solid var(--line); border-radius: 16px; padding: 10px 10px 10px; margin-bottom: 8px;
-    }
+    .missed-row { background: var(--card-soft); border: 1px solid var(--line); border-radius: 16px; padding: 10px; margin-bottom: 8px; }
     .missed-ko { font-size: 20px; font-weight: 800; overflow-wrap: anywhere; }
     .missed-vi { font-size: 13.5px; font-weight: 700; color: var(--ink-muted); margin: 2px 0 8px; overflow-wrap: anywhere; }
     .result-actions { display: flex; flex-direction: column; gap: 8px; }
 
-    /* ---------- Hangul chart ---------- */
+    /* Hangul chart */
+    .hg-sec-intro { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.55; margin-bottom: 12px; padding: 11px 12px; border-radius: 15px; background: var(--card-soft); border: 1px solid var(--line); }
     .hg-section { margin-bottom: 22px; }
-    .hg-section-title {
-      margin: 0 2px 10px; font-size: 16.5px; font-weight: 800; color: var(--ink);
-      display: flex; align-items: center; gap: 6px; line-height: 1.35;
-    }
+    .hg-section-title { margin: 0 2px 10px; font-size: 16.5px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 6px; line-height: 1.35; }
     .hg-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
     .hg-card {
       background: var(--card); border: 1px solid var(--line); border-radius: 22px;
@@ -289,25 +519,35 @@
     }
     .hg-letter {
       width: 68px; height: 68px; border-radius: 18px; background: var(--navy-soft); color: var(--navy);
-      display: grid; place-items: center; font-size: 36px; font-weight: 800; line-height: 1;
-      font-family: "Apple SD Gothic Neo", "Noto Sans KR", var(--font);
+      display: grid; place-items: center; font-size: 34px; font-weight: 800; line-height: 1.05;
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", var(--font); text-align: center; padding: 2px;
+      overflow-wrap: anywhere;
     }
-    .hg-card.is-word .hg-letter { font-size: 25px; letter-spacing: -0.04em; background: var(--amber-bg); color: var(--amber-dark); }
-    .hg-card.is-syllable .hg-letter { background: var(--sage-bg); color: var(--sage-dark); }
+    .hg-card.is-batchim .hg-letter { font-size: 21px; background: var(--amber-bg); color: var(--amber-dark); letter-spacing: -0.03em; }
+    .hg-card.is-liaison .hg-letter { font-size: 17px; background: var(--sage-bg); color: var(--sage-dark); }
     .hg-info { min-width: 0; }
     .hg-name { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; overflow-wrap: anywhere; }
+    .hg-badge { display: inline-flex; margin: 2px 0 3px; padding: 3px 9px; border-radius: 999px; background: var(--navy-soft); color: var(--navy); font-size: 11px; font-weight: 800; }
     .hg-romaji { font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.25; overflow-wrap: anywhere; }
     .hg-pron { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-top: 2px; line-height: 1.4; overflow-wrap: anywhere; }
     .hg-pron .lbl { font-size: 12px; font-weight: 700; color: var(--ink-muted); display: block; }
+    .hg-read { font-size: 14px; font-weight: 800; color: var(--sage-dark); margin-top: 4px; overflow-wrap: anywhere; }
     .hg-tip { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.48; margin-top: 4px; overflow-wrap: anywhere; }
     .hg-ex { font-size: 13.5px; font-weight: 700; margin-top: 5px; line-height: 1.45; overflow-wrap: anywhere; }
     .hg-ex .ex-vi-inline { color: var(--ink-muted); font-weight: 600; }
-    .hg-sample { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-top: 4px; }
+    .hg-words { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .word-chip {
+      min-height: 44px; padding: 6px 11px; border-radius: 13px; border: 1.5px solid var(--line);
+      background: var(--card-soft); font-size: 13.5px; font-weight: 800; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .word-chip small { font-weight: 600; color: var(--ink-muted); font-size: 12px; }
+    .word-chip:active { transform: scale(0.96); }
+    .hg-follow { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); grid-column: 1 / -1; }
     .hg-card .audio-row { grid-column: 1 / -1; }
 
-    /* ---------- Vocab notebook ---------- */
+    /* Vocab notebook */
     .vocab-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .vocab-tools { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
     .btn-add {
       width: 100%; min-height: 52px; border-radius: 16px; border: 1.5px dashed var(--navy);
       background: var(--navy-soft); color: var(--navy); font-size: 15.5px; font-weight: 800;
@@ -329,11 +569,9 @@
     .add-form input:focus { border-color: var(--navy); outline: none; background: var(--card); }
     .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .form-actions .btn-ghost, .form-actions .btn-primary { min-height: 50px; font-size: 15px; }
-
     .filter-row {
       display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-      padding: 2px 2px 8px; margin-bottom: 6px; max-width: 100%;
-      scrollbar-width: none;
+      padding: 2px 2px 8px; margin-bottom: 6px; max-width: 100%; scrollbar-width: none;
     }
     .filter-row::-webkit-scrollbar { display: none; }
     .filter-chip {
@@ -342,12 +580,8 @@
       font-size: 13.5px; font-weight: 800; white-space: nowrap;
     }
     .filter-chip.active { background: var(--navy); border-color: var(--navy); color: #FFFDF8; box-shadow: 0 3px 9px rgba(37, 64, 97, 0.22); }
-
     .vocab-list { display: flex; flex-direction: column; gap: 12px; }
-    .vocab-card {
-      background: var(--card); border: 1.5px solid var(--line); border-radius: 22px;
-      padding: 10px; box-shadow: var(--shadow-soft);
-    }
+    .vocab-card { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 10px; box-shadow: var(--shadow-soft); }
     .vocab-card.is-review { border-color: #E3C98C; }
     .vocab-card.is-known { border-color: #BFD7C7; }
     .vc-flip {
@@ -356,8 +590,8 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     }
     .vc-flip:active { background: #F4EEE0; }
-    .vc-cat { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.01em; }
-    .vc-ko { font-size: 30px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: anywhere; margin-top: 2px; }
+    .vc-cat { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
+    .vc-ko { font-size: 29px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: anywhere; margin-top: 2px; }
     .vc-hint { font-size: 12px; font-weight: 700; color: #9A917F; margin-top: 4px; }
     .vc-badges { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 6px; }
     .badge { display: inline-flex; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
@@ -382,33 +616,16 @@
     }
     .btn-know.on { background: var(--sage-bg); border-color: var(--sage); color: var(--sage-dark); }
     .btn-know:active { transform: scale(0.985); }
+    .btn-del-word {
+      width: 100%; min-height: 46px; margin-top: 7px; border-radius: 15px; border: 1.5px solid #EFC7BB;
+      background: var(--terra-bg); color: var(--terra-dark); font-size: 13.5px; font-weight: 800;
+    }
     .empty-note {
       text-align: center; padding: 22px 14px; border-radius: 20px; border: 1px dashed var(--line-strong);
       background: var(--card-soft); font-size: 14px; font-weight: 700; color: var(--ink-muted); line-height: 1.5;
     }
 
-    /* ---------- Topics ---------- */
-    .unit-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .unit-card {
-      width: 100%; min-height: 100px; padding: 14px; border-radius: 22px;
-      border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-soft);
-      display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 12px; align-items: start;
-      text-align: left; position: relative; overflow: hidden;
-    }
-    .unit-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent, var(--navy)); }
-    .unit-card:active { transform: scale(0.988); background: var(--card-soft); }
-    .unit-icon {
-      width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px;
-      background: var(--accent-bg, var(--navy-soft)); border: 1px solid rgba(0, 0, 0, 0.04);
-    }
-    .unit-body { min-width: 0; display: block; }
-    .unit-vi { display: block; font-size: 17.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
-    .unit-ko { display: block; font-size: 13px; font-weight: 800; color: var(--accent-dark, var(--navy)); margin-top: 1px; }
-    .unit-desc { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.45; margin-top: 5px; overflow-wrap: anywhere; }
-    .unit-meta { display: block; font-size: 12px; font-weight: 800; color: var(--ink-muted); margin-top: 7px; }
-    .back-topics { margin-bottom: 12px; }
-
-    /* ---------- Toast ---------- */
+    /* Toast */
     .toast {
       position: fixed; left: 50%; bottom: calc(var(--bottom-nav-h) + 22px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(10px);
@@ -420,7 +637,7 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ---------- PIN lock ---------- */
+    /* PIN lock */
     #familyLock {
       position: fixed; inset: 0; z-index: 9999;
       display: flex; align-items: center; justify-content: center;
@@ -475,11 +692,10 @@
     }
     body.fl-locked { overflow: hidden; }
 
-    /* ---------- Tablet / lớn hơn ---------- */
+    /* Tablet and larger */
     @media (min-width: 620px) {
       .container { padding-top: 20px; }
       .hg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .quiz-card { padding: 20px 18px; }
       .q-prompt { font-size: 21px; }
     }
@@ -489,11 +705,11 @@
   </style>
 </head>
 <body class="fl-locked">
-  <!-- 🔒 Màn hình khóa PIN gia đình (dùng chung với các trang học khác trong nhà) -->
+  <!-- Family PIN lock (shared with the other family study pages) -->
   <section id="familyLock" role="dialog" aria-modal="true" aria-label="Khóa PIN gia đình">
     <div class="fl-card" id="flCard">
-      <h1 class="fl-title">🇻🇳 Tiếng Hàn cơ bản</h1>
-      <p class="fl-sub">Nhập mã PIN gia đình (4 số) để mở sổ học của Mẹ nhé</p>
+      <h1 class="fl-title">🔒 Sổ học tiếng Hàn của Mẹ</h1>
+      <p class="fl-sub">Nhập mã PIN gia đình (4 số) để mở sổ học nhé</p>
       <div class="fl-dots" id="flDots" aria-hidden="true">
         <span class="fl-dot"></span><span class="fl-dot"></span><span class="fl-dot"></span><span class="fl-dot"></span>
       </div>
@@ -508,57 +724,83 @@
         <button type="button" class="fl-key" data-key="7">7</button>
         <button type="button" class="fl-key" data-key="8">8</button>
         <button type="button" class="fl-key" data-key="9">9</button>
-        <button type="button" class="fl-key fl-blank" tabindex="-1" aria-hidden="true">·</button>
+        <button type="button" class="fl-key fl-blank" aria-hidden="true" tabindex="-1"></button>
         <button type="button" class="fl-key" data-key="0">0</button>
-        <button type="button" class="fl-key fl-fn" data-key="del" aria-label="Xóa một số">⌫</button>
+        <button type="button" class="fl-key fl-fn" data-key="del" aria-label="Xóa số vừa nhập">⌫</button>
       </div>
-      <div class="fl-foot">🔒 Sổ học riêng của gia đình mình</div>
+      <div class="fl-foot">Mã PIN dùng chung với các trang học khác trong gia đình</div>
     </div>
   </section>
 
-  <!-- Header -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="home-link" href="./index.html" aria-label="Quay lại trang chủ gia đình" title="← Trang chủ (가족 홈)">← Trang chủ</a>
+      <a class="home-link" href="./index.html">← Góc học gia đình</a>
       <div class="brand-mini">
-        <div class="brand-title">Tiếng Hàn cơ bản</div>
-        <div class="brand-sub">Sổ học tiếng Hàn của Mẹ 🇻🇳</div>
+        <div class="brand-title">Tiếng Hàn Sejong</div>
+        <div class="brand-sub">Nhập môn · 12 bài</div>
       </div>
       <button type="button" class="lock-btn" id="lockNowBtn" aria-label="Khóa sổ học" title="Khóa sổ học">🔒</button>
     </div>
   </header>
 
   <main class="container" id="app">
-    <!-- ================= TAB 1: Học hôm nay ================= -->
-    <section id="tabToday" class="tab-panel" data-panel="today">
+    <!-- TAB 1: Textbook 12 lessons -->
+    <section id="tabLessons" class="tab-panel" data-panel="lessons">
+      <div id="lessonsHome">
+        <div class="hero-card" id="lessonsHero">
+          <span class="hero-tag">📚 Giáo trình Sejong 1</span>
+          <h1 class="hero-title">Học tiếng Hàn theo giáo trình</h1>
+          <p class="hero-desc">12 bài theo mục lục sách Sejong: từ vựng, ngữ pháp, hội thoại nghe – nói theo, luyện tập và kiểm tra. Mỗi bài đi lần lượt 5 bước nhé!</p>
+          <div class="stat-row">
+            <span class="stat-pill">📘 Đã học <b id="ovDone">0</b>/60 phần</span>
+            <span class="stat-pill">📖 Đã thuộc <b id="ovVocab">0</b> từ</span>
+            <span class="stat-pill warm">🔥 Chuỗi <b id="ovStreak">0</b> ngày</span>
+          </div>
+          <div class="bar"><span id="ovBar" style="width:0%"></span></div>
+          <button type="button" class="btn-primary" id="resumeBtn" data-act="resume">▶ Tiếp tục học</button>
+        </div>
+        <h2 class="list-title">📚 12 bài học</h2>
+        <div id="lessonList" class="lesson-list"></div>
+      </div>
+      <div id="lessonDetail" hidden>
+        <button type="button" class="btn-ghost back-btn" data-act="back-lessons">← Danh sách bài học</button>
+        <div class="hero-card" id="lessonHead"></div>
+        <div class="subtabs" id="subTabs" role="tablist" aria-label="Các bước học của bài"></div>
+        <div id="subContent"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Hangul -->
+    <section id="tabHangul" class="tab-panel" data-panel="hangul" hidden>
+      <div class="section-head">
+        <h2>🔤 Bảng chữ cái Hangul</h2>
+        <p id="hangulIntro"></p>
+      </div>
+      <div class="filter-row" id="hangulChips" role="tablist" aria-label="Phần học Hangul"></div>
+      <div id="hangulSections"></div>
+    </section>
+
+    <!-- TAB 3: Today's review -->
+    <section id="tabToday" class="tab-panel" data-panel="today" hidden>
       <div id="todayHero" class="hero-card">
-        <div class="hero-tag">🇻🇳 Tiếng Hàn cơ bản · Hoàn toàn từ đầu</div>
-        <h1 class="hero-title">Hôm nay học 15 câu nhé!</h1>
-        <p class="hero-desc">Mỗi ngày 15 câu ngắn, dễ trước – hơi khó sau. Học xong sẽ được lưu lại, hôm sau học tiếp nhé!</p>
+        <span class="hero-tag">🎯 Ôn tập hôm nay</span>
+        <h1 class="hero-title">15 câu ôn tập mỗi ngày</h1>
+        <p class="hero-desc">Mỗi ngày 15 câu, chia theo độ khó tăng dần: 5 câu dễ · 5 câu vừa · 5 câu khó. Hôm nay làm dở dang thì mai mở lại vẫn giữ nguyên chỗ cũ nhé!</p>
         <div class="stat-row">
-          <span class="stat-pill">🔥 Chuỗi: <b id="statStreak">0</b> ngày</span>
-          <span class="stat-pill">📚 Đã gặp: <b id="statSeen">0</b>/180</span>
-          <span class="stat-pill">✓ Đã thuộc: <b id="statKnown">0</b></span>
+          <span class="stat-pill">📚 Đã gặp <b id="statSeen">0</b>/300</span>
+          <span class="stat-pill">✓ Đã thuộc <b id="statKnown">0</b></span>
+          <span class="stat-pill warm">🔥 Chuỗi <b id="statStreak">0</b> ngày</span>
         </div>
         <button type="button" class="btn-primary" id="startDailyBtn" data-act="start-daily">▶ Bắt đầu học hôm nay (15 câu)</button>
       </div>
       <div id="todayQuizArea" hidden></div>
     </section>
 
-    <!-- ================= TAB 2: 한글 ================= -->
-    <section id="tabHangul" class="tab-panel" data-panel="hangul" hidden>
-      <div class="section-head">
-        <h2>🔤 Bảng chữ cái Hangul</h2>
-        <p id="hangulIntro">Bấm vào bất kỳ chữ nào để nghe nhé!</p>
-      </div>
-      <div id="hangulSections"></div>
-    </section>
-
-    <!-- ================= TAB 3: Sổ từ vựng ================= -->
+    <!-- TAB 4: Vocabulary notebook -->
     <section id="tabVocab" class="tab-panel" data-panel="vocab" hidden>
       <div class="section-head">
         <h2>📒 Sổ từ vựng</h2>
-        <p>Chạm vào thẻ để lật xem nghĩa. Bấm 🔊 Nghe để nghe bình thường, 🐢 Nghe chậm để nghe thật chậm nhé!</p>
+        <p>Từ vựng của cả 12 bài đã có sẵn trong sổ. Chạm thẻ để xem nghĩa, nghe 🔊 rồi đọc to theo nhé!</p>
       </div>
       <div class="vocab-summary">
         <span class="stat-pill">✓ Đã thuộc <b id="vocabKnownCount">0</b>/<b id="vocabTotalCount">0</b></span>
@@ -568,66 +810,50 @@
         <button type="button" class="btn-add" id="addWordToggle" data-act="toggle-add" aria-expanded="false" aria-controls="addWordForm">＋ Thêm từ mới</button>
       </div>
       <form id="addWordForm" class="add-form" hidden autocomplete="off" novalidate>
-        <div class="form-title">✍️ Thêm từ mới vào sổ</div>
+        <div class="form-title">✍️ Từ của tôi</div>
         <label>Tiếng Hàn <span class="req">*</span>
-          <input id="newKo" name="ko" type="text" lang="ko" placeholder="Ví dụ: 안녕하세요" autocapitalize="off" />
+          <input id="newKo" name="ko" type="text" placeholder="Ví dụ: từ tiếng Hàn cần học" autocapitalize="off" />
         </label>
         <label>Nghĩa tiếng Việt <span class="req">*</span>
-          <input id="newVi" name="vi" type="text" placeholder="Ví dụ: Xin chào" />
+          <input id="newVi" name="vi" type="text" placeholder="Ví dụ: nghĩa tiếng Việt" />
         </label>
-        <label>Cách đọc gần đúng (không bắt buộc)
-          <input id="newPron" name="pron" type="text" placeholder="Ví dụ: an-nyơng-ha-sê-yô" />
+        <label>Cách đọc gần đúng
+          <input id="newPron" name="pron" type="text" placeholder="Ví dụ: cách đọc gần đúng" />
         </label>
-        <label>Câu ví dụ tiếng Hàn (không bắt buộc)
-          <input id="newExKo" name="exKo" type="text" lang="ko" placeholder="Ví dụ: 안녕하세요, 만나서 반가워요." />
+        <label>Câu ví dụ (tiếng Hàn)
+          <input id="newExKo" name="exKo" type="text" placeholder="Ví dụ: câu ví dụ tiếng Hàn" />
         </label>
-        <label>Câu ví dụ tiếng Việt (không bắt buộc)
-          <input id="newExVi" name="exVi" type="text" placeholder="Ví dụ: Xin chào, rất vui được gặp bạn." />
+        <label>Nghĩa câu ví dụ (tiếng Việt)
+          <input id="newExVi" name="exVi" type="text" placeholder="Ví dụ: nghĩa của câu ví dụ" />
         </label>
         <div class="form-actions">
+          <button type="button" class="btn-ghost" id="addWordCancel">Hủy</button>
           <button type="submit" class="btn-primary" id="addWordSubmit">💾 Lưu từ mới</button>
-          <button type="button" class="btn-ghost" data-act="toggle-add">Hủy</button>
         </div>
       </form>
       <div class="filter-row" id="vocabFilters" role="group" aria-label="Lọc từ vựng">
         <button type="button" class="filter-chip active" data-act="filter" data-filter="all">Tất cả</button>
-        <button type="button" class="filter-chip" data-act="filter" data-filter="unlearned">Chưa thuộc</button>
-        <button type="button" class="filter-chip" data-act="filter" data-filter="learned">Đã thuộc</button>
-        <button type="button" class="filter-chip" data-act="filter" data-filter="hard">Hay sai</button>
+        <button type="button" class="filter-chip" data-act="filter" data-filter="review">Cần ôn lại</button>
+        <button type="button" class="filter-chip" data-act="filter" data-filter="known">Đã thuộc</button>
+        <button type="button" class="filter-chip" data-act="filter" data-filter="custom">Tự thêm</button>
       </div>
       <div id="vocabList" class="vocab-list"></div>
       <div id="vocabEmpty" class="empty-note" hidden></div>
     </section>
-
-    <!-- ================= TAB 4: Theo chủ đề ================= -->
-    <section id="tabTopics" class="tab-panel" data-panel="topics" hidden>
-      <div id="topicsList">
-        <div class="section-head">
-          <h2>📚 Luyện theo chủ đề</h2>
-          <p>Chọn một chủ đề để luyện 30 câu. Câu dễ trước, hơi khó sau nhé!</p>
-        </div>
-        <div id="unitGrid" class="unit-grid"></div>
-      </div>
-      <div id="unitDrill" hidden>
-        <button type="button" class="btn-ghost back-topics" data-act="back-topics">← Chọn chủ đề khác</button>
-        <div id="unitQuizArea"></div>
-      </div>
-    </section>
   </main>
 
-  <!-- Bottom navigation: một tay, dễ bấm bằng ngón cái -->
   <nav class="bottom-nav" id="bottomNav" aria-label="Điều hướng chính">
-    <button type="button" class="nav-btn active" data-act="tab" data-tab="today" role="tab" aria-selected="true">
-      <span class="nav-ico" aria-hidden="true">🎯</span><span>Học hôm nay</span>
+    <button type="button" class="nav-btn active" data-act="tab" data-tab="lessons" aria-selected="true">
+      <span class="nav-ico" aria-hidden="true">📚</span> <span>Giáo trình</span>
     </button>
-    <button type="button" class="nav-btn" data-act="tab" data-tab="hangul" role="tab" aria-selected="false">
-      <span class="nav-ico" aria-hidden="true">🔤</span><span>한글</span>
+    <button type="button" class="nav-btn" data-act="tab" data-tab="hangul" aria-selected="false">
+      <span class="nav-ico" aria-hidden="true">🔤</span> <span>Hangul</span>
     </button>
-    <button type="button" class="nav-btn" data-act="tab" data-tab="vocab" role="tab" aria-selected="false">
-      <span class="nav-ico" aria-hidden="true">📒</span><span>Sổ từ vựng</span>
+    <button type="button" class="nav-btn" data-act="tab" data-tab="today" aria-selected="false">
+      <span class="nav-ico" aria-hidden="true">🎯</span> <span>Hôm nay</span>
     </button>
-    <button type="button" class="nav-btn" data-act="tab" data-tab="topics" role="tab" aria-selected="false">
-      <span class="nav-ico" aria-hidden="true">📚</span><span>Theo chủ đề</span>
+    <button type="button" class="nav-btn" data-act="tab" data-tab="vocab" aria-selected="false">
+      <span class="nav-ico" aria-hidden="true">📒</span> <span>Sổ từ</span>
     </button>
   </nav>
 
@@ -639,34 +865,41 @@
     "use strict";
 
     /* =====================================================================
-       0. Dữ liệu
+       0. Du lieu (nap tu korean-vn-bank.js)
     ===================================================================== */
-    var BANK = Array.isArray(window.KOREAN_VN_BANK) ? window.KOREAN_VN_BANK : [];
+    var LESSONS = Array.isArray(window.KOREAN_VN_LESSONS) ? window.KOREAN_VN_LESSONS : [];
+    var QUIZ = Array.isArray(window.KOREAN_VN_QUIZ) ? window.KOREAN_VN_QUIZ : [];
     var VOCAB = Array.isArray(window.KOREAN_VN_VOCAB) ? window.KOREAN_VN_VOCAB : [];
-    var UNITS = Array.isArray(window.KOREAN_VN_UNITS) ? window.KOREAN_VN_UNITS : [];
-    var GUIDE = window.HANGUL_GUIDE || { consonants: [], vowels: [], syllables: [], words: [], introVi: "" };
+    var LEGACY = Array.isArray(window.KOREAN_VN_BANK) ? window.KOREAN_VN_BANK : [];
+    var GUIDE = window.HANGUL_GUIDE || { sections: [], introVi: "" };
 
-    var BANK_BY_ID = {};
-    BANK.forEach(function (b) { BANK_BY_ID[b.id] = b; });
+    var LESSON_BY_ID = {};
+    LESSONS.forEach(function (l) { LESSON_BY_ID[l.id] = l; });
 
-    var UNIT_COLORS = {
-      hangul: { accent: "#254061", accentDark: "#254061", bg: "#E6ECF3" },
-      greetings: { accent: "#C25539", accentDark: "#9E3F27", bg: "#FBECE7" },
-      numbers: { accent: "#D99A26", accentDark: "#8A5F12", bg: "#FBF2DE" },
-      family_home: { accent: "#3F7D58", accentDark: "#2F6344", bg: "#E8F2EB" },
-      food_shop: { accent: "#254061", accentDark: "#254061", bg: "#E6ECF3" },
-      health_school: { accent: "#C25539", accentDark: "#9E3F27", bg: "#FBECE7" }
-    };
+    var POOL = QUIZ.concat(LEGACY);
+    var POOL_BY_ID = {};
+    POOL.forEach(function (q) { POOL_BY_ID[q.id] = q; });
+
+    var SUBS = [
+      { key: "vocab", icon: "①", labelVi: "Từ vựng" },
+      { key: "grammar", icon: "②", labelVi: "Ngữ pháp" },
+      { key: "dialogue", icon: "③", labelVi: "Hội thoại" },
+      { key: "practice", icon: "④", labelVi: "Luyện tập" },
+      { key: "quiz", icon: "⑤", labelVi: "Kiểm tra" }
+    ];
+
+    var MSG_REC_DENIED = "Cho phép micro để ghi âm hoặc tự đọc theo loa nhé!";
+    var MSG_REC_UNSUPPORTED = "Máy chưa hỗ trợ ghi âm. Cho phép micro để ghi âm hoặc tự đọc theo loa nhé!";
 
     /* =====================================================================
-       1. Khóa lưu trữ (localStorage) — KHÔNG dùng chung khóa với lớp 4
+       1. Khoa luu tru (localStorage)
     ===================================================================== */
-    var KEY_UNLOCK = "najeong_family_unlocked_v1"; // dùng chung cả nhà
-    var KEY_PROGRESS = "najeong_vnko_progress_v1";
+    var KEY_UNLOCK = "najeong_family_unlocked_v1";
+    var KEY_PROGRESS = "mom_kr_vn_progress_v2";
     var KEY_VOCAB_STATE = "najeong_vnko_vocab_state_v1";
     var KEY_CUSTOM = "najeong_vnko_custom_vocab_v1";
     var KEY_MISSED = "najeong_vnko_missed_v1";
-    var KEY_DAILY = "najeong_vnko_daily_v1";
+    var KEY_DAILY = "mom_kr_vn_daily_v2";
 
     function loadJSON(key, fallback) {
       try {
@@ -682,7 +915,9 @@
     function loadProgress() {
       var p = loadJSON(KEY_PROGRESS, {});
       if (!p.items || typeof p.items !== "object") p.items = {};
+      if (!p.lessons || typeof p.lessons !== "object") p.lessons = {};
       if (typeof p.streak !== "number") p.streak = 0;
+      if (!p.last || typeof p.last !== "object") p.last = null;
       return p;
     }
     function saveProgress(p) { saveJSON(KEY_PROGRESS, p); }
@@ -695,8 +930,47 @@
     function loadDaily() { var d = loadJSON(KEY_DAILY, null); return (d && typeof d === "object" && Array.isArray(d.ids)) ? d : null; }
     function saveDaily(d) { saveJSON(KEY_DAILY, d); }
 
+    function ensureLessonProg(p, lid) {
+      var lp = p.lessons[lid];
+      if (!lp || typeof lp !== "object") lp = p.lessons[lid] = {};
+      if (!lp.done || typeof lp.done !== "object") lp.done = {};
+      if (!lp.read || typeof lp.read !== "object") lp.read = {};
+      if (typeof lp.best !== "number") lp.best = 0;
+      p.lessons[lid] = lp;
+      return lp;
+    }
+    function isSubDone(lid, sub) {
+      var p = loadProgress();
+      return !!(p.lessons[lid] && p.lessons[lid].done && p.lessons[lid].done[sub]);
+    }
+    function lessonDoneCount(lid) {
+      var p = loadProgress();
+      var lp = p.lessons[lid];
+      if (!lp || !lp.done) return 0;
+      var n = 0;
+      for (var i = 0; i < SUBS.length; i++) if (lp.done[SUBS[i].key]) n++;
+      return n;
+    }
+    function markSubDone(lid, sub) {
+      var p = loadProgress();
+      var lp = ensureLessonProg(p, lid);
+      lp.done[sub] = true;
+      lp.lastAt = Date.now();
+      saveProgress(p);
+    }
+    function setLast(lid, sub) {
+      var p = loadProgress();
+      p.last = { lesson: lid, sub: sub, at: Date.now() };
+      saveProgress(p);
+    }
+    function lessonRead(lid) {
+      var p = loadProgress();
+      var lp = p.lessons[lid];
+      return (lp && lp.read) ? lp.read : {};
+    }
+
     /* =====================================================================
-       2. Tiện ích
+       2. Tien ich
     ===================================================================== */
     function $(id) { return document.getElementById(id); }
     function esc(s) {
@@ -707,14 +981,8 @@
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
     function dateKeyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
     function todayKey() { return dateKeyOf(new Date()); }
-    function dateKeyOffset(deltaDays) {
-      var d = new Date();
-      d.setDate(d.getDate() + deltaDays);
-      return dateKeyOf(d);
-    }
-    function normKo(s) {
-      return String(s == null ? "" : s).replace(/\s+/g, " ").replace(/[\s.?!,~]+$/g, "").trim();
-    }
+    function dateKeyOffset(deltaDays) { var d = new Date(); d.setDate(d.getDate() + deltaDays); return dateKeyOf(d); }
+    function normKo(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").replace(/[\s.?!,~]+$/g, "").trim(); }
     function hashStr(s) {
       var h = 2166136261 >>> 0;
       for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
@@ -736,7 +1004,9 @@
       }
       return a;
     }
-    function pickOne(arr, rnd) { return arr[Math.floor(rnd() * arr.length)]; }
+    function scrollTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+    function fastFactor() { var f = Number(window.__VNKO_FAST_TIMERS) || 1; return f > 0 ? f : 1; }
+    function tf(ms) { return Math.max(1, Math.round(ms / fastFactor())); }
 
     var toastTimer = null;
     function showToast(msg, ms) {
@@ -749,23 +1019,23 @@
     }
 
     /* =====================================================================
-       3. 🔊 TTS tiếng Hàn — ưu tiên giọng Jian / 지안
-          rate 0.92 (bình thường) · rate 0.62 (chậm) · pitch 1.03
+       3. Doc tieng Han (TTS) — uu tien giong Jian
+          toc do 0.92x (chuan) · 0.62x (cham) · pitch 1.03
     ===================================================================== */
     var koVoices = [];
     var lastSpeech = null;
 
     function koreanVoiceRank(v) {
       var name = String(v.name || "") + " " + String(v.voiceURI || "");
-      var isJian = /jian|지안/i.test(name);
-      var isPremium = /premium|프리미엄/i.test(name);
-      var isEnhanced = /enhanced|향상|natural|siri/i.test(name);
+      var isJian = /jian|\uc9c0\uc548/i.test(name);
+      var isPremium = /premium|\ud504\ub9ac\ubbf8\uc5c4/i.test(name);
+      var isEnhanced = /enhanced|\ud5a5\uc0c1|natural|siri/i.test(name);
       if (isJian && isPremium) return 0;
       if (isJian && isEnhanced) return 1;
       if (isJian) return 2;
       if (isPremium) return 3;
       if (isEnhanced) return 4;
-      if (/yuna|sora|mina|유나|소라|미나/i.test(name)) return 5;
+      if (/yuna|sora|mina|\uc720\ub098|\uc18c\ub77c|\ubbf8\ub098/i.test(name)) return 5;
       var lang = String(v.lang || "").toLowerCase();
       if (lang === "ko-kr") return 6;
       return 7;
@@ -799,34 +1069,36 @@
       setTimeout(refreshVoices, 1300);
     }
 
-    function speakKorean(text, slow) {
+    function speakKorean(text, slow, opts) {
       text = String(text == null ? "" : text).trim();
       if (!text) return false;
-      var rate = slow ? 0.62 : 0.92;
+      opts = opts || {};
+      var rate = typeof opts.rate === "number" ? opts.rate : (slow ? 0.62 : 0.92);
+      var pitch = typeof opts.pitch === "number" ? opts.pitch : 1.03;
       var UtterCtor = window.SpeechSynthesisUtterance || (typeof SpeechSynthesisUtterance !== "undefined" ? SpeechSynthesisUtterance : null);
       if (!("speechSynthesis" in window) || !UtterCtor || typeof window.speechSynthesis.speak !== "function") {
-        showToast("Máy này chưa có giọng đọc tiếng Hàn. Mẹ hãy mở bằng Safari trên iPhone hoặc cài thêm giọng '지안 (Jian)' nhé!");
+        showToast("Máy này chưa có giọng đọc tiếng Hàn. Mẹ hãy mở bằng Safari trên iPhone hoặc cài thêm giọng tiếng Hàn nhé!");
         return false;
       }
       refreshVoices();
       if (koVoices.length === 0) {
-        showToast("Máy chưa cài giọng đọc tiếng Hàn. Vào Cài đặt → Trợ năng → Nội dung đọc & Đánh vần → Tiếng nói → Tiếng Hàn → chọn '지안 (Jian)' nhé!", 4200);
+        showToast("Máy chưa cài giọng đọc tiếng Hàn. Vào Cài đặt → Trợ năng → Nội dung đọc & Đánh vần → Tiếng nói → Tiếng Hàn → chọn giọng “\uc9c0\uc548 (Jian)” nhé!", 4200);
       }
       try { window.speechSynthesis.cancel(); } catch (e) {}
       var u = new UtterCtor(text);
       u.lang = "ko-KR";
       u.rate = rate;
-      u.pitch = 1.03;
+      u.pitch = pitch;
       var v = bestKoreanVoice();
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
-      lastSpeech = { text: text, rate: rate, pitch: 1.03, lang: u.lang, voice: v ? String(v.name || "") : null, slow: !!slow };
+      lastSpeech = { text: text, rate: rate, pitch: pitch, lang: u.lang, voice: v ? String(v.name || "") : null, slow: !!slow };
       try { window.__vnkoLastSpeech = lastSpeech; } catch (e) {}
       try { window.speechSynthesis.speak(u); } catch (e) { return false; }
       return true;
     }
 
     /* =====================================================================
-       4. Khóa PIN gia đình — chỉ lưu SHA-256 (không có số thật trong file)
+       4. Khoa PIN gia dinh — chi luu SHA-256 (khong co so that trong file)
     ===================================================================== */
     var PIN_HASH = "a5c3dd48facf21ed5f916d0ae979091fead570e6aea6c1d8038d1f68b26fa51f";
 
@@ -986,63 +1258,29 @@
     if (isUnlocked()) hideLock(); else showLock();
 
     /* =====================================================================
-       5. Trạng thái học tập
+       5. Trang thai ung dung
     ===================================================================== */
-    var activeTab = "today";
-    var daily = null;          // khung học 15 câu hôm nay (lưu localStorage)
-    var unitSession = null;    // buổi luyện theo chủ đề (trong bộ nhớ)
+    var activeTab = "lessons";
+    var currentLessonId = null;
+    var currentSub = "vocab";
+    var hangulKey = "vowels";
     var vocabFilter = "all";
-    var flipped = {};          // thẻ đang lật (theo phiên)
+    var flipped = {};
+    var practiceStates = {};
+    var quizState = null;
+    var daily = null;
 
-    function buildDailyIds(dateKey) {
-      var rnd = mulberry32(hashStr("vnko-daily:" + dateKey));
-      var l1 = [], l2 = [], l3 = [];
-      var unitKeys = [];
-      for (var i = 0; i < UNITS.length; i++) {
-        var key = UNITS[i].key;
-        unitKeys.push(key);
-        var pool = BANK.filter(function (b) { return b.unit === key; });
-        var u1 = pool.filter(function (b) { return b.level === 1; });
-        var u2 = pool.filter(function (b) { return b.level === 2; });
-        if (u1.length) l1.push(pickOne(u1, rnd));
-        if (u2.length) l2.push(pickOne(u2, rnd));
-      }
-      var chosenUnits = shuffleWith(unitKeys, rnd).slice(0, 3);
-      for (var j = 0; j < chosenUnits.length; j++) {
-        var u3 = BANK.filter(function (b) { return b.unit === chosenUnits[j] && b.level === 3; });
-        if (u3.length) l3.push(pickOne(u3, rnd));
-      }
-      var ordered = shuffleWith(l1, rnd).concat(shuffleWith(l2, rnd), shuffleWith(l3, rnd));
-      var ids = [];
-      for (var k = 0; k < ordered.length; k++) if (ids.indexOf(ordered[k].id) === -1) ids.push(ordered[k].id);
-      return ids.slice(0, 15);
-    }
+    var dlg = {
+      lessonId: null, mode: null, idx: 0, playing: false, paused: false,
+      speed: 0.92, role: null, viHidden: false, revealed: {},
+      countdownLeft: 0, countdownActive: false, statusText: "",
+      timer: null, tick: null, x3Left: 0
+    };
+    var rec = { state: "idle", error: "", url: "", recorder: null, stream: null, chunks: [], audio: null };
 
-    function ensureDaily() {
-      var tk = todayKey();
-      var d = loadDaily();
-      if (!d || d.date !== tk || d.ids.length !== 15) {
-        d = {
-          date: tk, ids: buildDailyIds(tk), idx: 0, correct: 0, wrong: 0,
-          wrongIds: [], chosen: null, started: false, done: false
-        };
-        saveDaily(d);
-      }
-      if (typeof d.chosen === "undefined") d.chosen = null;
-      if (typeof d.started !== "boolean") d.started = (d.idx > 0 || d.done);
-      return d;
-    }
-
-    function completeDaily() {
-      var p = loadProgress();
-      if (p.lastDoneDate !== daily.date) {
-        p.streak = (p.lastDoneDate === dateKeyOffset(-1)) ? (p.streak || 0) + 1 : 1;
-        p.lastDoneDate = daily.date;
-        p.daysDone = (p.daysDone || 0) + 1;
-        saveProgress(p);
-      }
-    }
-
+    /* =====================================================================
+       6. Diem so / tien do
+    ===================================================================== */
     function recordAnswer(item, ok) {
       var p = loadProgress();
       var st = p.items[item.id] || { a: 0, c: 0, w: 0 };
@@ -1053,7 +1291,6 @@
       saveProgress(p);
     }
 
-    /* Lưu từ bị sai vào Sổ từ vựng, đánh dấu "Cần ôn lại" */
     function addMissedWord(item) {
       var key = normKo(item.korean);
       var target = null, i;
@@ -1120,45 +1357,944 @@
     }
 
     /* =====================================================================
-       6. Vẽ thẻ câu hỏi (dùng chung cho Học hôm nay & Theo chủ đề)
+       7. Danh sach bai hoc
     ===================================================================== */
-    function revealHtml(item, chosenIdx, scope, isLast, savedNote) {
-      var ok = chosenIdx === item.answer;
-      var verdict = ok ? "🎉 Đúng rồi! Giỏi quá!" : "💛 Chưa đúng, mình nhớ lại nhé!";
-      var html = '<div class="reveal" id="revealBox-' + esc(scope) + '" data-scope="' + esc(scope) + '">' +
-        '<div class="verdict ' + (ok ? "ok" : "bad") + '" id="revealVerdict-' + esc(scope) + '">' + verdict + "</div>" +
-        '<div class="reveal-ko" lang="ko">' + esc(item.korean) + "</div>" +
-        '<div class="reveal-pron">' + esc(item.romaji) + " · cách đọc: " + esc(item.viPron) + "</div>" +
-        '<div class="reveal-mean">👉 ' + esc(item.meaningVi) + "</div>" +
-        '<div class="audio-row">' +
-          '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(item.korean) + '">🔊 Nghe</button>' +
-          '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(item.korean) + '">🐢 Nghe chậm</button>' +
+    function renderLessonsHome() {
+      var p = loadProgress();
+      var totalDone = 0, knownWordCount = countKnown();
+      for (var i = 0; i < LESSONS.length; i++) totalDone += lessonDoneCount(LESSONS[i].id);
+      if ($("ovDone")) $("ovDone").textContent = String(totalDone);
+      if ($("ovVocab")) $("ovVocab").textContent = String(knownWordCount);
+      if ($("ovStreak")) $("ovStreak").textContent = String(p.streak || 0);
+      if ($("ovBar")) $("ovBar").style.width = Math.round((totalDone / (LESSONS.length * SUBS.length || 1)) * 100) + "%";
+
+      var resumeBtn = $("resumeBtn");
+      if (resumeBtn) {
+        var last = p.last;
+        if (last && LESSON_BY_ID[last.lesson]) {
+          resumeBtn.textContent = "▶ Tiếp tục học · Bài " + pad2(LESSON_BY_ID[last.lesson].no);
+        } else {
+          resumeBtn.textContent = "▶ Bắt đầu học Bài 01";
+        }
+      }
+
+      var list = $("lessonList");
+      if (!list) return;
+      var html = "";
+      for (var j = 0; j < LESSONS.length; j++) {
+        var L = LESSONS[j];
+        var done = lessonDoneCount(L.id);
+        var lp = p.lessons[L.id] || {};
+        var pct = Math.round((done / SUBS.length) * 100);
+        var bestTxt = lp.best > 0 ? ("Điểm kiểm tra: " + lp.best + "/" + L.quiz.length) : "Chưa làm bài kiểm tra";
+        var tags = (L.grammarTags || []).map(function (t) { return esc(t); }).join(" · ");
+        html += '<button type="button" class="lesson-card' + (done === SUBS.length ? " is-open" : "") + '" data-act="open-lesson" data-lesson="' + esc(L.id) + '">' +
+          '<span class="lesson-icon" aria-hidden="true">' + esc(L.icon) + "</span>" +
+          '<span class="lesson-body">' +
+            '<span class="lesson-top"><span class="lesson-no">Bài ' + pad2(L.no) + '</span><span class="lesson-done">' + done + "/5 phần</span></span>" +
+            '<span class="lesson-vi">' + esc(L.titleVi) + "</span>" +
+            '<span class="lesson-ko" lang="ko">' + esc(L.titleKo) + "</span>" +
+            '<span class="lesson-sub">' + esc(L.subtitleVi) + "</span>" +
+            '<span class="lesson-tags">Ngữ pháp: <span lang="ko">' + tags + "</span></span>" +
+            '<span class="lesson-progress"><span style="width:' + pct + '%"></span></span>' +
+            '<span class="lesson-meta">Đã học ' + done + "/5 phần · " + esc(bestTxt) + "</span>" +
+          "</span>" +
+        "</button>";
+      }
+      list.innerHTML = html;
+    }
+
+    function openLesson(lid, sub) {
+      if (!LESSON_BY_ID[lid]) return;
+      cleanupDialogue();
+      currentLessonId = lid;
+      currentSub = sub && findSub(sub) ? sub : "vocab";
+      if (activeTab !== "lessons") switchTab("lessons", true);
+      $("lessonsHome").hidden = true;
+      $("lessonDetail").hidden = false;
+      renderLessonDetail();
+      setLast(lid, currentSub);
+      scrollTop();
+    }
+
+    function findSub(key) {
+      for (var i = 0; i < SUBS.length; i++) if (SUBS[i].key === key) return SUBS[i];
+      return null;
+    }
+
+    function backToLessons() {
+      cleanupDialogue();
+      currentLessonId = null;
+      $("lessonDetail").hidden = true;
+      $("lessonsHome").hidden = false;
+      renderLessonsHome();
+      scrollTop();
+    }
+
+    function lessonHeadHtml(L) {
+      var p = loadProgress();
+      var lp = ensureLessonProg(p, L.id);
+      var steps = "";
+      for (var i = 0; i < SUBS.length; i++) {
+        var on = !!lp.done[SUBS[i].key];
+        steps += '<span class="step-chip' + (on ? " on" : "") + '">' + (on ? "✓" : "○") + " " + esc(SUBS[i].icon + " " + SUBS[i].labelVi) + "</span>";
+      }
+      var read = lp.read || {};
+      var readCount = 0;
+      for (var k in read) if (read[k]) readCount++;
+      var totalLines = L.dialogue.lines.length;
+      var grammar = (L.grammarTags || []).map(function (t) { return esc(t); }).join(" · ");
+      return '<div class="lh-top">' +
+          '<span class="lh-icon" aria-hidden="true">' + esc(L.icon) + "</span>" +
+          '<div><div class="lh-no">Bài ' + pad2(L.no) + ' · Ngữ pháp: <span lang="ko">' + grammar + "</span></div>" +
+            '<div class="lh-vi">' + esc(L.titleVi) + '</div><div class="lh-ko" lang="ko">' + esc(L.titleKo) + "</div></div>" +
         "</div>" +
-        (savedNote ? '<div class="saved-note" id="savedNote-' + esc(scope) + '">📒 Từ này đã được lưu vào Sổ từ vựng → Cần ôn lại để em ôn thêm nhé!</div>' : "") +
-        '<div class="tip-box">💡 ' + esc(item.tipVi) + "</div>" +
-        '<div class="example-box"><div class="ex-ko">Ví dụ: <b lang="ko">' + esc(item.exampleKo) + "</b></div>" +
-        '<div class="ex-vi">' + esc(item.exampleVi) + "</div></div>" +
-        '<button type="button" class="btn-next" id="nextBtn-' + esc(scope) + '" data-act="next" data-scope="' + esc(scope) + '">' +
-          (isLast ? "Xem kết quả 🎉" : "Câu tiếp theo →") + "</button>" +
-        "</div>";
+        '<p class="lh-goal">🎯 ' + esc(L.goalVi) + "</p>" +
+        '<div class="lh-steps">' + steps + '<span class="step-chip">🗣️ Đã đọc to ' + readCount + "/" + totalLines + " câu</span></div>";
+    }
+
+    function renderLessonDetail() {
+      var L = LESSON_BY_ID[currentLessonId];
+      if (!L) return;
+      $("lessonHead").innerHTML = lessonHeadHtml(L);
+      renderSubTabs();
+      renderSubContent();
+    }
+
+    function updateLessonHeader() {
+      var L = LESSON_BY_ID[currentLessonId];
+      if (!L) return;
+      if ($("lessonHead")) $("lessonHead").innerHTML = lessonHeadHtml(L);
+      renderSubTabs();
+    }
+
+    function renderSubTabs() {
+      var wrap = $("subTabs");
+      if (!wrap || !currentLessonId) return;
+      var html = "";
+      for (var i = 0; i < SUBS.length; i++) {
+        var s = SUBS[i];
+        var done = isSubDone(currentLessonId, s.key);
+        var active = currentSub === s.key;
+        html += '<button type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" class="subtab' + (active ? " active" : "") + '" data-act="sub" data-sub="' + s.key + '">' +
+          s.icon + " " + esc(s.labelVi) + (done ? ' <span class="subtab-check" aria-label="đã học xong">✓</span>' : "") + "</button>";
+      }
+      wrap.innerHTML = html;
+    }
+
+    function renderSubContent() {
+      var L = LESSON_BY_ID[currentLessonId];
+      var box = $("subContent");
+      if (!L || !box) return;
+      if (currentSub === "vocab") renderVocabSub(L);
+      else if (currentSub === "grammar") renderGrammarSub(L);
+      else if (currentSub === "dialogue") renderDialogue(L);
+      else if (currentSub === "practice") renderPractice(L);
+      else renderLessonQuiz(L);
+    }
+
+    function completeButtonHtml(done, label) {
+      return '<button type="button" class="btn-primary' + (done ? "" : "") + '" data-act="complete-sub" data-done="' + (done ? "1" : "0") + '">' +
+        (done ? "✓ Đã đánh dấu hoàn thành" : "✅ Đã học xong phần " + esc(label)) + "</button>";
+    }
+
+    /* =====================================================================
+       8. Buoc 1 — Tu vung
+    ===================================================================== */
+    function isSavedWord(ko) {
+      var custom = loadCustom();
+      for (var i = 0; i < custom.length; i++) if (normKo(custom[i].ko) === normKo(ko) && custom[i].saved) return true;
+      return false;
+    }
+
+    function toggleSaveWord(v) {
+      var custom = loadCustom();
+      var idx = -1;
+      for (var i = 0; i < custom.length; i++) if (normKo(custom[i].ko) === normKo(v.ko) && custom[i].saved) { idx = i; break; }
+      if (idx >= 0) {
+        custom.splice(idx, 1);
+        saveCustom(custom);
+        showToast("Đã bỏ từ khỏi Sổ từ.");
+      } else {
+        custom.push({
+          id: "cs_" + v.id, saved: true, ko: v.ko, vi: v.vi, romaji: v.romaji, viPron: v.viPron,
+          exampleKo: v.exampleKo, exampleVi: v.exampleVi,
+          catLabelVi: "Đã lưu từ bài " + v.lessonNo, catLabelKo: v.catLabelKo
+        });
+        saveCustom(custom);
+        showToast("Đã lưu vào Sổ từ ✓ (xem ở mục “Tự thêm”)");
+      }
+      renderSubContent();
+    }
+
+    function renderVocabSub(L) {
+      var box = $("subContent");
+      var html = '<div class="list-note">🔊 Nghe rồi đọc to theo nhé! Bấm 🐢 để nghe chậm từng chữ. Nghe xong thì bấm thử từng thẻ.</div>';
+      for (var i = 0; i < L.vocab.length; i++) {
+        var v = L.vocab[i];
+        var saved = isSavedWord(v.ko);
+        html += '<article class="lv-card" data-vid="' + esc(v.id) + '">' +
+          '<div class="lv-top"><span class="lv-ko" lang="ko">' + esc(v.ko) + '</span><span class="lv-romaji">' + esc(v.romaji) + "</span></div>" +
+          '<div class="lv-pron">🗣️ Cách đọc: ' + esc(v.viPron) + "</div>" +
+          '<div class="lv-vi">' + esc(v.vi) + "</div>" +
+          '<div class="lv-ex"><div class="ex-ko" lang="ko">' + esc(v.exampleKo) + '</div><div class="ex-vi">' + esc(v.exampleVi) + "</div></div>" +
+          '<div class="audio-row">' +
+            '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(v.ko) + '">🔊 Nghe</button>' +
+            '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(v.ko) + '">🐢 Nghe chậm</button>' +
+          "</div>" +
+          '<div class="speak-note">👂 Nghe xong, mẹ đọc to theo 2 lần nhé!</div>' +
+          '<button type="button" class="btn-save-word' + (saved ? " on" : "") + '" data-act="save-word" data-idx="' + i + '" aria-pressed="' + (saved ? "true" : "false") + '">' +
+            (saved ? "✓ Đã lưu vào Sổ từ" : "＋ Lưu vào Sổ từ") + "</button>" +
+        "</article>";
+      }
+      html += completeButtonHtml(isSubDone(L.id, "vocab"), "Từ vựng");
+      box.innerHTML = html;
+    }
+
+    /* =====================================================================
+       9. Buoc 2 — Ngu phap
+    ===================================================================== */
+    function renderGrammarSub(L) {
+      var box = $("subContent");
+      var html = '<div class="list-note">📖 Đọc kỹ công thức, bảng chia và các lỗi thường gặp. Mỗi câu ví dụ đều có 🔊 Nghe — hãy nghe rồi đọc to theo!</div>';
+      for (var g = 0; g < L.grammar.length; g++) {
+        var gr = L.grammar[g];
+        html += '<article class="gram-card" data-gram="' + esc(gr.id) + '">' +
+          '<div class="gram-head"><span class="gram-badge">Ngữ pháp ' + (g + 1) + '</span><span class="gram-title-ko" lang="ko">' + esc(gr.titleKo) + "</span></div>" +
+          '<div class="gram-title-vi">' + esc(gr.titleVi) + "</div>" +
+          '<p class="gram-summary">' + esc(gr.summaryVi) + "</p>" +
+          '<div class="gram-formula">📌 ' + esc(gr.formulaVi) + "</div>" +
+          '<div class="gtable">';
+        for (var r = 0; r < gr.table.length; r++) {
+          var row = gr.table[r];
+          html += '<div class="grow"><div class="gcond">' + esc(row[0]) + '</div><div class="gform">' + esc(row[1]) + "</div>" +
+            '<div class="gex" lang="ko">' + esc(row[2]) + '</div><div class="gmean">' + esc(row[3]) + "</div></div>";
+        }
+        html += "</div>";
+        if (gr.tips && gr.tips.length) {
+          html += '<div class="gtips"><div class="gt-title">💡 Mẹo nhớ</div><ul>';
+          for (var t = 0; t < gr.tips.length; t++) html += "<li>" + esc(gr.tips[t]) + "</li>";
+          html += "</ul></div>";
+        }
+        if (gr.mistakes && gr.mistakes.length) {
+          html += '<div class="gmiss"><div class="gm-title">⚠️ Lỗi thường gặp</div><ul>';
+          for (var m = 0; m < gr.mistakes.length; m++) html += "<li>" + esc(gr.mistakes[m]) + "</li>";
+          html += "</ul></div>";
+        }
+        html += '<div class="gex-list">';
+        for (var e = 0; e < gr.examples.length; e++) {
+          var ex = gr.examples[e];
+          html += '<div class="gex-item"><div class="gex-ko" lang="ko">' + esc(ex[0]) + '</div><div class="gex-vi">' + esc(ex[1]) + "</div>" +
+            '<div class="audio-row">' +
+              '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(ex[0]) + '">🔊 Nghe</button>' +
+              '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(ex[0]) + '">🐢 Nghe chậm</button>' +
+            "</div>" +
+            '<div class="speak-note">👂 Nghe rồi đọc to theo cả câu nhé!</div></div>';
+        }
+        html += "</div></article>";
+      }
+      html += completeButtonHtml(isSubDone(L.id, "grammar"), "Ngữ pháp");
+      box.innerHTML = html;
+    }
+
+    /* =====================================================================
+       10. Buoc 3 — Hoi thoai: nghe ca bai, lap lai theo (shadowing),
+           dong vai A/B, nghe x3, danh dau da doc to, ghi am & so sanh
+    ===================================================================== */
+    function dlgLesson() { return LESSON_BY_ID[currentLessonId]; }
+
+    function speechMs(text, rate) {
+      var len = String(text || "").replace(/\s+/g, "").length;
+      var base = Math.max(900, len * 210);
+      var ms = Math.round(base / (rate || 0.92));
+      return Math.max(30, Math.round(ms / fastFactor()));
+    }
+    function countdownMs() { return tf(3000); }
+
+    function clearDlgTimers(cancelSpeech) {
+      if (dlg.timer) { clearTimeout(dlg.timer); dlg.timer = null; }
+      if (dlg.tick) { clearInterval(dlg.tick); dlg.tick = null; }
+      if (cancelSpeech) { try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {} }
+      dlg.countdownActive = false;
+      dlg.countdownLeft = 0;
+    }
+
+    function setDlgStatus(t) {
+      dlg.statusText = t || "";
+      var el = $("dlgStatus");
+      if (el) el.textContent = dlg.statusText;
+    }
+
+    function renderDialogue(L) {
+      cleanupRecording(true);
+      var box = $("subContent");
+      var linesHtml = dialogueLinesHtml(L);
+      var readDone = isSubDone(L.id, "dialogue");
+      box.innerHTML =
+        '<div class="hero-card dlg-panel" id="dlgPanel">' +
+          '<div class="dlg-title">🎧 Hội thoại: ' + esc(L.dialogue.titleVi) + "</div>" +
+          '<p class="dlg-guide">“Nghe cả bài” để nghe lần lượt, “Lặp lại theo” để nghe xong tự dừng 3 giây cho mẹ nhại lại, “Đóng vai” để tự nói một vai rồi nghe câu mẫu.</p>' +
+          '<div class="dlg-controls">' +
+            '<button type="button" class="btn-audio" id="dlgPlayBtn" data-act="dlg-play">▶ Nghe cả bài</button>' +
+            '<button type="button" class="btn-audio slow" id="dlgShadowBtn" data-act="dlg-shadow">🔁 Lặp lại theo</button>' +
+            '<button type="button" class="btn-ghost" id="dlgPauseBtn" data-act="dlg-pause" hidden>⏸ Tạm dừng</button>' +
+            '<button type="button" class="btn-ghost" id="dlgResumeBtn" data-act="dlg-resume" hidden>▶ Tiếp tục</button>' +
+            '<button type="button" class="btn-ghost" id="dlgStopBtn" data-act="dlg-stop" hidden>⏹ Dừng</button>' +
+          "</div>" +
+          '<div class="speed-row" role="group" aria-label="Tốc độ đọc">' +
+            '<span class="speed-lbl">Tốc độ:</span>' +
+            '<button type="button" class="speed-chip" data-act="dlg-speed" data-speed="0.92">Chuẩn 0.92x</button>' +
+            '<button type="button" class="speed-chip" data-act="dlg-speed" data-speed="0.62">Chậm 0.62x</button>' +
+          "</div>" +
+          '<div class="role-row" role="group" aria-label="Đóng vai">' +
+            '<span class="speed-lbl">🎭 Đóng vai:</span>' +
+            '<button type="button" class="speed-chip" data-act="dlg-role" data-role="">Không đóng vai</button>' +
+            '<button type="button" class="speed-chip" data-act="dlg-role" data-role="A">Vai A</button>' +
+            '<button type="button" class="speed-chip" data-act="dlg-role" data-role="B">Vai B</button>' +
+          "</div>" +
+          '<div id="dlgStatus" class="dlg-status" role="status" aria-live="polite"></div>' +
+          '<div class="countdown-wrap" id="dlgCountdownWrap" hidden>' +
+            '<div class="countdown-bar"><span id="dlgCountdownBar" style="width:0%"></span></div>' +
+            '<div class="countdown-text" id="dlgCountdownText" aria-live="polite"></div>' +
+          "</div>" +
+          '<button type="button" class="btn-ghost" id="dlgViBtn" data-act="toggle-vi">🙈 Ẩn nghĩa tiếng Việt</button>' +
+        "</div>" +
+
+        '<div class="hero-card rec-panel" id="recPanel">' +
+          '<div class="rec-title">🎤 Ghi âm &amp; So sánh</div>' +
+          '<p class="rec-note">Đọc to bài hội thoại và ghi lại giọng mình, rồi nghe lại ngay cạnh giọng mẫu để so sánh. Bản ghi chỉ nằm trên máy này, không gửi đi đâu và không lưu lại.</p>' +
+          '<div class="rec-controls">' +
+            '<button type="button" class="btn-audio" id="recStartBtn" data-act="rec-start">🎤 Ghi âm</button>' +
+            '<button type="button" class="btn-audio slow" id="recStopBtn" data-act="rec-stop" hidden>⏹ Dừng ghi</button>' +
+            '<button type="button" class="btn-ghost" id="recPlayBtn" data-act="rec-play" hidden>▶ Nghe lại giọng tôi</button>' +
+            '<button type="button" class="btn-ghost" id="recModelBtn" data-act="rec-model">🔊 Nghe mẫu</button>' +
+          "</div>" +
+          '<div id="recStatus" class="rec-status" role="status" aria-live="polite">Chưa ghi âm</div>' +
+        "</div>" +
+
+        '<div class="dlg-lines" id="dlgLines">' + linesHtml + "</div>" +
+        '<div class="read-count" id="readCount"></div>' +
+        completeButtonHtml(readDone, "Hội thoại");
+      syncDlgUI();
+      updateReadCount();
+    }
+
+    function dialogueLinesHtml(L) {
+      var read = lessonRead(L.id);
+      var html = "";
+      for (var i = 0; i < L.dialogue.lines.length; i++) {
+        var ln = L.dialogue.lines[i];
+        var masked = !!(dlg.role && ln.role === dlg.role && !dlg.revealed[ln.idx]);
+        var isRead = !!read[ln.idx];
+        var active = dlg.playing && dlg.idx === ln.idx;
+        html += '<article class="dlg-line' + (masked ? " masked" : "") + (active ? " active" : "") + '" data-line="' + ln.idx + '" data-role="' + ln.role + '">' +
+          '<div class="dlg-line-head"><span class="dlg-who" lang="ko">' + esc(ln.who) + '</span><span class="dlg-role-tag role-' + ln.role + '">' + ln.role + "</span></div>";
+        if (masked) {
+          html += '<div class="dlg-mask">🎤 Đến lượt bạn nói! (Bạn là vai ' + dlg.role + ')<small>Tự nói to câu của mình rồi bấm xem câu mẫu nhé.</small></div>' +
+            '<div class="dlg-line-btns"><button type="button" class="btn-mini" data-act="reveal-line" data-idx="' + ln.idx + '">👁 Xem câu &amp; nghe mẫu</button></div>';
+        } else {
+          html += '<div class="dlg-ko" lang="ko">' + esc(ln.ko) + "</div>" +
+            '<div class="dlg-vi"' + (dlg.viHidden ? " hidden" : "") + ">" + esc(ln.vi) + "</div>" +
+            '<div class="dlg-line-btns">' +
+              '<button type="button" class="btn-mini" data-act="line-play" data-idx="' + ln.idx + '">🔊 Nghe</button>' +
+              '<button type="button" class="btn-mini slow" data-act="line-play" data-idx="' + ln.idx + '" data-slow="1">🐢 Chậm</button>' +
+              '<button type="button" class="btn-mini" data-act="line-x3" data-idx="' + ln.idx + '">×3</button>' +
+              '<button type="button" class="btn-mini read-btn' + (isRead ? " on" : "") + '" data-act="read-done" data-idx="' + ln.idx + '" aria-pressed="' + (isRead ? "true" : "false") + '">' + (isRead ? "✓ Đã đọc to" : "○ Đã đọc to") + "</button>" +
+            "</div>";
+        }
+        html += "</article>";
+      }
       return html;
     }
 
+    function refreshDlgLines() {
+      var L = dlgLesson();
+      var wrap = $("dlgLines");
+      if (!L || !wrap) return;
+      wrap.innerHTML = dialogueLinesHtml(L);
+    }
+
+    function updateReadCount() {
+      var L = dlgLesson();
+      var el = $("readCount");
+      if (!L || !el) return;
+      var read = lessonRead(L.id);
+      var n = 0;
+      for (var k in read) if (read[k]) n++;
+      el.textContent = "🗣️ Đã đọc to: " + n + "/" + L.dialogue.lines.length + " câu";
+    }
+
+    function syncDlgUI() {
+      var playing = dlg.playing;
+      var P = $("dlgPlayBtn"), S = $("dlgShadowBtn"), Pa = $("dlgPauseBtn"), Re = $("dlgResumeBtn"), St = $("dlgStopBtn");
+      if (P) P.hidden = playing;
+      if (S) S.hidden = playing;
+      if (Pa) Pa.hidden = !(playing && !dlg.paused);
+      if (Re) Re.hidden = !(playing && dlg.paused);
+      if (St) St.hidden = !playing;
+      var speedBtns = document.querySelectorAll('#subContent [data-act="dlg-speed"]');
+      for (var i = 0; i < speedBtns.length; i++) {
+        speedBtns[i].classList.toggle("active", Number(speedBtns[i].getAttribute("data-speed")) === dlg.speed);
+        speedBtns[i].setAttribute("aria-pressed", Number(speedBtns[i].getAttribute("data-speed")) === dlg.speed ? "true" : "false");
+      }
+      var roleBtns = document.querySelectorAll('#subContent [data-act="dlg-role"]');
+      for (var j = 0; j < roleBtns.length; j++) {
+        var r = roleBtns[j].getAttribute("data-role") || "";
+        var on = (r === "" && !dlg.role) || (r !== "" && r === dlg.role);
+        roleBtns[j].classList.toggle("active", on);
+        roleBtns[j].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      var viBtn = $("dlgViBtn");
+      if (viBtn) viBtn.textContent = dlg.viHidden ? "👁 Hiện nghĩa tiếng Việt" : "🙈 Ẩn nghĩa tiếng Việt";
+      var status = $("dlgStatus");
+      if (status) status.textContent = dlg.statusText;
+      var wrap = $("dlgCountdownWrap");
+      if (wrap) wrap.hidden = !dlg.countdownActive;
+      var lines = document.querySelectorAll("#dlgLines .dlg-line");
+      for (var k = 0; k < lines.length; k++) {
+        var idx = Number(lines[k].getAttribute("data-line"));
+        lines[k].classList.toggle("active", playing && idx === dlg.idx);
+      }
+      updateRecUI();
+    }
+
+    function dlgSpeakLine(idx, slowOpt) {
+      var L = dlgLesson();
+      if (!L) return;
+      var ln = L.dialogue.lines[idx];
+      if (!ln) return;
+      var pitch = ln.role === "A" ? 0.98 : 1.10;
+      var rate = slowOpt ? 0.62 : dlg.speed;
+      speakKorean(ln.ko, rate <= 0.7, { rate: rate, pitch: pitch });
+    }
+
+    function stopDlg(keepStatus) {
+      clearDlgTimers(true);
+      dlg.playing = false;
+      dlg.paused = false;
+      dlg.mode = null;
+      dlg.x3Left = 0;
+      if (!keepStatus) dlg.statusText = "";
+      syncDlgUI();
+      var wrap = $("dlgCountdownWrap");
+      if (wrap) wrap.hidden = true;
+    }
+
+    function dlgPlayAll() {
+      var L = dlgLesson();
+      if (!L) return;
+      clearDlgTimers(true);
+      dlg.mode = "play";
+      dlg.playing = true;
+      dlg.paused = false;
+      dlg.idx = 0;
+      dlg.revealed = {};
+      refreshDlgLines();
+      setDlgStatus("▶ Bắt đầu nghe cả bài…");
+      syncDlgUI();
+      dlgStep();
+    }
+
+    function dlgShadow() {
+      var L = dlgLesson();
+      if (!L) return;
+      clearDlgTimers(true);
+      dlg.mode = "shadow";
+      dlg.playing = true;
+      dlg.paused = false;
+      dlg.idx = 0;
+      dlg.revealed = {};
+      refreshDlgLines();
+      setDlgStatus("🔁 Nghe câu 1 rồi lặp lại theo nhé…");
+      syncDlgUI();
+      dlgStep();
+    }
+
+    function dlgStep() {
+      var L = dlgLesson();
+      if (!L || !dlg.playing || dlg.paused) return;
+      var lines = L.dialogue.lines;
+      if (dlg.idx >= lines.length) {
+        clearDlgTimers(false);
+        dlg.playing = false;
+        dlg.mode = null;
+        var doneMsg = (dlg.lastMode || "") === "shadow" ? "🎉 Xong phần lặp lại theo! Giỏi quá!" : "🎉 Đã nghe xong cả bài!";
+        setDlgStatus(doneMsg);
+        syncDlgUI();
+        return;
+      }
+      var ln = lines[dlg.idx];
+      dlg.lastMode = dlg.mode;
+      syncDlgUI();
+      if (dlg.mode === "play" && dlg.role && ln.role === dlg.role && !dlg.revealed[ln.idx]) {
+        setDlgStatus("🎤 Đến lượt bạn nói (vai " + dlg.role + "): câu " + (dlg.idx + 1) + "/" + lines.length);
+        dlg.timer = setTimeout(function () {
+          if (!dlg.playing || dlg.paused) return;
+          dlg.revealed[ln.idx] = true;
+          refreshDlgLines();
+          dlgSpeakLine(dlg.idx);
+          setDlgStatus("🔊 Câu mẫu: câu " + (dlg.idx + 1) + "/" + lines.length);
+          syncDlgUI();
+          dlg.timer = setTimeout(function () {
+            if (!dlg.playing || dlg.paused) return;
+            dlg.idx += 1;
+            dlgStep();
+          }, speechMs(ln.ko, dlg.speed) + tf(250));
+        }, tf(3500));
+        return;
+      }
+      if (dlg.mode === "shadow") {
+        dlgSpeakLine(dlg.idx);
+        setDlgStatus("🔊 Nghe câu " + (dlg.idx + 1) + "/" + lines.length + " rồi lặp lại theo nhé…");
+        dlg.timer = setTimeout(function () {
+          if (!dlg.playing || dlg.paused) return;
+          startCountdown(3, function () {
+            if (!dlg.playing || dlg.paused) return;
+            dlg.idx += 1;
+            dlgStep();
+          });
+        }, speechMs(ln.ko, dlg.speed) + tf(200));
+        return;
+      }
+      dlgSpeakLine(dlg.idx);
+      setDlgStatus("▶ Đang phát câu " + (dlg.idx + 1) + "/" + lines.length + (dlg.role ? " · 🎭 Đóng vai " + dlg.role : ""));
+      dlg.timer = setTimeout(function () {
+        if (!dlg.playing || dlg.paused) return;
+        dlg.idx += 1;
+        dlgStep();
+      }, speechMs(ln.ko, dlg.speed) + tf(300));
+    }
+
+    function startCountdown(sec, done) {
+      var total = countdownMs();
+      var started = Date.now();
+      var perSec = total / sec;
+      dlg.countdownActive = true;
+      dlg.countdownLeft = sec;
+      setDlgStatus("🔁 Lặp lại nhé…");
+      var wrap = $("dlgCountdownWrap");
+      if (wrap) wrap.hidden = false;
+      function paint() {
+        var elapsed = Date.now() - started;
+        var remain = Math.max(0, total - elapsed);
+        var left = Math.max(1, Math.ceil(remain / perSec));
+        dlg.countdownLeft = remain > 0 ? left : 0;
+        var text = $("dlgCountdownText");
+        var bar = $("dlgCountdownBar");
+        if (text) text.textContent = "🔁 Lặp lại nhé… " + left;
+        if (bar) bar.style.width = Math.round((remain / total) * 100) + "%";
+      }
+      paint();
+      if (dlg.tick) clearInterval(dlg.tick);
+      var tickMs = Math.max(10, Math.round(200 / fastFactor()));
+      dlg.tick = setInterval(function () {
+        if (!dlg.countdownActive) { clearInterval(dlg.tick); dlg.tick = null; return; }
+        if (dlg.paused) return;
+        if (Date.now() - started >= total) {
+          clearInterval(dlg.tick); dlg.tick = null;
+          dlg.countdownActive = false;
+          dlg.countdownLeft = 0;
+          var w = $("dlgCountdownWrap");
+          if (w) w.hidden = true;
+          done();
+          return;
+        }
+        paint();
+      }, tickMs);
+    }
+
+    function dlgPause() {
+      if (!dlg.playing || dlg.paused) return;
+      dlg.paused = true;
+      clearDlgTimers(true);
+      setDlgStatus("⏸ Đã tạm dừng");
+      syncDlgUI();
+    }
+    function dlgResume() {
+      if (!dlg.playing || !dlg.paused) return;
+      dlg.paused = false;
+      setDlgStatus("▶ Tiếp tục…");
+      syncDlgUI();
+      dlgStep();
+    }
+
+    function dlgSetSpeed(v) {
+      dlg.speed = v === 0.62 ? 0.62 : 0.92;
+      syncDlgUI();
+    }
+
+    function dlgSetRole(role) {
+      dlg.role = role || null;
+      dlg.revealed = {};
+      clearDlgTimers(true);
+      dlg.playing = false; dlg.paused = false; dlg.mode = null;
+      refreshDlgLines();
+      if (dlg.role) setDlgStatus("🎭 Đóng vai " + dlg.role + ": câu của vai " + dlg.role + " sẽ được ẩn để bạn tự nói. Bấm ▶ Nghe cả bài để bắt đầu.");
+      else setDlgStatus("Đã tắt đóng vai.");
+      syncDlgUI();
+    }
+
+    function dlgReveal(idx) {
+      dlg.revealed[idx] = true;
+      refreshDlgLines();
+      syncDlgUI();
+      dlgSpeakLine(idx);
+      setDlgStatus("🔊 Câu mẫu: câu " + (idx + 1));
+    }
+
+    function dlgToggleVi() {
+      dlg.viHidden = !dlg.viHidden;
+      refreshDlgLines();
+      syncDlgUI();
+    }
+
+    function dlgToggleRead(idx) {
+      var L = dlgLesson();
+      if (!L) return;
+      var p = loadProgress();
+      var lp = ensureLessonProg(p, L.id);
+      var now = !lp.read[idx];
+      if (now) lp.read[idx] = true; else delete lp.read[idx];
+      var allRead = true;
+      for (var i = 0; i < L.dialogue.lines.length; i++) if (!lp.read[i]) { allRead = false; break; }
+      if (allRead && !lp.done.dialogue) lp.done.dialogue = true;
+      saveProgress(p);
+      refreshDlgLines();
+      updateReadCount();
+      updateLessonHeader();
+      if (allRead) showToast("Đã đọc to hết cả bài! Hoàn thành phần Hội thoại 🎉");
+    }
+
+    function dlgLinePlay(idx, slow) {
+      clearDlgTimers(true);
+      dlg.playing = false; dlg.paused = false; dlg.mode = null;
+      dlg.idx = idx;
+      dlgSpeakLine(idx, slow);
+      setDlgStatus("🔊 Đang nghe câu " + (idx + 1) + (slow ? " (chậm)" : ""));
+      syncDlgUI();
+    }
+
+    function dlgLineX3(idx) {
+      var L = dlgLesson();
+      if (!L) return;
+      var ln = L.dialogue.lines[idx];
+      if (!ln) return;
+      clearDlgTimers(true);
+      dlg.playing = false; dlg.paused = false; dlg.mode = "x3";
+      dlg.idx = idx;
+      dlg.x3Left = 3;
+      syncDlgUI();
+      function once() {
+        if (dlg.x3Left <= 0) {
+          dlg.mode = null;
+          setDlgStatus("Đã nghe câu " + (idx + 1) + " 3 lần. Giờ mẹ đọc to theo nhé!");
+          syncDlgUI();
+          return;
+        }
+        setDlgStatus("🔊 Câu " + (idx + 1) + " — lần " + (4 - dlg.x3Left) + "/3");
+        dlgSpeakLine(idx);
+        dlg.x3Left -= 1;
+        syncDlgUI();
+        dlg.timer = setTimeout(once, speechMs(ln.ko, dlg.speed) + tf(450));
+      }
+      once();
+    }
+
+    /* ---------- Ghi am & so sanh (MediaRecorder, chi trong bo nho) ---------- */
+    function updateRecUI() {
+      var rs = $("recStartBtn"), rt = $("recStopBtn"), rp = $("recPlayBtn"), st = $("recStatus");
+      if (rs) rs.hidden = rec.state === "recording";
+      if (rt) rt.hidden = rec.state !== "recording";
+      if (rp) rp.hidden = rec.state !== "recorded";
+      if (st) {
+        var text = "Chưa ghi âm";
+        if (rec.error) text = rec.error;
+        else if (rec.state === "recording") text = "Đang ghi âm… Đọc to bài hội thoại nhé!";
+        else if (rec.state === "recorded") text = "Đã ghi âm xong — bấm ▶ Nghe lại giọng tôi rồi so sánh với 🔊 Nghe mẫu nhé.";
+        st.textContent = text;
+        st.className = "rec-status" + (rec.error ? " error" : rec.state === "recording" ? " recording" : "");
+      }
+    }
+
+    function pickRecMime() {
+      if (typeof window.MediaRecorder === "undefined" || typeof window.MediaRecorder.isTypeSupported !== "function") return "";
+      var list = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"];
+      for (var i = 0; i < list.length; i++) {
+        try { if (window.MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+      }
+      return "";
+    }
+
+    function stopRecStream() {
+      if (rec.stream) {
+        try { rec.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+        rec.stream = null;
+      }
+    }
+
+    function cleanupRecording(silent) {
+      if (rec.state === "recording") {
+        try { if (rec.recorder && typeof rec.recorder.stop === "function") rec.recorder.stop(); } catch (e) {}
+      }
+      rec.recorder = null;
+      stopRecStream();
+      if (rec.audio) { try { rec.audio.pause(); } catch (e) {} rec.audio = null; }
+      if (rec.url) { try { if (window.URL && URL.revokeObjectURL) URL.revokeObjectURL(rec.url); } catch (e) {} }
+      rec.url = "";
+      rec.chunks = [];
+      rec.state = "idle";
+      if (!silent) rec.error = "";
+      updateRecUI();
+    }
+
+    function recError(msg) {
+      rec.error = msg;
+      rec.state = "idle";
+      stopRecStream();
+      updateRecUI();
+      showToast(msg, 4200);
+    }
+
+    function startRecording() {
+      rec.error = "";
+      if (typeof navigator === "undefined" || !navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || typeof window.MediaRecorder === "undefined") {
+        recError(MSG_REC_UNSUPPORTED);
+        return;
+      }
+      var promise;
+      try { promise = navigator.mediaDevices.getUserMedia({ audio: true }); }
+      catch (e) { recError(MSG_REC_DENIED); return; }
+      if (!promise || typeof promise.then !== "function") { recError(MSG_REC_DENIED); return; }
+      promise.then(function (stream) {
+        rec.stream = stream;
+        rec.chunks = [];
+        var recorder;
+        var mime = pickRecMime();
+        try { recorder = mime ? new window.MediaRecorder(stream, { mimeType: mime }) : new window.MediaRecorder(stream); }
+        catch (e1) {
+          try { recorder = new window.MediaRecorder(stream); }
+          catch (e2) { recError(MSG_REC_UNSUPPORTED); return; }
+        }
+        rec.recorder = recorder;
+        recorder.ondataavailable = function (ev) { if (ev && ev.data && (ev.data.size || ev.data.size === undefined)) rec.chunks.push(ev.data); };
+        recorder.onstop = function () {
+          try {
+            var blob = new Blob(rec.chunks, { type: recorder.mimeType || "audio/webm" });
+            if (rec.url) { try { if (window.URL && URL.revokeObjectURL) URL.revokeObjectURL(rec.url); } catch (e) {} }
+            rec.url = (window.URL && typeof URL.createObjectURL === "function") ? URL.createObjectURL(blob) : "";
+          } catch (e) { rec.url = ""; }
+          rec.state = "recorded";
+          stopRecStream();
+          updateRecUI();
+          showToast("Đã ghi âm xong! Bấm ▶ Nghe lại giọng tôi nhé.");
+        };
+        recorder.onerror = function () { recError(MSG_REC_DENIED); };
+        try { recorder.start(); } catch (e) { recError(MSG_REC_UNSUPPORTED); return; }
+        rec.state = "recording";
+        updateRecUI();
+      }).catch(function () {
+        recError(MSG_REC_DENIED);
+      });
+    }
+
+    function stopRecording() {
+      if (rec.state !== "recording" || !rec.recorder) return;
+      try {
+        if (typeof rec.recorder.stop === "function") rec.recorder.stop();
+        else {
+          rec.state = "recorded";
+          stopRecStream();
+          updateRecUI();
+        }
+      } catch (e) { recError(MSG_REC_UNSUPPORTED); }
+    }
+
+    function playRecording() {
+      if (!rec.url) { showToast("Chưa có bản ghi nào. Bấm 🎤 Ghi âm trước nhé!"); return; }
+      try {
+        if (typeof window.Audio === "function") {
+          var a = new window.Audio(rec.url);
+          rec.audio = a;
+          var p = a.play();
+          if (p && typeof p.catch === "function") p.catch(function () { showToast("Không phát lại được bản ghi trên máy này."); });
+        }
+      } catch (e) { showToast("Không phát lại được bản ghi trên máy này."); }
+    }
+
+    function cleanupDialogue() {
+      stopDlg(true);
+      cleanupRecording(true);
+    }
+
+    /* =====================================================================
+       11. Buoc 4 — Luyen tap (sap xep cau + dien tro tu / duoi cau)
+    ===================================================================== */
+    function getPracState(lid) {
+      var L = LESSON_BY_ID[lid];
+      var st = practiceStates[lid];
+      if (!st) st = practiceStates[lid] = { items: {} };
+      if (!st.items) st.items = {};
+      for (var i = 0; i < L.practice.length; i++) {
+        var p = L.practice[i];
+        if (!st.items[p.id]) st.items[p.id] = { picked: [], chosen: null, checked: false, correct: false };
+      }
+      return st;
+    }
+
+    function pracById(lid, pid) {
+      var L = LESSON_BY_ID[lid];
+      for (var i = 0; i < L.practice.length; i++) if (L.practice[i].id === pid) return L.practice[i];
+      return null;
+    }
+
+    function renderPractice(L) {
+      var box = $("subContent");
+      var st = getPracState(L.id);
+      var html = '<div class="list-note">✍️ Bấm các thẻ từ để xếp thành câu đúng, hoặc chọn trợ từ / đuôi câu điền vào chỗ trống. Bấm “Kiểm tra” mới xem đáp án và giải thích nhé!</div>';
+      for (var i = 0; i < L.practice.length; i++) {
+        var p = L.practice[i];
+        var ps = st.items[p.id];
+        if (p.type === "order") {
+          var picked = ps.picked || [];
+          var answeredCls = ps.checked ? (ps.correct ? " ok" : " bad") : "";
+          html += '<div class="prac-card" data-pid="' + esc(p.id) + '" data-ptype="order">' +
+            '<div class="prac-top"><span class="chip chip-unit">Sắp xếp câu</span><span class="prac-num">Câu ' + (i + 1) + "/" + L.practice.length + "</span></div>" +
+            '<div class="prac-prompt">' + esc(p.promptVi) + "</div>" +
+            '<div class="order-answer' + answeredCls + '">';
+          if (!picked.length) html += '<span class="order-placeholder">Chạm các thẻ từ bên dưới để xếp câu…</span>';
+          else {
+            for (var k = 0; k < picked.length; k++) {
+              html += '<span class="tok picked' + (ps.correct ? " correct" : "") + '" lang="ko">' + esc(p.tokens[picked[k]]) + "</span>";
+            }
+          }
+          html += "</div>" +
+            '<div class="order-pool">';
+          for (var t = 0; t < p.tokens.length; t++) {
+            var used = picked.indexOf(t) >= 0;
+            html += '<button type="button" class="tok' + (used ? " used" : "") + '" data-act="tok" data-ti="' + t + '" data-pid="' + esc(p.id) + '" lang="ko"' + (used || (ps.checked && ps.correct) ? " disabled" : "") + ">" + esc(p.tokens[t]) + "</button>";
+          }
+          html += "</div>" +
+            '<div class="prac-btns">' +
+              '<button type="button" class="btn-mini" data-act="prac-del" data-pid="' + esc(p.id) + '"' + ((ps.checked && ps.correct) || !picked.length ? " disabled" : "") + ">⌫ Xóa</button>" +
+              '<button type="button" class="btn-mini" data-act="prac-reset" data-pid="' + esc(p.id) + '"' + (ps.checked && ps.correct ? " disabled" : "") + ">↺ Làm lại</button>" +
+              '<button type="button" class="btn-check" data-act="prac-check" data-pid="' + esc(p.id) + '"' + (!picked.length || (ps.checked && ps.correct) ? " disabled" : "") + ">✓ Kiểm tra</button>" +
+            "</div>";
+          if (ps.checked) {
+            html += '<div class="prac-feedback ' + (ps.correct ? "ok" : "bad") + '" data-pid="' + esc(p.id) + '">' +
+              (ps.correct ? "🎉 Chính xác! " + esc(p.answer) : "💛 Chưa đúng, mình thử lại nhé!" + (p.tipVi ? " 💡 " + esc(p.tipVi) : "")) + "</div>";
+          }
+          html += "</div>";
+        } else {
+          var parts = p.sentence.split("___");
+          var before = parts[0] || "";
+          var after = parts[1] || "";
+          var blankTxt = ps.chosen !== null && typeof ps.chosen !== "undefined" ? p.choices[ps.chosen] : "___";
+          html += '<div class="prac-card" data-pid="' + esc(p.id) + '" data-ptype="fill">' +
+            '<div class="prac-top"><span class="chip chip-amber">Điền trợ từ / đuôi câu</span><span class="prac-num">Câu ' + (i + 1) + "/" + L.practice.length + "</span></div>" +
+            '<div class="prac-prompt">' + esc(p.promptVi) + "</div>" +
+            '<div class="fill-sentence" lang="ko">' + esc(before) + '<span class="blank' + (ps.chosen !== null ? " filled" : "") + '">' + esc(blankTxt) + "</span>" + esc(after) + "</div>" +
+            '<div class="fill-choices">';
+          for (var c = 0; c < p.choices.length; c++) {
+            var cls = "fill-chip";
+            if (ps.chosen === c) cls += " selected";
+            if (ps.checked) {
+              if (c === p.answer) cls = "fill-chip correct";
+              else if (ps.chosen === c) cls = "fill-chip wrong";
+            }
+            html += '<button type="button" class="' + cls + '" data-act="prac-fill" data-pid="' + esc(p.id) + '" data-idx="' + c + '" lang="ko"' + (ps.checked && ps.correct ? " disabled" : "") + ">" + esc(p.choices[c]) + "</button>";
+          }
+          html += "</div>" +
+            '<div class="prac-btns" style="grid-template-columns: 1fr;">' +
+              '<button type="button" class="btn-check" data-act="prac-check" data-pid="' + esc(p.id) + '"' + (ps.chosen === null || (ps.checked && ps.correct) ? " disabled" : "") + ">✓ Kiểm tra</button>" +
+            "</div>";
+          if (ps.checked) {
+            html += '<div class="prac-feedback ' + (ps.correct ? "ok" : "bad") + '">' + (ps.correct ? "🎉 Chính xác! Giỏi quá!" : "💛 Chưa đúng, chọn lại giúp mẹ nhé!") + "</div>" +
+              '<div class="prac-explain">' +
+                "<div>💡 " + esc(p.explanationVi) + "</div>" +
+                "<div>🌏 Nghĩa: " + esc(p.translationVi) + "</div>" +
+                '<div class="pe-ko" lang="ko">' + esc(p.fullKo) + "</div>" +
+                '<div class="audio-row" style="margin-top:8px">' +
+                  '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(p.fullKo) + '">🔊 Nghe</button>' +
+                  '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(p.fullKo) + '">🐢 Nghe chậm</button>' +
+                "</div>" +
+                '<div class="speak-note">👂 Nghe lại rồi đọc to cả câu nhé!</div>' +
+              "</div>";
+          }
+          html += "</div>";
+        }
+      }
+      html += completeButtonHtml(isSubDone(L.id, "practice"), "Luyện tập");
+      box.innerHTML = html;
+    }
+
+    function allPracticeCorrect(L) {
+      var st = getPracState(L.id);
+      for (var i = 0; i < L.practice.length; i++) if (!st.items[L.practice[i].id].correct) return false;
+      return true;
+    }
+
+    function checkPractice(pid) {
+      var L = LESSON_BY_ID[currentLessonId];
+      if (!L) return;
+      var p = pracById(L.id, pid);
+      var st = getPracState(L.id).items[pid];
+      if (!p || !st) return;
+      if (st.checked && st.correct) return;
+      if (p.type === "order") {
+        if (!st.picked.length) return;
+        var txt = st.picked.map(function (ti) { return p.tokens[ti]; }).join(" ");
+        st.correct = (txt === p.answer);
+        st.checked = true;
+      } else {
+        if (st.chosen === null) return;
+        st.correct = (p.choices[st.chosen] === p.correct);
+        st.checked = true;
+      }
+      if (st.correct && allPracticeCorrect(L)) {
+        markSubDone(L.id, "practice");
+        showToast("Tuyệt vời! Đúng hết phần Luyện tập rồi 🎉");
+        updateLessonHeader();
+      }
+      renderSubContent();
+    }
+
+    /* =====================================================================
+       12. Buoc 5 — Kiem tra (10 cau / bai, 5 cau nghe)
+    ===================================================================== */
+    function ensureQuizState(L) {
+      if (!quizState || quizState.lessonId !== L.id) {
+        quizState = {
+          lessonId: L.id, idx: 0, chosen: null, correct: 0, wrong: 0,
+          wrongIds: [], done: false
+        };
+      }
+      return quizState;
+    }
+
     function renderQuizCard(item, state, scope) {
-      // state: { idx, total, chosen (null|number), wrongPersisted(bool) }
       var answered = state.chosen !== null && typeof state.chosen !== "undefined";
       var pct = Math.round((state.idx / state.total) * 100);
       var stars = "";
       for (var s = 1; s <= 3; s++) stars += s <= item.level ? "★" : "☆";
-      var html = '<div class="quiz-card" id="quizCard-' + esc(scope) + '" data-quiz-scope="' + esc(scope) + '">' +
+      var isListen = item.type === "listen";
+      var unitLabel = item.unitLabelVi || "Ôn tập hôm nay";
+      var html = '<div class="quiz-card" id="quizCard-' + esc(scope) + '" data-quiz-scope="' + esc(scope) + '" data-qtype="' + (isListen ? "listen" : "choose") + '">' +
         '<div class="quiz-top">' +
-          '<span class="chip chip-unit">' + esc(item.unitLabelVi) + "</span>" +
+          '<span class="chip chip-unit">' + esc(unitLabel) + "</span>" +
+          (isListen ? '<span class="chip chip-amber">🎧 Nghe</span>' : "") +
           '<span class="level-stars" aria-label="Độ khó ' + item.level + '/3">' + stars + "</span>" +
           '<span class="q-counter">Câu ' + (state.idx + 1) + "/" + state.total + "</span>" +
         "</div>" +
         '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
-        '<h2 class="q-prompt" id="qPrompt-' + esc(scope) + '" lang="vi">' + esc(item.promptVi) + "</h2>" +
-        '<div class="choices" id="choicesBox-' + esc(scope) + '">';
+        '<h2 class="q-prompt" id="qPrompt-' + esc(scope) + '">' + esc(item.promptVi) + "</h2>";
+      if (isListen) {
+        html += '<div class="listen-box">' +
+            '<button type="button" class="btn-audio" data-act="speak-q" data-qid="' + esc(item.id) + '">🔊 Nghe</button>' +
+            '<button type="button" class="btn-audio slow" data-act="speak-q" data-qid="' + esc(item.id) + '" data-slow="1">🐢 Nghe chậm</button>' +
+          "</div>" +
+          '<div class="listen-hint">🎧 Nghe câu tiếng Hàn rồi chọn nghĩa đúng. Chưa trả lời thì câu tiếng Hàn và đáp án vẫn ẩn nhé!</div>';
+      }
+      html += '<div class="choices" id="choicesBox-' + esc(scope) + '">';
       for (var i = 0; i < item.choices.length; i++) {
         var cls = "choice-btn";
         if (answered) {
@@ -1168,7 +2304,7 @@
         }
         html += '<button type="button" class="' + cls + '" data-act="answer" data-scope="' + esc(scope) + '" data-idx="' + i + '"' + (answered ? " disabled" : "") + ">" +
           '<span class="choice-key">' + "ABCD".charAt(i) + "</span>" +
-          '<span class="choice-text" lang="ko">' + esc(item.choices[i]) + "</span>" +
+          '<span class="choice-text">' + esc(item.choices[i]) + "</span>" +
           "</button>";
       }
       html += "</div>";
@@ -1180,24 +2316,25 @@
       return html;
     }
 
-    /* =====================================================================
-       7. TAB 1 — Học hôm nay (15 câu)
-    ===================================================================== */
-    function updateTodayStats() {
-      var p = loadProgress();
-      var seen = Object.keys(p.items || {}).length;
-      var el;
-      if ((el = $("statStreak"))) el.textContent = String(p.streak || 0);
-      if ((el = $("statSeen"))) el.textContent = String(seen);
-      if ((el = $("statKnown"))) el.textContent = String(countKnown());
-      var startBtn = $("startDailyBtn");
-      if (startBtn) {
-        if (daily && daily.started && !daily.done && daily.idx > 0) {
-          startBtn.textContent = "▶ Học tiếp hôm nay (câu " + (daily.idx + 1) + "/15)";
-        } else {
-          startBtn.textContent = "▶ Bắt đầu học hôm nay (15 câu)";
-        }
-      }
+    function revealHtml(item, chosenIdx, scope, isLast, savedNote) {
+      var ok = chosenIdx === item.answer;
+      var verdict = ok ? "🎉 Đúng rồi! Giỏi quá!" : "💛 Chưa đúng, mình nhớ lại nhé!";
+      return '<div class="reveal" id="revealBox-' + esc(scope) + '" data-scope="' + esc(scope) + '">' +
+        '<div class="verdict ' + (ok ? "ok" : "bad") + '" id="revealVerdict-' + esc(scope) + '">' + verdict + "</div>" +
+        '<div class="reveal-ko" lang="ko">' + esc(item.korean) + "</div>" +
+        '<div class="reveal-pron">' + esc(item.romaji) + " · cách đọc: " + esc(item.viPron) + "</div>" +
+        '<div class="reveal-mean">👉 ' + esc(item.meaningVi) + "</div>" +
+        '<div class="audio-row">' +
+          '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(item.korean) + '">🔊 Nghe</button>' +
+          '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(item.korean) + '">🐢 Nghe chậm</button>' +
+        "</div>" +
+        (savedNote ? '<div class="saved-note" id="savedNote-' + esc(scope) + '">📒 Từ này đã được lưu vào Sổ từ → mục “Cần ôn lại” để mình ôn thêm nhé!</div>' : "") +
+        '<div class="tip-box">💡 ' + esc(item.tipVi) + "</div>" +
+        '<div class="example-box"><div class="ex-ko">Ví dụ: <b lang="ko">' + esc(item.exampleKo) + "</b></div>" +
+        '<div class="ex-vi">' + esc(item.exampleVi) + "</div></div>" +
+        '<button type="button" class="btn-next" id="nextBtn-' + esc(scope) + '" data-act="next" data-scope="' + esc(scope) + '">' +
+          (isLast ? "Xem kết quả 🎉" : "Câu tiếp theo →") + "</button>" +
+        "</div>";
     }
 
     function missedListHtml(ids) {
@@ -1205,11 +2342,11 @@
       for (var i = 0; i < ids.length; i++) {
         if (seen[ids[i]]) continue;
         seen[ids[i]] = true;
-        var it = BANK_BY_ID[ids[i]];
+        var it = POOL_BY_ID[ids[i]];
         if (it) out.push(it);
       }
       if (!out.length) return "";
-      var html = '<div class="missed-block"><div class="missed-title">📒 Những từ mình chưa nhớ (đã lưu vào Sổ từ vựng → Cần ôn lại):</div>';
+      var html = '<div class="missed-block"><div class="missed-title">📒 Những từ mình chưa nhớ (đã lưu vào Sổ từ → Cần ôn lại):</div>';
       for (var j = 0; j < out.length; j++) {
         var m = out[j];
         html += '<div class="missed-row">' +
@@ -1223,6 +2360,161 @@
       }
       html += "</div>";
       return html;
+    }
+
+    function renderLessonQuiz(L) {
+      var box = $("subContent");
+      var s = ensureQuizState(L);
+      if (s.done) {
+        var p = loadProgress();
+        var lp = ensureLessonProg(p, L.id);
+        var score = s.correct;
+        var total = L.quiz.length;
+        var msg = score >= Math.ceil(total * 0.9) ? "Xuất sắc! Mẹ nắm chắc bài này rồi! 🌟"
+          : score >= Math.ceil(total * 0.7) ? "Rất tốt! Ôn lại vài từ sai là nhớ hết ngay! 💪"
+          : "Cố gắng lắm rồi! Mình nghe lại bài hội thoại rồi thử lại nhé! 🌱";
+        var missed = missedListHtml(s.wrongIds || []);
+        box.innerHTML = '<div class="result-card" id="lessonQuizResult">' +
+          '<div class="result-emoji">' + esc(L.icon) + "</div>" +
+          '<h2 class="result-title">Hoàn thành bài kiểm tra Bài ' + pad2(L.no) + "!</h2>" +
+          '<div class="result-score">Đúng <b>' + score + "</b>/" + total + " câu</div>" +
+          '<div class="result-msg">' + msg + " · Điểm cao nhất: " + Math.max(lp.best || 0, score) + "/" + total + "</div>" +
+          (missed || '<div class="all-good">✨ Không có câu nào sai! Tuyệt quá!</div>') +
+          '<div class="result-actions">' +
+            '<button type="button" class="btn-primary" data-act="quiz-retry">🔁 Làm lại bài kiểm tra</button>' +
+            '<button type="button" class="btn-ghost" data-act="back-lessons">← Danh sách bài học</button>' +
+          "</div>" +
+        "</div>";
+        return;
+      }
+      var item = L.quiz[s.idx];
+      if (!item) { s.done = true; renderLessonQuiz(L); return; }
+      box.innerHTML = renderQuizCard(item, { idx: s.idx, total: L.quiz.length, chosen: s.chosen }, "quiz");
+    }
+
+    function finishLessonQuiz() {
+      var L = LESSON_BY_ID[quizState.lessonId];
+      quizState.done = true;
+      var p = loadProgress();
+      var lp = ensureLessonProg(p, L.id);
+      lp.done.quiz = true;
+      if (quizState.correct > lp.best) lp.best = quizState.correct;
+      lp.lastAt = Date.now();
+      saveProgress(p);
+      setLast(L.id, "quiz");
+      renderLessonQuiz(L);
+      updateLessonHeader();
+    }
+
+    function currentSession(scope) {
+      if (scope === "daily") return daily;
+      return quizState;
+    }
+    function itemFor(scope, session) {
+      if (!session) return null;
+      if (scope === "daily") return POOL_BY_ID[session.ids[session.idx]];
+      var L = LESSON_BY_ID[session.lessonId];
+      return L ? L.quiz[session.idx] : null;
+    }
+
+    function handleAnswer(scope, idx) {
+      var s = currentSession(scope);
+      if (!s || s.done || s.chosen !== null) return;
+      var item = itemFor(scope, s);
+      if (!item || idx < 0 || idx >= item.choices.length) return;
+      s.chosen = idx;
+      var ok = idx === item.answer;
+      if (ok) s.correct += 1;
+      else { s.wrong += 1; s.wrongIds.push(item.id); }
+      recordAnswer(item, ok);
+      if (!ok) addMissedWord(item);
+      if (scope === "daily") { saveDaily(s); renderToday(); }
+      else renderLessonQuiz(LESSON_BY_ID[s.lessonId]);
+      scrollRevealIntoView(scope);
+    }
+
+    function scrollRevealIntoView(scope) {
+      setTimeout(function () {
+        try {
+          var r = document.getElementById("revealBox-" + scope);
+          if (r && typeof r.scrollIntoView === "function") r.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (e) {}
+      }, 80);
+    }
+
+    function handleNext(scope) {
+      var s = currentSession(scope);
+      if (!s || s.done || s.chosen === null) return;
+      var total = (scope === "daily") ? s.ids.length : LESSON_BY_ID[s.lessonId].quiz.length;
+      if (s.idx < total - 1) {
+        s.idx += 1; s.chosen = null;
+        if (scope === "daily") { saveDaily(s); renderToday(); } else renderLessonQuiz(LESSON_BY_ID[s.lessonId]);
+      } else {
+        if (scope === "daily") { s.done = true; completeDaily(); saveDaily(s); renderToday(); }
+        else finishLessonQuiz();
+      }
+      scrollTop();
+    }
+
+    /* =====================================================================
+       13. Tab Hom nay — 15 cau on tap (12 bai + nguon thuc te), de tang dan
+    ===================================================================== */
+    function buildDailyIds(dateKey) {
+      var rnd = mulberry32(hashStr("vnko-daily-v2:" + dateKey));
+      var ids = [];
+      var levels = [1, 2, 3];
+      for (var li = 0; li < levels.length; li++) {
+        var lv = levels[li];
+        var pool = POOL.filter(function (q) { return q.level === lv; });
+        var picked = shuffleWith(pool, rnd).slice(0, 5);
+        for (var i = 0; i < picked.length; i++) if (ids.indexOf(picked[i].id) === -1) ids.push(picked[i].id);
+      }
+      if (ids.length < 15) {
+        var rest = shuffleWith(POOL, rnd);
+        for (var r = 0; r < rest.length && ids.length < 15; r++) if (ids.indexOf(rest[r].id) === -1) ids.push(rest[r].id);
+      }
+      return ids.slice(0, 15);
+    }
+
+    function ensureDaily() {
+      var tk = todayKey();
+      var d = loadDaily();
+      if (!d || d.date !== tk || d.ids.length !== 15) {
+        d = { date: tk, ids: buildDailyIds(tk), idx: 0, correct: 0, wrong: 0, wrongIds: [], chosen: null, started: false, done: false };
+        saveDaily(d);
+      }
+      if (typeof d.chosen === "undefined") d.chosen = null;
+      if (typeof d.started !== "boolean") d.started = (d.idx > 0 || d.done);
+      if (!Array.isArray(d.wrongIds)) d.wrongIds = [];
+      return d;
+    }
+
+    function completeDaily() {
+      var p = loadProgress();
+      if (p.lastDoneDate !== daily.date) {
+        p.streak = (p.lastDoneDate === dateKeyOffset(-1)) ? (p.streak || 0) + 1 : 1;
+        p.lastDoneDate = daily.date;
+        p.daysDone = (p.daysDone || 0) + 1;
+        saveProgress(p);
+      }
+    }
+
+    function updateTodayStats() {
+      var p = loadProgress();
+      var seen = Object.keys(p.items || {}).length;
+      if ($("statStreak")) $("statStreak").textContent = String(p.streak || 0);
+      if ($("statSeen")) $("statSeen").textContent = String(Math.min(seen, POOL.length));
+      if ($("statKnown")) $("statKnown").textContent = String(countKnown());
+      var startBtn = $("startDailyBtn");
+      if (startBtn) {
+        if (daily && daily.started && !daily.done) {
+          startBtn.textContent = "▶ Học tiếp hôm nay (câu " + Math.min(daily.idx + 1, daily.ids.length) + "/15)";
+        } else if (daily && daily.done) {
+          startBtn.textContent = "🔁 Ôn lại 15 câu hôm nay";
+        } else {
+          startBtn.textContent = "▶ Bắt đầu học hôm nay (15 câu)";
+        }
+      }
     }
 
     function renderDailyResult() {
@@ -1263,166 +2555,86 @@
         area.innerHTML = renderDailyResult();
         return;
       }
-      var item = BANK_BY_ID[daily.ids[daily.idx]];
+      var item = POOL_BY_ID[daily.ids[daily.idx]];
       if (!item) { daily.started = false; saveDaily(daily); hero.hidden = false; area.hidden = true; return; }
-      area.innerHTML = renderQuizCard(item, {
-        idx: daily.idx, total: daily.ids.length, chosen: daily.chosen
-      }, "daily");
+      area.innerHTML = renderQuizCard(item, { idx: daily.idx, total: daily.ids.length, chosen: daily.chosen }, "daily");
     }
 
     /* =====================================================================
-       8. TAB 4 — Theo chủ đề (6 chủ đề × 30 câu)
+       14. Tab Hangul — 7 phan theo giao trinh nhap mon Sejong
     ===================================================================== */
-    function renderTopics() {
-      var grid = $("unitGrid");
-      if (!grid) return;
-      var p = loadProgress();
-      var html = "";
-      for (var u = 0; u < UNITS.length; u++) {
-        var unit = UNITS[u];
-        var ids = [], done = 0, right = 0;
-        for (var i = 0; i < BANK.length; i++) {
-          if (BANK[i].unit !== unit.key) continue;
-          ids.push(BANK[i].id);
-          var st = p.items && p.items[BANK[i].id];
-          if (st) { done++; if (st.c > 0) right++; }
-        }
-        var col = UNIT_COLORS[unit.key] || { accent: "#254061", accentDark: "#254061", bg: "#E6ECF3" };
-        html += '<button type="button" class="unit-card" data-act="start-unit" data-unit="' + esc(unit.key) + '" ' +
-          'style="--accent:' + col.accent + ';--accent-dark:' + col.accentDark + ';--accent-bg:' + col.bg + '">' +
-          '<span class="unit-icon" aria-hidden="true">' + esc(unit.icon) + "</span>" +
-          '<span class="unit-body">' +
-            '<span class="unit-vi">' + esc(unit.labelVi) + "</span>" +
-            '<span class="unit-ko" lang="ko">' + esc(unit.labelKo) + "</span>" +
-            '<span class="unit-desc">' + esc(unit.descVi) + "</span>" +
-            '<span class="unit-meta">' + unit.count + " câu · Đã làm " + done + "/" + unit.count + " · ✓ " + right + " đúng</span>" +
-          "</span>" +
-        "</button>";
-      }
-      grid.innerHTML = html;
+    function guideSection(key) {
+      var secs = GUIDE.sections || [];
+      for (var i = 0; i < secs.length; i++) if (secs[i].key === key) return secs[i];
+      return secs[0] || null;
     }
 
-    function renderUnitQuiz() {
-      var area = $("unitQuizArea");
-      if (!area || !unitSession) return;
-      var total = unitSession.ids.length;
-      var u = null;
-      for (var i = 0; i < UNITS.length; i++) if (UNITS[i].key === unitSession.unit) u = UNITS[i];
-      if (unitSession.done) {
-        var score = unitSession.correct;
-        var msg = score >= Math.ceil(total * 0.86) ? "Xuất sắc! Chủ đề này Mẹ nắm chắc rồi! 🌟"
-          : score >= Math.ceil(total * 0.6) ? "Rất tốt! Ôn thêm các từ sai là nhớ hết ngay! 💪"
-          : "Cố gắng lắm rồi! Mình luyện lại chủ đề này thêm nhé! 🌱";
-        var missed = missedListHtml(unitSession.wrongIds || []);
-        area.innerHTML = '<div class="result-card" id="unitResult">' +
-          '<div class="result-emoji">' + esc(u ? u.icon : "📚") + "</div>" +
-          '<h2 class="result-title">Xong chủ đề ' + esc(u ? u.labelVi : "") + "!</h2>" +
-          '<div class="result-score">Đúng <b>' + score + "</b>/" + total + " câu</div>" +
-          '<div class="result-msg">' + msg + "</div>" +
-          (missed || '<div class="all-good">✨ Không có từ nào sai! Tuyệt quá!</div>') +
-          '<div class="result-actions">' +
-            '<button type="button" class="btn-primary" data-act="retry-unit" data-scope="unit">🔁 Làm lại chủ đề này</button>' +
-            '<button type="button" class="btn-ghost" data-act="back-topics">📚 Chọn chủ đề khác</button>' +
-          "</div>" +
-        "</div>";
-        return;
-      }
-      var item = BANK_BY_ID[unitSession.ids[unitSession.idx]];
-      if (!item) return;
-      area.innerHTML = renderQuizCard(item, {
-        idx: unitSession.idx, total: total, chosen: unitSession.chosen
-      }, "unit");
-    }
-
-    function startUnit(unitKey) {
-      var ids = [];
-      for (var lvl = 1; lvl <= 3; lvl++) {
-        for (var i = 0; i < BANK.length; i++) if (BANK[i].unit === unitKey && BANK[i].level === lvl) ids.push(BANK[i].id);
-      }
-      if (!ids.length) return;
-      unitSession = { unit: unitKey, ids: ids, idx: 0, correct: 0, wrong: 0, wrongIds: [], chosen: null, done: false };
-      $("topicsList").hidden = true;
-      $("unitDrill").hidden = false;
-      renderUnitQuiz();
-      scrollTop();
-    }
-
-    function showTopicsList() {
-      unitSession = null;
-      var d = $("unitDrill"), l = $("topicsList");
-      if (d) d.hidden = true;
-      if (l) l.hidden = false;
-      renderTopics();
-      scrollTop();
-    }
-
-    function scrollTop() {
-      try { window.scrollTo(0, 0); } catch (e) {}
-    }
-
-    /* =====================================================================
-       9. TAB 2 — 한글 (자모음)
-    ===================================================================== */
-    function audioRowHtml(speakText) {
-      return '<div class="audio-row">' +
-        '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(speakText) + '">🔊 Nghe</button>' +
-        '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(speakText) + '">🐢 Nghe chậm</button>' +
-      "</div>";
-    }
-
-    function hangulCardHtml(c, kind) {
-      var cls = "hg-card is-" + kind;
-      var speak = c.sampleKo || c.hangul;
-      var html = '<div class="' + cls + '" data-hg="' + esc(c.hangul) + '" data-kind="' + kind + '">' +
-        '<div class="hg-letter" lang="ko" aria-hidden="true">' + esc(c.hangul) + "</div>" +
-        '<div class="hg-info">';
-      if (kind === "consonant" || kind === "vowel") {
-        html += '<div class="hg-name">Tên chữ: <b lang="ko">' + esc(c.nameKo || c.hangul) + "</b>" + (c.nameRomaji ? " (" + esc(c.nameRomaji) + ")" : "") + "</div>";
-        html += '<div class="hg-romaji">' + esc(c.romaji) + "</div>";
-        html += '<div class="hg-pron"><span class="lbl">Cách đọc gần đúng</span><b>' + esc(c.viPron) + "</b></div>";
-        html += '<div class="hg-tip">💡 ' + esc(c.tipVi) + "</div>";
-        html += '<div class="hg-ex">Ví dụ: <b lang="ko">' + esc(c.exampleKo) + '</b> <span class="ex-vi-inline">— ' + esc(c.exampleVi) + "</span></div>";
-        html += '<div class="hg-sample">🔊 Nghe âm mẫu: <b lang="ko">' + esc(speak) + "</b></div>";
-      } else if (kind === "syllable") {
-        html += '<div class="hg-name">Ghép: <b>' + esc(c.parts || "") + "</b></div>";
-        html += '<div class="hg-romaji">' + esc(c.romaji) + "</div>";
-        html += '<div class="hg-pron"><span class="lbl">Cách đọc gần đúng</span><b>' + esc(c.viPron) + "</b></div>";
-        html += '<div class="hg-tip">💡 ' + esc(c.tipVi) + "</div>";
-        html += '<div class="hg-ex">Ví dụ: <b lang="ko">' + esc(c.exampleKo) + '</b> <span class="ex-vi-inline">— ' + esc(c.exampleVi) + "</span></div>";
-      } else {
-        html += '<div class="hg-romaji" lang="ko">' + esc(c.hangul) + " <span style=\"font-size:13px;color:var(--ink-muted);font-weight:700\">" + esc(c.romaji) + "</span></div>";
-        html += '<div class="hg-pron"><span class="lbl">Nghĩa · cách đọc gần đúng</span><b>' + esc(c.meaningVi) + "</b> · " + esc(c.viPron) + "</div>";
-        html += '<div class="hg-tip">💡 ' + esc(c.tipVi) + "</div>";
-        html += '<div class="hg-ex">Ví dụ: <b lang="ko">' + esc(c.exampleKo) + '</b> <span class="ex-vi-inline">— ' + esc(c.exampleVi) + "</span></div>";
-      }
-      html += "</div>" + audioRowHtml(speak) + "</div>";
-      return html;
-    }
-
-    function hangulSectionHtml(title, items, kind) {
-      if (!items || !items.length) return "";
-      var html = '<section class="hg-section" data-hg-section="' + kind + '">' +
-        '<h3 class="hg-section-title">' + esc(title) + " (" + items.length + ")</h3>" +
-        '<div class="hg-grid">';
-      for (var i = 0; i < items.length; i++) html += hangulCardHtml(items[i], kind);
-      html += "</div></section>";
-      return html;
-    }
-
-    function renderHangul() {
-      var intro = $("hangulIntro");
-      if (intro) intro.textContent = GUIDE.introVi || "Bấm vào bất kỳ chữ nào để nghe nhé!";
-      var wrap = $("hangulSections");
+    function renderHangulChips() {
+      var wrap = $("hangulChips");
       if (!wrap) return;
-      wrap.innerHTML =
-        hangulSectionHtml("🔹 Phụ âm", GUIDE.consonants || [], "consonant") +
-        hangulSectionHtml("🔸 Nguyên âm", GUIDE.vowels || [], "vowel") +
-        hangulSectionHtml("🧩 Ghép âm tiết", GUIDE.syllables || [], "syllable") +
-        hangulSectionHtml("📖 Từ thường gặp", GUIDE.words || [], "word");
+      var secs = GUIDE.sections || [];
+      var html = "";
+      for (var i = 0; i < secs.length; i++) {
+        var s = secs[i];
+        html += '<button type="button" role="tab" aria-selected="' + (s.key === hangulKey ? "true" : "false") + '" class="filter-chip' + (s.key === hangulKey ? " active" : "") + '" data-act="hg-sec" data-sec="' + esc(s.key) + '">' +
+          esc(s.icon + " " + (i + 1) + ". " + s.labelVi) + "</button>";
+      }
+      wrap.innerHTML = html;
+    }
+
+    function hangulCardHtml(sec, it) {
+      var kindCls = sec.key === "liaison" ? " is-liaison" : (sec.key === "batchim1" || sec.key === "batchim2" ? " is-batchim" : "");
+      var html = '<div class="hg-card' + kindCls + '" data-hg="' + esc(it.main) + '">' +
+        '<div class="hg-letter" lang="ko" aria-hidden="true">' + esc(it.main) + "</div>" +
+        '<div class="hg-info">';
+      if (it.name) html += '<div class="hg-name">' + esc(it.name) + "</div>";
+      if (it.badge) html += '<span class="hg-badge">' + esc(it.badge) + "</span>";
+      html += '<div class="hg-romaji">' + esc(it.romaji) + "</div>" +
+        '<div class="hg-pron"><span class="lbl">Cách đọc gần đúng</span><b>' + esc(it.viPron) + "</b></div>";
+      if (it.readKo) html += '<div class="hg-read">Đọc thành: <span lang="ko">' + esc(it.readKo) + "</span></div>";
+      html += '<div class="hg-tip">💡 ' + esc(it.tipVi) + "</div>" +
+        '<div class="hg-ex">Ví dụ: <b lang="ko">' + esc(it.exampleKo) + '</b> <span class="ex-vi-inline">— ' + esc(it.exampleVi) + "</span></div>";
+      if (it.words && it.words.length) {
+        html += '<div class="hg-words">';
+        for (var w = 0; w < it.words.length; w++) {
+          var wd = it.words[w];
+          html += '<button type="button" class="word-chip" data-act="speak" data-text="' + esc(wd[0]) + '">🔊 <span lang="ko">' + esc(wd[0]) + "</span> <small>" + esc(wd[1]) + "</small></button>";
+        }
+        html += "</div>";
+      }
+      html += "</div>" +
+        '<div class="audio-row">' +
+          '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(it.speak) + '">🔊 Nghe</button>' +
+          '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(it.speak) + '">🐢 Nghe chậm</button>' +
+        "</div>" +
+        '<div class="hg-follow">👂 Nghe rồi đọc to theo nhé!</div>' +
+      "</div>";
+      return html;
+    }
+
+    function renderHangulSection() {
+      var intro = $("hangulIntro");
+      if (intro) intro.textContent = GUIDE.introVi || "";
+      var wrap = $("hangulSections");
+      var sec = guideSection(hangulKey);
+      if (!wrap || !sec) return;
+      hangulKey = sec.key;
+      var html = '<section class="hg-section" data-hg-section="' + esc(sec.key) + '">' +
+        '<div class="hg-sec-intro">' + esc(sec.introVi) + "</div>";
+      var groups = sec.groups || [];
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g];
+        html += '<h3 class="hg-section-title">' + esc(grp.labelVi) + "</h3>" +
+          '<div class="hg-grid">';
+        for (var i = 0; i < grp.items.length; i++) html += hangulCardHtml(sec, grp.items[i]);
+        html += "</div>";
+      }
+      html += "</section>";
+      wrap.innerHTML = html;
     }
 
     /* =====================================================================
-       10. TAB 3 — Sổ từ vựng
+       15. Tab So tu — 259 tu cua 12 bai + tu tu them + tu cau sai
     ===================================================================== */
     function vocabCardHtml(e, st) {
       st = st || {};
@@ -1431,6 +2643,7 @@
       if (st.needReview) badges += '<span class="badge badge-review">🔁 Cần ôn lại</span>';
       if (st.known) badges += '<span class="badge badge-known">Đã thuộc ✓</span>';
       if (e.custom) badges += '<span class="badge badge-custom">✍️ Từ của tôi</span>';
+      if (e.saved) badges += '<span class="badge badge-custom">📌 Đã lưu</span>';
       if (e.auto) badges += '<span class="badge badge-auto">📒 Từ câu sai</span>';
       var pronLine = "";
       if (e.viPron) {
@@ -1446,7 +2659,7 @@
       }
       var cls = "vocab-card" + (st.known ? " is-known" : "") + (st.needReview ? " is-review" : "");
       return '<article class="' + cls + '" data-vid="' + esc(e.id) + '">' +
-        '<div class="vc-flip" role="button" tabindex="0" data-act="flip" data-vid="' + esc(e.id) + '" aria-expanded="' + (isFlip ? "true" : "false") + '" aria-label="Lật thẻ ' + esc(e.ko) + '">' +
+        '<div class="vc-flip" role="button" tabindex="0" data-act="flip" data-vid="' + esc(e.id) + '" aria-expanded="' + (isFlip ? "true" : "false") + '">' +
           '<div class="vc-front"' + (isFlip ? " hidden" : "") + ">" +
             '<div class="vc-cat">' + esc(e.catLabelVi || "") + "</div>" +
             '<div class="vc-ko" lang="ko">' + esc(e.ko) + "</div>" +
@@ -1454,8 +2667,7 @@
             (badges ? '<div class="vc-badges">' + badges + "</div>" : "") +
           "</div>" +
           '<div class="vc-back"' + (isFlip ? "" : " hidden") + ">" +
-            '<div class="vc-vi">' + esc(e.vi) + "</div>" +
-            pronLine + exLine +
+            '<div class="vc-vi">' + esc(e.vi) + "</div>" + pronLine + exLine +
             '<div class="vc-tapback">👆 Chạm để lật lại</div>' +
           "</div>" +
         "</div>" +
@@ -1463,31 +2675,31 @@
           '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(e.ko) + '">🔊 Nghe</button>' +
           '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(e.ko) + '">🐢 Nghe chậm</button>' +
         "</div>" +
-        '<button type="button" class="btn-know' + (st.known ? " on" : "") + '" data-act="know" data-vid="' + esc(e.id) + '" aria-pressed="' + (st.known ? "true" : "false") + '" aria-label="Đánh dấu đã thuộc: ' + esc(e.ko) + '">' +
-          (st.known ? "Đã thuộc ✓" : "○ Chưa thuộc · chạm khi đã nhớ") +
-        "</button>" +
+        '<button type="button" class="btn-know' + (st.known ? " on" : "") + '" data-act="know" data-vid="' + esc(e.id) + '" aria-pressed="' + (st.known ? "true" : "false") + '">' +
+          (st.known ? "Đã thuộc ✓" : "○ Chưa thuộc · chạm khi đã nhớ") + "</button>" +
+        (e.custom ? '<button type="button" class="btn-del-word" data-act="del-word" data-vid="' + esc(e.id) + '">🗑 Xóa từ này</button>' : "") +
       "</article>";
     }
 
     function renderVocab() {
       var entries = allVocabEntries();
       var vs = loadVocabState();
-      var counts = { all: entries.length, unlearned: 0, learned: 0, hard: 0, review: 0 };
+      var counts = { all: entries.length, review: 0, known: 0, custom: 0 };
       var i, st;
       for (i = 0; i < entries.length; i++) {
         st = vs[entries[i].id] || {};
-        if (st.known) counts.learned++; else counts.unlearned++;
-        if (st.needReview || (st.wrong || 0) > 0) counts.hard++;
-        if (st.needReview) counts.review++;
+        if (st.known) counts.known++;
+        if (st.needReview || (st.wrong || 0) > 0) counts.review++;
+        if (entries[i].custom || entries[i].saved) counts.custom++;
       }
-      var elText = $("vocabKnownCount"); if (elText) elText.textContent = String(counts.learned);
-      elText = $("vocabTotalCount"); if (elText) elText.textContent = String(counts.all);
-      elText = $("vocabReviewCount"); if (elText) elText.textContent = String(counts.review);
+      if ($("vocabKnownCount")) $("vocabKnownCount").textContent = String(counts.known);
+      if ($("vocabTotalCount")) $("vocabTotalCount").textContent = String(counts.all);
+      if ($("vocabReviewCount")) $("vocabReviewCount").textContent = String(counts.review);
 
       var chips = document.querySelectorAll("#vocabFilters .filter-chip");
       for (i = 0; i < chips.length; i++) {
         var f = chips[i].getAttribute("data-filter");
-        var label = f === "all" ? "Tất cả" : f === "unlearned" ? "Chưa thuộc" : f === "learned" ? "Đã thuộc" : "Hay sai";
+        var label = f === "all" ? "Tất cả" : f === "review" ? "Cần ôn lại" : f === "known" ? "Đã thuộc" : "Tự thêm";
         chips[i].textContent = label + " (" + (counts[f] || 0) + ")";
         chips[i].classList.toggle("active", f === vocabFilter);
       }
@@ -1496,9 +2708,9 @@
       for (i = 0; i < entries.length; i++) {
         st = vs[entries[i].id] || {};
         var show = true;
-        if (vocabFilter === "unlearned") show = !st.known;
-        else if (vocabFilter === "learned") show = !!st.known;
-        else if (vocabFilter === "hard") show = !!(st.needReview || (st.wrong || 0) > 0);
+        if (vocabFilter === "review") show = !!(st.needReview || (st.wrong || 0) > 0);
+        else if (vocabFilter === "known") show = !!st.known;
+        else if (vocabFilter === "custom") show = !!(entries[i].custom || entries[i].saved);
         if (show) list.push(entries[i]);
       }
       var listEl = $("vocabList"), emptyEl = $("vocabEmpty");
@@ -1507,15 +2719,16 @@
       listEl.innerHTML = html;
       if (!list.length) {
         emptyEl.hidden = false;
-        emptyEl.textContent = vocabFilter === "learned" ? "Chưa có từ nào được đánh dấu Đã thuộc. Học xong một từ thì chạm “Đã thuộc ✓” nhé!"
-          : vocabFilter === "hard" ? "Chưa có từ nào hay sai. Mẹ giỏi quá! 🌟"
-          : vocabFilter === "unlearned" ? "Tất cả từ đều đã thuộc rồi! Tuyệt vời! 🎉"
-          : "Chưa có từ nào. Chạm “＋ Thêm từ mới” để thêm từ nhé!";
+        emptyEl.textContent = vocabFilter === "known" ? "Chưa có từ nào được đánh dấu Đã thuộc. Học xong một từ thì chạm “Đã thuộc ✓” nhé!"
+          : vocabFilter === "review" ? "Chưa có từ nào cần ôn lại. Mẹ giỏi quá! 🌟"
+          : vocabFilter === "custom" ? "Chưa có từ tự thêm nào. Chạm “＋ Thêm từ mới” hoặc “＋ Lưu vào Sổ từ” ở phần Từ vựng nhé!"
+          : "Chưa có từ nào trong sổ.";
       } else {
         emptyEl.hidden = true;
         emptyEl.textContent = "";
       }
     }
+
     function toggleFlip(vid) {
       var card = document.querySelector('.vocab-card[data-vid="' + vid + '"]');
       flipped[vid] = !flipped[vid];
@@ -1537,6 +2750,17 @@
       showToast(s.known ? "Tuyệt! Đã đánh dấu “Đã thuộc ✓” rồi nhé!" : "Đã bỏ đánh dấu “Đã thuộc”.");
     }
 
+    function deleteCustomWord(vid) {
+      var custom = loadCustom();
+      var next = custom.filter(function (w) { return w.id !== vid; });
+      if (next.length !== custom.length) {
+        saveCustom(next);
+        if (flipped[vid]) delete flipped[vid];
+        renderVocab();
+        showToast("Đã xóa từ khỏi Sổ từ.");
+      }
+    }
+
     function toggleAddForm() {
       var form = $("addWordForm"), btn = $("addWordToggle");
       if (!form) return;
@@ -1544,6 +2768,12 @@
       form.hidden = !willShow;
       if (btn) btn.setAttribute("aria-expanded", willShow ? "true" : "false");
       if (willShow) { try { $("newKo").focus(); } catch (e) {} }
+    }
+
+    function hideAddForm() {
+      var form = $("addWordForm"), btn = $("addWordToggle");
+      if (form) form.hidden = true;
+      if (btn) btn.setAttribute("aria-expanded", "false");
     }
 
     function handleAddWordSubmit(e) {
@@ -1558,7 +2788,7 @@
       var custom = loadCustom();
       var w = {
         id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
-        cat: "custom", catLabelVi: "Từ của tôi", catLabelKo: "내 단어",
+        catLabelVi: "Từ của tôi",
         ko: ko, vi: vi, romaji: "",
         viPron: String($("newPron") ? $("newPron").value : "").trim(),
         exampleKo: String($("newExKo") ? $("newExKo").value : "").trim(),
@@ -1569,7 +2799,13 @@
       saveCustom(custom);
       var form = $("addWordForm");
       if (form) {
-        try { form.reset(); } catch (err) { $("newKo").value = ""; $("newVi").value = ""; $("newPron").value = ""; $("newExKo").value = ""; $("newExVi").value = ""; }
+        try { form.reset(); } catch (err) {
+          if ($("newKo")) $("newKo").value = "";
+          if ($("newVi")) $("newVi").value = "";
+          if ($("newPron")) $("newPron").value = "";
+          if ($("newExKo")) $("newExKo").value = "";
+          if ($("newExVi")) $("newExVi").value = "";
+        }
         form.hidden = true;
       }
       var btn = $("addWordToggle");
@@ -1581,10 +2817,11 @@
     }
 
     /* =====================================================================
-       11. Điều hướng tab & xử lý sự kiện (event delegation)
+       16. Dieu huong tab & xu ly su kien
     ===================================================================== */
-    function switchTab(tab) {
-      if (["today", "hangul", "vocab", "topics"].indexOf(tab) === -1) tab = "today";
+    function switchTab(tab, skipRender) {
+      if (["lessons", "hangul", "today", "vocab"].indexOf(tab) === -1) tab = "lessons";
+      if (activeTab === "lessons" && tab !== "lessons") cleanupDialogue();
       activeTab = tab;
       var panels = document.querySelectorAll(".tab-panel");
       for (var i = 0; i < panels.length; i++) panels[i].hidden = panels[i].getAttribute("data-panel") !== tab;
@@ -1594,58 +2831,83 @@
         navs[j].classList.toggle("active", on);
         navs[j].setAttribute("aria-selected", on ? "true" : "false");
       }
+      if (skipRender) return;
+      if (tab === "lessons") { if (currentLessonId) renderLessonDetail(); else renderLessonsHome(); }
+      if (tab === "hangul") { renderHangulChips(); renderHangulSection(); }
       if (tab === "today") renderToday();
       if (tab === "vocab") renderVocab();
-      if (tab === "topics") { if (!unitSession) { renderTopics(); } else { renderUnitQuiz(); } }
       scrollTop();
     }
 
-    function currentSession(scope) {
-      return scope === "daily" ? daily : unitSession;
-    }
-
-    function handleAnswer(scope, idx) {
-      var s = currentSession(scope);
-      if (!s || s.done || s.chosen !== null) return;
-      var item = BANK_BY_ID[s.ids[s.idx]];
-      if (!item || idx < 0 || idx >= item.choices.length) return;
-      s.chosen = idx;
-      var ok = idx === item.answer;
-      if (ok) s.correct += 1;
-      else { s.wrong += 1; s.wrongIds.push(item.id); }
-      recordAnswer(item, ok);
-      if (!ok) addMissedWord(item);
-      if (scope === "daily") { saveDaily(s); renderToday(); }
-      else renderUnitQuiz();
-      scrollRevealIntoView(scope);
-    }
-
-    function scrollRevealIntoView(scope) {
-      setTimeout(function () {
-        try {
-          var r = document.getElementById("revealBox-" + scope);
-          if (r && typeof r.scrollIntoView === "function") r.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        } catch (e) {}
-      }, 80);
-    }
-
-    function handleNext(scope) {
-      var s = currentSession(scope);
-      if (!s || s.done || s.chosen === null) return;
-      if (s.idx < s.ids.length - 1) {
-        s.idx += 1; s.chosen = null;
-        if (scope === "daily") { saveDaily(s); renderToday(); } else renderUnitQuiz();
-      } else {
-        s.done = true;
-        if (scope === "daily") { completeDaily(); saveDaily(s); renderToday(); } else renderUnitQuiz();
-      }
+    function switchSub(sub) {
+      if (!LESSON_BY_ID[currentLessonId]) return;
+      if (currentSub === "dialogue") cleanupDialogue();
+      currentSub = findSub(sub) ? sub : "vocab";
+      setLast(currentLessonId, currentSub);
+      renderSubTabs();
+      renderSubContent();
       scrollTop();
     }
 
-    function handleAction(act, el, e) {
+    function handleCompleteSub() {
+      if (!currentLessonId) return;
+      if (currentSub === "dialogue") { stopDlg(true); }
+      markSubDone(currentLessonId, currentSub);
+      var s = findSub(currentSub);
+      showToast("Đã đánh dấu hoàn thành phần " + (s ? s.labelVi : "") + " ✓");
+      updateLessonHeader();
+      renderSubContent();
+    }
+
+    function handleAction(act, el) {
       if (act === "tab") { switchTab(el.getAttribute("data-tab")); return; }
+      if (act === "open-lesson") { openLesson(el.getAttribute("data-lesson"), "vocab"); return; }
+      if (act === "back-lessons") { backToLessons(); return; }
+      if (act === "resume") {
+        var p = loadProgress();
+        if (p.last && LESSON_BY_ID[p.last.lesson]) openLesson(p.last.lesson, p.last.sub || "vocab");
+        else if (LESSONS.length) openLesson(LESSONS[0].id, "vocab");
+        return;
+      }
+      if (act === "sub") { switchSub(el.getAttribute("data-sub")); return; }
+      if (act === "complete-sub") { handleCompleteSub(); return; }
+      if (act === "hg-sec") {
+        hangulKey = el.getAttribute("data-sec") || "vowels";
+        renderHangulChips();
+        renderHangulSection();
+        return;
+      }
+      if (act === "speak") {
+        var txt = el.getAttribute("data-text") || "";
+        var slow = el.getAttribute("data-slow") === "1";
+        speakKorean(txt, slow);
+        el.classList.add("speaking");
+        setTimeout(function () { el.classList.remove("speaking"); }, 700);
+        return;
+      }
+      if (act === "speak-q") {
+        var qid = el.getAttribute("data-qid");
+        var q = POOL_BY_ID[qid];
+        if (q) {
+          speakKorean(q.korean, el.getAttribute("data-slow") === "1");
+          el.classList.add("speaking");
+          setTimeout(function () { el.classList.remove("speaking"); }, 700);
+        }
+        return;
+      }
+      if (act === "save-word") {
+        var L = LESSON_BY_ID[currentLessonId];
+        var idx = parseInt(el.getAttribute("data-idx"), 10);
+        if (L && L.vocab[idx]) toggleSaveWord(L.vocab[idx]);
+        return;
+      }
+      if (act === "flip") { toggleFlip(el.getAttribute("data-vid")); return; }
+      if (act === "know") { toggleKnown(el.getAttribute("data-vid")); return; }
+      if (act === "del-word") { deleteCustomWord(el.getAttribute("data-vid")); return; }
+      if (act === "filter") { vocabFilter = el.getAttribute("data-filter") || "all"; renderVocab(); return; }
+      if (act === "toggle-add") { toggleAddForm(); return; }
       if (act === "start-daily") {
-        if (!daily.started) {
+        if (!daily.started || daily.done) {
           daily.started = true; daily.idx = 0; daily.correct = 0; daily.wrong = 0; daily.wrongIds = []; daily.chosen = null; daily.done = false;
           saveDaily(daily);
         }
@@ -1661,35 +2923,77 @@
       if (act === "go-vocab") { switchTab("vocab"); return; }
       if (act === "answer") { handleAnswer(el.getAttribute("data-scope"), parseInt(el.getAttribute("data-idx"), 10)); return; }
       if (act === "next") { handleNext(el.getAttribute("data-scope")); return; }
-      if (act === "speak") {
-        var txt = el.getAttribute("data-text") || "";
-        var slow = el.getAttribute("data-slow") === "1";
-        speakKorean(txt, slow);
-        el.classList.add("speaking");
-        setTimeout(function () { el.classList.remove("speaking"); }, 700);
+      if (act === "quiz-retry") { quizState = null; renderSubContent(); return; }
+      /* Dialogue engine actions */
+      if (act === "dlg-play") { dlgPlayAll(); return; }
+      if (act === "dlg-shadow") { dlgShadow(); return; }
+      if (act === "dlg-pause") { dlgPause(); return; }
+      if (act === "dlg-resume") { dlgResume(); return; }
+      if (act === "dlg-stop") { stopDlg(false); setDlgStatus("⏹ Đã dừng."); syncDlgUI(); return; }
+      if (act === "dlg-speed") { dlgSetSpeed(Number(el.getAttribute("data-speed"))); return; }
+      if (act === "dlg-role") { dlgSetRole(el.getAttribute("data-role") || ""); return; }
+      if (act === "toggle-vi") { dlgToggleVi(); return; }
+      if (act === "line-play") { dlgLinePlay(parseInt(el.getAttribute("data-idx"), 10), el.getAttribute("data-slow") === "1"); return; }
+      if (act === "line-x3") { dlgLineX3(parseInt(el.getAttribute("data-idx"), 10)); return; }
+      if (act === "reveal-line") { dlgReveal(parseInt(el.getAttribute("data-idx"), 10)); return; }
+      if (act === "read-done") { dlgToggleRead(parseInt(el.getAttribute("data-idx"), 10)); return; }
+      if (act === "rec-start") { startRecording(); return; }
+      if (act === "rec-stop") { stopRecording(); return; }
+      if (act === "rec-play") { playRecording(); return; }
+      if (act === "rec-model") { dlgPlayAll(); return; }
+      /* Practice actions */
+      if (act === "tok") {
+        var Lp = LESSON_BY_ID[currentLessonId];
+        if (!Lp) return;
+        var pid = el.getAttribute("data-pid");
+        var ti = parseInt(el.getAttribute("data-ti"), 10);
+        var pItem = pracById(Lp.id, pid);
+        var sItem = getPracState(Lp.id).items[pid];
+        if (!pItem || !sItem || (sItem.checked && sItem.correct)) return;
+        if (sItem.picked.indexOf(ti) >= 0 || sItem.picked.length >= pItem.tokens.length) return;
+        sItem.picked.push(ti);
+        sItem.checked = false; sItem.correct = false;
+        renderSubContent();
         return;
       }
-      if (act === "start-unit") { startUnit(el.getAttribute("data-unit")); return; }
-      if (act === "back-topics") { showTopicsList(); return; }
-      if (act === "retry-unit") {
-        if (!unitSession) return;
-        unitSession.idx = 0; unitSession.correct = 0; unitSession.wrong = 0; unitSession.wrongIds = []; unitSession.chosen = null; unitSession.done = false;
-        renderUnitQuiz();
+      if (act === "prac-del") {
+        var Ld = LESSON_BY_ID[currentLessonId];
+        if (!Ld) return;
+        var sD = getPracState(Ld.id).items[el.getAttribute("data-pid")];
+        if (!sD || (sD.checked && sD.correct)) return;
+        sD.picked.pop();
+        sD.checked = false; sD.correct = false;
+        renderSubContent();
         return;
       }
-      if (act === "flip") { toggleFlip(el.getAttribute("data-vid")); return; }
-      if (act === "know") { toggleKnown(el.getAttribute("data-vid")); return; }
-      if (act === "filter") { vocabFilter = el.getAttribute("data-filter") || "all"; renderVocab(); return; }
-      if (act === "toggle-add") { toggleAddForm(); return; }
+      if (act === "prac-reset") {
+        var Lr = LESSON_BY_ID[currentLessonId];
+        if (!Lr) return;
+        var sR = getPracState(Lr.id).items[el.getAttribute("data-pid")];
+        if (!sR || (sR.checked && sR.correct)) return;
+        sR.picked = []; sR.chosen = null; sR.checked = false; sR.correct = false;
+        renderSubContent();
+        return;
+      }
+      if (act === "prac-fill") {
+        var Lf = LESSON_BY_ID[currentLessonId];
+        if (!Lf) return;
+        var pidF = el.getAttribute("data-pid");
+        var sF = getPracState(Lf.id).items[pidF];
+        if (!sF || (sF.checked && sF.correct)) return;
+        sF.chosen = parseInt(el.getAttribute("data-idx"), 10);
+        sF.checked = false; sF.correct = false;
+        renderSubContent();
+        return;
+      }
+      if (act === "prac-check") { checkPractice(el.getAttribute("data-pid")); return; }
     }
 
     document.addEventListener("click", function (e) {
       var el = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
       if (!el) return;
-      // Nút giọng đọc bên trong thẻ lật từ vựng: chỉ phát âm, không lật thẻ
-      var act = el.getAttribute("data-act");
       if (el.disabled) return;
-      handleAction(act, el, e);
+      handleAction(el.getAttribute("data-act"), el, e);
     });
 
     document.addEventListener("keydown", function (e) {
@@ -1703,22 +3007,37 @@
 
     var addForm = $("addWordForm");
     if (addForm) addForm.addEventListener("submit", handleAddWordSubmit);
+    var addCancel = $("addWordCancel");
+    if (addCancel) addCancel.addEventListener("click", function () { hideAddForm(); });
 
     /* =====================================================================
-       12. Khởi động
+       17. Khoi dong
     ===================================================================== */
     daily = ensureDaily();
-    renderHangul();
-    renderTopics();
+    renderHangulChips();
+    renderHangulSection();
+    renderLessonsHome();
     renderVocab();
     renderToday();
+    switchTab("lessons", true);
 
-    // Cho phép kiểm thử đọc trạng thái qua window (chỉ đọc, không ảnh hưởng gì)
     window.__VNKO_APP = {
-      version: "1.0",
+      version: "2.0",
       todayKey: todayKey,
       getDaily: function () { return JSON.parse(JSON.stringify(daily)); },
-      getVocabFilter: function () { return vocabFilter; }
+      getVocabFilter: function () { return vocabFilter; },
+      getLesson: function () { return currentLessonId; },
+      getSub: function () { return currentSub; },
+      getDlg: function () {
+        return {
+          mode: dlg.mode, idx: dlg.idx, playing: dlg.playing, paused: dlg.paused,
+          speed: dlg.speed, role: dlg.role, viHidden: dlg.viHidden,
+          countdownActive: dlg.countdownActive, countdownLeft: dlg.countdownLeft,
+          status: dlg.statusText, revealed: JSON.parse(JSON.stringify(dlg.revealed))
+        };
+      },
+      getRec: function () { return { state: rec.state, error: rec.error, hasUrl: !!rec.url }; },
+      getProgress: function () { return loadProgress(); }
     };
   })();
   </script>
