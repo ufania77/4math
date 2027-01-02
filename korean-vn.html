@@ -1658,7 +1658,9 @@
           '<div class="lv-ex"><div class="ex-ko" lang="ko">' + esc(v.exampleKo) + '</div><div class="ex-vi">' + esc(v.exampleVi) + "</div></div>" +
           '<div class="audio-row">' +
             '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(v.ko) + '">🔊 Nghe</button>' +
-            '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(v.ko) + '">🐢 Nghe chậm</button>' +
+            (v.exampleKo && String(v.exampleKo).trim()
+              ? '<button type="button" class="btn-audio slow" data-act="speak" data-text="' + esc(v.exampleKo) + '">💬 Nghe ví dụ</button>'
+              : '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(v.ko) + '">🐢 Nghe chậm</button>') +
           "</div>" +
           '<div class="speak-note">👂 Nghe xong, mẹ đọc to theo 2 lần nhé!</div>' +
           '<button type="button" class="btn-save-word' + (saved ? " on" : "") + '" data-act="save-word" data-idx="' + i + '" aria-pressed="' + (saved ? "true" : "false") + '">' +
@@ -2793,7 +2795,9 @@
         "</div>" +
         '<div class="vc-audio-row">' +
           '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(e.ko) + '">🔊 Nghe</button>' +
-          '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(e.ko) + '">🐢 Nghe chậm</button>' +
+          (e.exampleKo && String(e.exampleKo).trim()
+            ? '<button type="button" class="btn-audio slow" data-act="speak" data-text="' + esc(e.exampleKo) + '">💬 Nghe ví dụ</button>'
+            : '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(e.ko) + '">🐢 Nghe chậm</button>') +
         "</div>" +
         '<button type="button" class="btn-know' + (st.known ? " on" : "") + '" data-act="know" data-vid="' + esc(e.id) + '" aria-pressed="' + (st.known ? "true" : "false") + '">' +
           (st.known ? "Đã thuộc ✓" : "○ Chưa thuộc · chạm khi đã nhớ") + "</button>" +
