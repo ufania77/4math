@@ -22014,3 +22014,192 @@ window.KOREAN_VN_BANK = [
   "exampleVi": "Mẹ ơi, con bị cảm cúm rồi."
  }
 ];
+
+
+/* =====================================================================
+   Video bài giảng — YouTube chính thức (đã kiểm chứng 2027-01-02)
+   · Nguồn: playlist "세종한국어 1 (Sejong Korean Book 1)" của Prof. Yoon
+     (https://www.youtube.com/playlist?list=PL6D-YTosvGYq4BSGSUZom6etXcXcAu2Ym)
+   · Mỗi bài 1~2 video: Từ vựng + Hội thoại (Bài 11~12: Từ vựng + Nghe & Đọc)
+   · Cả 24 video đều đã kiểm tra oEmbed HTTP 200, đúng số bài và trang embed 200.
+   · Bài 00 (Hangul): playlist chính thức của Quỹ Sejong Hakdang
+     "세종한국어 입문" và "세종학당 한국어 초급 1" + On-line Sejong Hakdang (iksi.or.kr).
+   ===================================================================== */
+window.KOREAN_VN_VIDEOS = {
+ "playlists": {
+  "book1": "https://www.youtube.com/playlist?list=PL6D-YTosvGYq4BSGSUZom6etXcXcAu2Ym",
+  "hangul": "https://www.youtube.com/playlist?list=PLInPGbDZkjSR5KzjfXvWvc46IQ9UdiRna",
+  "beginner1": "https://www.youtube.com/playlist?list=PLInPGbDZkjSQH9i-TGuakAkBVp5St2Adx",
+  "onlineKsi": "https://www.iksi.or.kr"
+ },
+ "lessons": {
+  "L01": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "97x5mh70bsg",
+    "title": "세종한국어 Lesson 1 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "QV7QvtMREHM",
+    "title": "세종한국어 Lesson 1 Conversation 1"
+   }
+  ],
+  "L02": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "KHnsbFw3Oro",
+    "title": "세종한국어 Lesson 2 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "dO6HKva3oc8",
+    "title": "세종한국어 Lesson 2 Conversation 1"
+   }
+  ],
+  "L03": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "_U0OV2cL-Qc",
+    "title": "세종한국어 Lesson 3 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "9lrsKAPGuvI",
+    "title": "세종한국어 Lesson 3 Conversation 1"
+   }
+  ],
+  "L04": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "q1AvLDid36U",
+    "title": "세종한국어 1 Lesson 4 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "EemQ_OFJYBc",
+    "title": "세종한국어 1 Lesson 4 Conversation 1"
+   }
+  ],
+  "L05": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "kzJd2FY-gcY",
+    "title": "세종한국어 Lesson 5 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "_r_bMhm8tYk",
+    "title": "세종한국어 1 Lesson 5 Conversation1"
+   }
+  ],
+  "L06": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "YzswrRQg9ko",
+    "title": "세종한국어 1 Lesson 6 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "Y5qgRMyk6E8",
+    "title": "세종한국어 Lesson 6 Conversation 1"
+   }
+  ],
+  "L07": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "Oru4gbG-cnU",
+    "title": "세종한국어 1 Lesson 7 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "G_1GPvUwjts",
+    "title": "세종한국어 1 Lesson 7 Conversation 1"
+   }
+  ],
+  "L08": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "_NgsrN1fPNo",
+    "title": "세종한국어 1 Lesson 8 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "1XV6qyOAwL4",
+    "title": "세종한국어 1 Lesson 8 Conversation 1"
+   }
+  ],
+  "L09": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "kswdz_RA7Zs",
+    "title": "세종한국어 Lesson 9 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "EBgxvM3JyHo",
+    "title": "Sejong Korean Lesson 9 Conversation 1"
+   }
+  ],
+  "L10": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "Jc4jAAbdfcM",
+    "title": "세종한국어 1 Lesson 10 Vocabulary"
+   },
+   {
+    "kind": "conv",
+    "labelVi": "Hội thoại",
+    "id": "ciaxXHhOmiQ",
+    "title": "세종한국어 1 Lesson 10 Conversation 1"
+   }
+  ],
+  "L11": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "FxHIms17unk",
+    "title": "세종한국어 1 Lesson 11 Vocabulary and expressions"
+   },
+   {
+    "kind": "read",
+    "labelVi": "Nghe & Đọc",
+    "id": "JEt6U_sbvf0",
+    "title": "세종한국어 1 Lesson 11 Speaking and Reading"
+   }
+  ],
+  "L12": [
+   {
+    "kind": "vocab",
+    "labelVi": "Từ vựng",
+    "id": "P23LhOuvWtc",
+    "title": "Sejong Korean 1 Lesson 12 Vocabulary and expressions"
+   },
+   {
+    "kind": "read",
+    "labelVi": "Nghe & Đọc",
+    "id": "LYnM5EGgNxE",
+    "title": "세종한국어 1 Lesson 12 Speaking and Reading"
+   }
+  ]
+ }
+};

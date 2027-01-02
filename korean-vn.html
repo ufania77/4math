@@ -702,6 +702,50 @@
       background: var(--card-soft); font-size: 14px; font-weight: 700; color: var(--ink-muted); line-height: 1.5;
     }
 
+    /* Video bai giang (YouTube nhe, chi tai khi cham) */
+    .vid-card {
+      margin: 0 0 12px; padding: 11px 12px 12px; border-radius: 20px;
+      background: var(--card); border: 1.5px solid var(--pink-line);
+      box-shadow: 0 3px 0 var(--pink-lip);
+    }
+    .vid-card-top { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .vid-card-title { font-size: 13.5px; font-weight: 800; color: var(--pink-ink); letter-spacing: -0.01em; }
+    .vid-card-hint { margin: 0 0 9px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.45; overflow-wrap: anywhere; }
+    .vid-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vid-btn {
+      flex: 1 1 128px; min-height: 48px; padding: 9px 12px; border-radius: 15px;
+      border: 2px solid var(--line); background: var(--card-soft); color: var(--ink);
+      box-shadow: 0 3px 0 var(--lip); font-size: 14px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      line-height: 1.2; transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .vid-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
+    .vid-btn.on { background: var(--terra-bg); border-color: var(--pink-line); color: var(--pink-ink); box-shadow: 0 3px 0 var(--pink-lip); }
+    .vid-btn.on:active { box-shadow: 0 1px 0 var(--pink-lip); }
+    .vid-embed { margin-top: 10px; }
+    .vid-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 15px; overflow: hidden;
+      background: #000; border: 1.5px solid var(--line);
+    }
+    .vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .vid-open-row { display: flex; align-items: center; justify-content: flex-end; margin-top: 7px; }
+    .vid-open {
+      display: inline-flex; align-items: center; gap: 4px; min-height: 42px; padding: 6px 11px;
+      border-radius: 12px; border: 1.5px solid var(--line); background: var(--card-soft);
+      color: var(--ink); font-size: 12.5px; font-weight: 800; text-decoration: none;
+    }
+    .vid-open:active { background: var(--navy-soft); }
+    .vid-link-btn {
+      flex: 1 1 100%; min-height: 48px; padding: 9px 12px; border-radius: 15px;
+      border: 2px solid var(--line); background: var(--card-soft); color: var(--ink);
+      box-shadow: 0 3px 0 var(--lip); font-size: 13.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; line-height: 1.25; text-align: center; transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .vid-link-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
+    .vid-link-btn.primary { background: var(--terra-bg); border-color: var(--pink-line); color: var(--pink-ink); box-shadow: 0 3px 0 var(--pink-lip); }
+    .vid-link-btn.primary:active { box-shadow: 0 1px 0 var(--pink-lip); }
+
     /* Toast */
     .toast {
       position: fixed; left: 50%; bottom: calc(var(--bottom-nav-h) + 22px + env(safe-area-inset-bottom));
@@ -840,12 +884,22 @@
         <button type="button" class="btn-ghost back-btn" data-act="back-lessons">← Danh sách bài học</button>
         <div class="hero-card" id="lessonHead"></div>
         <div class="subtabs" id="subTabs" role="tablist" aria-label="Các bước học của bài"></div>
+        <div id="lessonVideo"></div>
         <div id="subContent"></div>
       </div>
     </section>
 
     <!-- TAB 2: Hangul -->
     <section id="tabHangul" class="tab-panel" data-panel="hangul" hidden>
+      <div class="vid-card" id="hangulVideoCard">
+        <div class="vid-card-top"><span class="vid-card-title">🎬 Video bài giảng</span></div>
+        <p class="vid-card-hint">Bài 00 · Học miễn phí tại On-line Sejong Hakdang (chính thức) hoặc xem playlist Hangul &amp; Sơ cấp 1 bên dưới nhé!</p>
+        <div class="vid-btns">
+          <a class="vid-link-btn primary" href="https://www.iksi.or.kr" target="_blank" rel="noopener noreferrer">🌐 On-line Sejong Hakdang (miễn phí)</a>
+          <a class="vid-link-btn" href="https://www.youtube.com/playlist?list=PLInPGbDZkjSR5KzjfXvWvc46IQ9UdiRna" target="_blank" rel="noopener noreferrer">▶ Playlist Hangul nhập môn (chính thức)</a>
+          <a class="vid-link-btn" href="https://www.youtube.com/playlist?list=PLInPGbDZkjSQH9i-TGuakAkBVp5St2Adx" target="_blank" rel="noopener noreferrer">▶ Playlist Sơ cấp 1 (chính thức)</a>
+        </div>
+      </div>
       <div class="section-head">
         <h2><span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="7" fill="#FDF3F7" stroke="#EE92B3" stroke-width="2"/><path d="M7 8.2h6.1v6.4M17.1 6.3v11.4M17.1 11.5h2.6" stroke="#C25C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Bảng chữ cái Hangul</h2>
         <p id="hangulIntro"></p>
@@ -946,6 +1000,7 @@
     var VOCAB = Array.isArray(window.KOREAN_VN_VOCAB) ? window.KOREAN_VN_VOCAB : [];
     var LEGACY = Array.isArray(window.KOREAN_VN_BANK) ? window.KOREAN_VN_BANK : [];
     var GUIDE = window.HANGUL_GUIDE || { sections: [], introVi: "" };
+    var VIDEOS = (window.KOREAN_VN_VIDEOS && window.KOREAN_VN_VIDEOS.lessons) || {};
 
     var LESSON_BY_ID = {};
     LESSONS.forEach(function (l) { LESSON_BY_ID[l.id] = l; });
@@ -1381,6 +1436,7 @@
     var activeTab = "lessons";
     var currentLessonId = null;
     var currentSub = "vocab";
+    var videoOpenId = null;
     var hangulKey = "vowels";
     var vocabFilter = "all";
     var flipped = {};
@@ -1537,6 +1593,7 @@
     function openLesson(lid, sub) {
       if (!LESSON_BY_ID[lid]) return;
       cleanupDialogue();
+      if (currentLessonId !== lid) videoOpenId = null;
       currentLessonId = lid;
       currentSub = sub && findSub(sub) ? sub : "vocab";
       if (activeTab !== "lessons") switchTab("lessons", true);
@@ -1554,6 +1611,9 @@
 
     function backToLessons() {
       cleanupDialogue();
+      videoOpenId = null;
+      var vbBox = $("lessonVideo");
+      if (vbBox) { vbBox.innerHTML = ""; vbBox.removeAttribute("data-lesson"); vbBox.removeAttribute("data-open"); }
       currentLessonId = null;
       $("lessonDetail").hidden = true;
       $("lessonsHome").hidden = false;
@@ -1588,7 +1648,72 @@
       if (!L) return;
       $("lessonHead").innerHTML = lessonHeadHtml(L);
       renderSubTabs();
+      renderLessonVideo(false);
       renderSubContent();
+    }
+
+    /* Video bai giang: chi tao iframe khi nguoi hoc cham nut (khong tai nang) */
+    function lessonVideosOf(lid) {
+      var arr = VIDEOS[lid];
+      return Array.isArray(arr) ? arr : [];
+    }
+
+    function videoEmbedUrl(id) {
+      return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0&modestbranding=1&playsinline=1&autoplay=1";
+    }
+
+    function renderLessonVideo(force) {
+      var box = $("lessonVideo");
+      if (!box) return;
+      var L = LESSON_BY_ID[currentLessonId];
+      if (!L) {
+        box.innerHTML = "";
+        box.removeAttribute("data-lesson");
+        box.removeAttribute("data-open");
+        return;
+      }
+      var vids = lessonVideosOf(L.id);
+      if (!vids.length) { box.innerHTML = ""; return; }
+      var openId = videoOpenId || "";
+      if (!force && box.getAttribute("data-lesson") === L.id && box.getAttribute("data-open") === openId) return;
+      var html = '<div class="vid-card" data-video-card="' + esc(L.id) + '">' +
+        '<div class="vid-card-top"><span class="vid-card-title">🎬 Video bài giảng</span></div>' +
+        '<p class="vid-card-hint">Xem video trước, rồi học từ vựng bên dưới nhé!</p>' +
+        '<div class="vid-btns">';
+      for (var i = 0; i < vids.length; i++) {
+        var v = vids[i];
+        var on = openId === v.id;
+        html += '<button type="button" class="vid-btn' + (on ? " on" : "") + '" data-act="vid-toggle" data-vid="' + esc(v.id) + '" aria-expanded="' + (on ? "true" : "false") + '">' +
+          (on ? "▼" : "▶") + " " + esc(v.labelVi || "Video") + "</button>";
+      }
+      html += "</div>";
+      if (openId) {
+        var openV = null;
+        for (var k = 0; k < vids.length; k++) if (vids[k].id === openId) openV = vids[k];
+        if (openV) {
+          html += '<div class="vid-embed">' +
+            '<div class="vid-frame"><iframe src="' + esc(videoEmbedUrl(openV.id)) + '" title="Video bài giảng: ' + esc(openV.labelVi || "") + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+            '<div class="vid-open-row"><a class="vid-open" href="https://www.youtube.com/watch?v=' + esc(openV.id) + '" target="_blank" rel="noopener noreferrer">↗ Mở trên YouTube</a></div>' +
+          "</div>";
+        }
+      }
+      html += "</div>";
+      box.innerHTML = html;
+      box.setAttribute("data-lesson", L.id);
+      box.setAttribute("data-open", openId);
+    }
+
+    function toggleLessonVideo(vid) {
+      if (!currentLessonId || !vid) return;
+      videoOpenId = (videoOpenId === vid) ? null : vid;
+      renderLessonVideo(true);
+    }
+
+    function closeLessonVideo() {
+      if (!videoOpenId && !($("lessonVideo") && $("lessonVideo").innerHTML)) return;
+      videoOpenId = null;
+      if (currentLessonId) renderLessonVideo(true);
+      else { var vb = $("lessonVideo"); if (vb) { vb.innerHTML = ""; vb.removeAttribute("data-lesson"); vb.removeAttribute("data-open"); } }
     }
 
     function updateLessonHeader() {
@@ -2962,7 +3087,7 @@
     ===================================================================== */
     function switchTab(tab, skipRender) {
       if (["lessons", "hangul", "today", "vocab"].indexOf(tab) === -1) tab = "lessons";
-      if (activeTab === "lessons" && tab !== "lessons") cleanupDialogue();
+      if (activeTab === "lessons" && tab !== "lessons") { cleanupDialogue(); closeLessonVideo(); }
       activeTab = tab;
       var panels = document.querySelectorAll(".tab-panel");
       for (var i = 0; i < panels.length; i++) panels[i].hidden = panels[i].getAttribute("data-panel") !== tab;
@@ -3011,6 +3136,7 @@
         return;
       }
       if (act === "sub") { switchSub(el.getAttribute("data-sub")); return; }
+      if (act === "vid-toggle") { toggleLessonVideo(el.getAttribute("data-vid")); return; }
       if (act === "complete-sub") { handleCompleteSub(); return; }
       if (act === "hg-sec") {
         hangulKey = el.getAttribute("data-sec") || "vowels";
