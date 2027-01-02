@@ -128,6 +128,11 @@
     .lock-btn:hover { background: var(--card-soft); border-color: var(--line-strong); color: var(--ink); }
     .lock-btn:active { transform: scale(0.96); }
 
+    @media (max-width: 480px) {
+      .member-card { gap: 12px; padding: 14px 16px 14px 20px; }
+      .mc-icon { width: 56px; height: 56px; font-size: 30px; border-radius: 16px; }
+      .mc-sub { font-size: 12.5px; }
+    }
     @media (max-height: 700px) {
       .cover { padding-top: 16px; padding-bottom: 10px; }
       .cover-title { font-size: 26px; }
