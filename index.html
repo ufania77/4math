@@ -10,27 +10,19 @@
   <title>우리 가족 학습관</title>
   <style>
     :root {
-      /* 📓 아이패드 학습노트 팔레트 (모든 과목과 같은 색) */
-      --paper: #F6F2E8;
-      --card: #FFFDF8;
-      --card-soft: #FBF8F0;
-      --line: #E2D9C8;
-      --line-strong: #CFC3AC;
-      --grid: #E5DEC9;
-      --ink: #22201E;
-      --ink-muted: #6E6659;
-      --navy: #254061;
-      --navy-dark: #1B3049;
-      --navy-soft: #E6ECF3;
-      --terra: #C25539;
-      --terra-dark: #9E3F27;
-      --terra-bg: #FBECE7;
-      --sage: #3F7D58;
-      --sage-dark: #2F6344;
-      --sage-bg: #E8F2EB;
-      --amber: #D99A26;
-      --amber-dark: #8A5F12;
-      --amber-bg: #FBF2DE;
+      /* 📱 공부앱 v2 팔레트 — 깔끔한 앱 캔버스 + 멤버 시그니처 컬러 */
+      --canvas: #F5F7FB;
+      --card: #FFFFFF;
+      --card-soft: #F7F9FC;
+      --line: #E5E9F0;
+      --line-strong: #CBD5E1;
+      --lip: #D8DFEA;
+      --ink: #0F172A;
+      --ink-muted: #64748B;
+      --coral: #FF6B4A; --coral-dark: #D94D2F; --coral-soft: #FFF0EC;
+      --blue: #2563EB; --blue-dark: #1D4ED8; --blue-soft: #EFF6FF;
+      --mint: #10B981; --mint-dark: #059669; --mint-soft: #ECFDF5;
+      --amber: #F59E0B; --red: #EF4444;
       --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
     }
 
@@ -40,13 +32,9 @@
       min-height: 100dvh;
       display: flex; flex-direction: column;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.92), transparent 44%),
-        radial-gradient(circle at 88% 92%, rgba(246, 240, 226, 0.95), transparent 46%),
-        linear-gradient(rgba(160, 143, 112, 0.11) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(160, 143, 112, 0.11) 1px, transparent 1px);
-      background-size: auto, auto, 24px 24px, 24px 24px;
+      background-color: var(--canvas);
+      background-image: radial-gradient(130% 55% at 50% 0%, #FFFFFF 0%, #EFF4FF 42%, rgba(245, 247, 251, 0) 78%);
+      background-repeat: no-repeat;
       color: var(--ink);
       font-family: var(--font);
       -webkit-font-smoothing: antialiased;
@@ -61,13 +49,21 @@
     /* ---------- 우리 가족 학습관 (커버) ---------- */
     .cover {
       width: 100%; max-width: 480px; margin: 0 auto;
-      padding: 26px 18px 16px;
-      flex: 1 1 auto; display: flex; flex-direction: column;
+      padding: 16px 18px 14px;
+      flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;
     }
-    .cover-head { text-align: center; padding: 6px 4px 0; }
+    .cover-head { text-align: center; padding: 2px 4px 0; }
+    .cover-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 13px; margin-bottom: 12px;
+      border-radius: 999px; background: var(--card);
+      border: 2px solid var(--line); box-shadow: 0 2px 0 var(--lip);
+      font-size: 12px; font-weight: 800; color: #475569; letter-spacing: 0.01em;
+      line-height: 1.4;
+    }
     .cover-title {
-      margin: 0; font-size: clamp(26px, 7.4vw, 34px); font-weight: 800; letter-spacing: -0.03em;
-      color: var(--navy); line-height: 1.25;
+      margin: 0; font-size: clamp(27px, 7.6vw, 34px); font-weight: 900; letter-spacing: -0.035em;
+      color: var(--ink); line-height: 1.22;
     }
     .cover-sub {
       margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-muted);
@@ -76,77 +72,78 @@
 
     .member-list {
       flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 16px;
-      margin: 22px 0; min-height: 0;
+      margin: 18px 0; min-height: 0;
     }
     .member-card {
       position: relative; overflow: hidden;
       display: flex; align-items: center; gap: 14px;
-      min-height: 112px; padding: 16px 18px 16px 22px;
-      background: var(--card); border: 1px solid var(--line); border-radius: 24px;
-      box-shadow: 0 6px 18px rgba(34, 32, 30, 0.06), 0 1px 3px rgba(34, 32, 30, 0.04);
+      min-height: 132px; padding: 16px 18px;
+      background: linear-gradient(135deg, #FFFFFF 50%, var(--accent-soft) 100%);
+      border: 2px solid var(--line); border-radius: 24px;
+      box-shadow: 0 4px 0 var(--lip), 0 12px 24px rgba(15, 23, 42, 0.06);
       text-decoration: none; color: inherit;
-      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
     }
-    .member-card::before {
-      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent);
-      opacity: 0.95;
+    .member-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--lip), 0 4px 10px rgba(15, 23, 42, 0.05);
     }
-    .member-card:active { transform: scale(0.985); }
-    .member-card:hover, .member-card:focus-visible {
-      border-color: var(--line-strong);
-      box-shadow: 0 10px 24px rgba(34, 32, 30, 0.09);
-      outline: none;
-    }
-    .member-card:focus-visible { box-shadow: 0 0 0 3px rgba(37, 64, 97, 0.22), 0 10px 24px rgba(34, 32, 30, 0.09); }
+    .member-card:hover { border-color: var(--accent); }
+    .member-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .mc-icon {
-      width: 60px; height: 60px; border-radius: 18px; flex-shrink: 0;
+      width: 62px; height: 62px; border-radius: 20px; flex-shrink: 0;
       display: grid; place-items: center;
-      background: var(--accent-bg); font-size: 32px; line-height: 1;
+      background: var(--accent); color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--accent-dark);
+      font-size: 31px; line-height: 1;
     }
     .mc-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
-    .mc-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; }
-    .mc-sub { font-size: 13px; font-weight: 700; color: var(--ink-muted); line-height: 1.4; }
+    .mc-name { font-size: 21px; font-weight: 900; letter-spacing: -0.025em; color: var(--ink); line-height: 1.25; }
+    .mc-sub { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.4; }
     .mc-arrow {
-      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
       display: grid; place-items: center;
-      background: var(--accent); color: #FFFDF8;
-      font-size: 22px; font-weight: 800; line-height: 1; padding-bottom: 2px;
-      box-shadow: 0 3px 8px rgba(34, 32, 30, 0.16);
+      background: var(--accent); color: #FFFFFF;
+      font-size: 23px; font-weight: 900; line-height: 1; padding-bottom: 2px;
+      box-shadow: 0 3px 0 var(--accent-dark);
     }
-    .member-card[data-member="mom"] { --accent: #C25539; --accent-bg: #FBECE7; }
-    .member-card[data-member="najeong"] { --accent: #254061; --accent-bg: #E6ECF3; }
-    .member-card[data-member="beomsu"] { --accent: #3F7D58; --accent-bg: #E8F2EB; }
+    .member-card[data-member="mom"] { --accent: #FF6B4A; --accent-dark: #D94D2F; --accent-soft: #FFF0EC; }
+    .member-card[data-member="najeong"] { --accent: #2563EB; --accent-dark: #1D4ED8; --accent-soft: #EFF6FF; }
+    .member-card[data-member="beomsu"] { --accent: #10B981; --accent-dark: #059669; --accent-soft: #ECFDF5; }
 
-    .cover-foot { display: flex; justify-content: center; padding: 2px 0; }
+    .cover-foot { display: flex; justify-content: center; padding: 2px 0 0; }
     .lock-btn {
       display: inline-flex; align-items: center; gap: 5px;
-      min-height: 40px; padding: 8px 16px; border-radius: 999px;
-      background: var(--card); border: 1px solid var(--line);
-      font-size: 13px; font-weight: 700; color: var(--ink-muted); cursor: pointer;
-      box-shadow: 0 1px 3px rgba(34, 32, 30, 0.05);
+      min-height: 40px; padding: 8px 18px; border-radius: 999px;
+      background: var(--card); border: 2px solid var(--line);
+      box-shadow: 0 3px 0 var(--lip);
+      font-size: 13px; font-weight: 800; color: #475569; cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
     }
-    .lock-btn:hover { background: var(--card-soft); border-color: var(--line-strong); color: var(--ink); }
-    .lock-btn:active { transform: scale(0.96); }
+    .lock-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+    .lock-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip); }
 
     @media (max-width: 480px) {
-      .member-card { gap: 11px; padding: 14px 15px 14px 20px; }
-      .mc-icon { width: 56px; height: 56px; font-size: 30px; border-radius: 16px; }
-      .mc-sub { font-size: 12px; }
+      .member-card { gap: 12px; padding: 14px 14px; min-height: 124px; }
+      .mc-icon { width: 58px; height: 58px; font-size: 29px; border-radius: 18px; }
+      .mc-name { font-size: 21px; }
+      .mc-sub { font-size: 12.5px; }
     }
-    @media (max-height: 700px) {
-      .cover { padding-top: 16px; padding-bottom: 10px; }
+    @media (max-height: 720px) {
+      .cover { padding-top: 12px; padding-bottom: 10px; }
+      .cover-pill { margin-bottom: 8px; }
       .cover-title { font-size: 26px; }
-      .member-list { gap: 12px; margin: 14px 0; }
-      .member-card { min-height: 98px; padding: 12px 16px 12px 20px; }
-      .mc-icon { width: 52px; height: 52px; font-size: 28px; border-radius: 15px; }
+      .member-list { gap: 12px; margin: 12px 0; }
+      .member-card { min-height: 106px; padding: 12px 14px; }
+      .mc-icon { width: 52px; height: 52px; font-size: 26px; border-radius: 16px; }
       .mc-name { font-size: 20px; }
     }
     @media (max-width: 360px) {
       .cover { padding-left: 14px; padding-right: 14px; }
-      .member-card { padding-left: 18px; padding-right: 14px; gap: 11px; }
-      .mc-icon { width: 52px; height: 52px; font-size: 28px; }
-      .mc-name { font-size: 20px; }
-      .mc-sub { font-size: 12px; }
+      .member-card { padding-left: 12px; padding-right: 12px; gap: 10px; }
+      .mc-icon { width: 50px; height: 50px; font-size: 25px; }
+      .mc-name { font-size: 19px; }
+      .mc-sub { font-size: 11.5px; }
       .mc-arrow { width: 34px; height: 34px; font-size: 20px; }
     }
   </style>
@@ -158,22 +155,20 @@
       position: fixed; inset: 0; z-index: 9999;
       display: flex; align-items: center; justify-content: center;
       padding: 24px;
-      background-color: #F6F2E8;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.9), transparent 45%),
-        radial-gradient(circle at 88% 92%, rgba(246, 240, 226, 0.95), transparent 46%);
+      background-color: #F5F7FB;
+      background-image: radial-gradient(130% 55% at 50% 0%, #FFFFFF 0%, #EFF4FF 42%, rgba(245, 247, 251, 0) 78%);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-      color: #22201E;
+      color: #0F172A;
       -webkit-font-smoothing: antialiased;
     }
     #familyLock.fl-hidden { display: none; }
     #familyLock .fl-card {
-      width: 100%; max-width: 420px;
-      background: #FFFDF8;
-      border: 1px solid #E2D9C8;
-      border-radius: 26px;
-      padding: 34px 28px 30px;
-      box-shadow: 0 14px 36px rgba(34, 32, 30, 0.09), 0 2px 6px rgba(34, 32, 30, 0.04);
+      width: 100%; max-width: 400px;
+      background: #FFFFFF;
+      border: 2px solid #E5E9F0;
+      border-radius: 28px;
+      padding: 32px 24px 26px;
+      box-shadow: 0 6px 0 #D8DFEA, 0 22px 44px rgba(15, 23, 42, 0.10);
       text-align: center;
       animation: fl-rise 0.32s ease both;
     }
@@ -187,42 +182,42 @@
       78% { transform: translateX(4px); }
     }
     #familyLock .fl-title {
-      font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #254061;
+      font-size: 24px; font-weight: 900; letter-spacing: -0.025em; color: #0F172A;
       margin: 0 0 8px; line-height: 1.3;
     }
     #familyLock .fl-sub {
-      font-size: 14px; font-weight: 600; color: #6E6659; margin: 0 0 24px;
+      font-size: 14px; font-weight: 600; color: #64748B; margin: 0 0 22px;
     }
     #familyLock .fl-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; }
     #familyLock .fl-dot {
       width: 16px; height: 16px; border-radius: 50%;
-      border: 2px solid #CFC3AC; background: transparent;
+      border: 2px solid #CBD5E1; background: transparent;
       transition: background 0.14s, border-color 0.14s, transform 0.14s;
     }
-    #familyLock .fl-dot.filled { background: #254061; border-color: #254061; transform: scale(1.08); }
+    #familyLock .fl-dot.filled { background: #2563EB; border-color: #2563EB; transform: scale(1.08); }
     #familyLock .fl-msg {
       min-height: 22px; margin: 0 0 16px;
-      font-size: 13.5px; font-weight: 700; color: #C25539;
+      font-size: 13.5px; font-weight: 700; color: #EF4444;
       letter-spacing: -0.01em;
     }
     #familyLock .fl-pad {
-      display: grid; grid-template-columns: repeat(3, 84px);
+      display: grid; grid-template-columns: repeat(3, 82px);
       gap: 12px; justify-content: center;
     }
     #familyLock .fl-key {
-      height: 68px; border-radius: 16px;
-      border: 1px solid #E2D9C8; background: #FFFDF8; color: #254061;
-      font-family: inherit; font-size: 28px; font-weight: 800; line-height: 1;
+      height: 66px; border-radius: 16px;
+      border: 2px solid #E5E9F0; background: #FFFFFF; color: #0F172A;
+      font-family: inherit; font-size: 28px; font-weight: 900; line-height: 1;
       cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
-      box-shadow: 0 2px 5px rgba(34, 32, 30, 0.05);
-      transition: background 0.1s, transform 0.08s, box-shadow 0.1s;
+      box-shadow: 0 3px 0 #D8DFEA;
+      transition: background 0.1s, transform 0.08s, box-shadow 0.08s;
     }
-    #familyLock .fl-key:hover { background: #F7F2E7; }
-    #familyLock .fl-key:active { transform: scale(0.95); background: #E9EEF4; box-shadow: none; }
-    #familyLock .fl-key:focus-visible { outline: 2px solid #254061; outline-offset: 2px; }
-    #familyLock .fl-key.fl-fn { font-size: 22px; color: #6E6659; }
+    #familyLock .fl-key:hover { background: #F8FAFC; }
+    #familyLock .fl-key:active { transform: translateY(2px); background: #EFF6FF; box-shadow: 0 1px 0 #D8DFEA; }
+    #familyLock .fl-key:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+    #familyLock .fl-key.fl-fn { font-size: 22px; color: #64748B; }
     #familyLock .fl-key.fl-blank { visibility: hidden; pointer-events: none; }
-    #familyLock .fl-foot { margin-top: 18px; font-size: 12px; font-weight: 600; color: #9A917F; }
+    #familyLock .fl-foot { margin-top: 18px; font-size: 12px; font-weight: 600; color: #94A3B8; }
     @media (max-width: 380px) {
       #familyLock .fl-card { padding: 26px 16px 22px; }
       #familyLock .fl-pad { grid-template-columns: repeat(3, 72px); gap: 10px; }
@@ -466,6 +461,7 @@
 
   <main class="cover">
     <header class="cover-head">
+      <div class="cover-pill">🏠 가족 공부방</div>
       <h1 class="cover-title">우리 가족 학습관</h1>
       <p class="cover-sub">Góc học gia đình · Family Study Hub</p>
     </header>
