@@ -2468,10 +2468,50 @@
         const v = bestEnglishVoice();
         if (v) { utter.voice = v; if (v.lang) utter.lang = v.lang; }
         if (btnEl) btnEl.classList.add("speaking");
-        utter.onend = function () { if (btnEl && token === speechSeq) btnEl.classList.remove("speaking"); };
-        utter.onerror = function () { if (btnEl && token === speechSeq) btnEl.classList.remove("speaking"); };
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-        window.speechSynthesis.speak(utter);
+        const synth = window.speechSynthesis;
+        try { if (synth.paused) synth.resume(); } catch (e) {}
+        let wasActive = false;
+        try { wasActive = !!(synth.speaking || synth.pending); } catch (e) {}
+        let current = utter;
+        let retried = false;
+        let finish = function () {
+          try { if (window.__activeUtter === current) window.__activeUtter = null; } catch (e) {}
+          if (btnEl && token === speechSeq) btnEl.classList.remove("speaking");
+        };
+        let play = function (u) {
+          current = u;
+          try { window.__activeUtter = u; } catch (e) {}
+          try { synth.speak(u); } catch (e) { if (current === u) finish(); }
+        };
+        utter.onend = function () { if (current === utter) finish(); };
+        utter.onerror = function (ev) {
+          if (current !== utter) return;
+          let err = ev && ev.error ? String(ev.error).toLowerCase() : "";
+          if (err === "canceled" || err === "interrupted") return finish();
+          if (!retried && utter.voice && token === speechSeq) {
+            retried = true;
+            try { if (window.__activeUtter === current) window.__activeUtter = null; } catch (e) {}
+            let fb;
+            try { fb = new SpeechSynthesisUtterance(String(text)); } catch (e) { return finish(); }
+            fb.lang = utter.lang || "en-US";
+            fb.rate = utter.rate;
+            fb.pitch = utter.pitch;
+            fb.onend = function () { if (current === fb) finish(); };
+            fb.onerror = function () { if (current === fb) finish(); };
+            play(fb);
+            return;
+          }
+          finish();
+        };
+        if (wasActive) {
+          try { synth.cancel(); } catch (e) {}
+          setTimeout(function () {
+            if (token !== speechSeq) { finish(); return; }
+            play(utter);
+          }, 80);
+        } else {
+          play(utter);
+        }
       } catch (e) {}
     }
     function speakKorean(text, btnEl) {
@@ -2488,10 +2528,50 @@
         const v = bestKoreanVoice();
         if (v) { utter.voice = v; if (v.lang) utter.lang = v.lang; }
         if (btnEl) btnEl.classList.add("speaking");
-        utter.onend = function () { if (btnEl && token === speechSeq) btnEl.classList.remove("speaking"); };
-        utter.onerror = function () { if (btnEl && token === speechSeq) btnEl.classList.remove("speaking"); };
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-        window.speechSynthesis.speak(utter);
+        const synth = window.speechSynthesis;
+        try { if (synth.paused) synth.resume(); } catch (e) {}
+        let wasActive = false;
+        try { wasActive = !!(synth.speaking || synth.pending); } catch (e) {}
+        let current = utter;
+        let retried = false;
+        let finish = function () {
+          try { if (window.__activeUtter === current) window.__activeUtter = null; } catch (e) {}
+          if (btnEl && token === speechSeq) btnEl.classList.remove("speaking");
+        };
+        let play = function (u) {
+          current = u;
+          try { window.__activeUtter = u; } catch (e) {}
+          try { synth.speak(u); } catch (e) { if (current === u) finish(); }
+        };
+        utter.onend = function () { if (current === utter) finish(); };
+        utter.onerror = function (ev) {
+          if (current !== utter) return;
+          let err = ev && ev.error ? String(ev.error).toLowerCase() : "";
+          if (err === "canceled" || err === "interrupted") return finish();
+          if (!retried && utter.voice && token === speechSeq) {
+            retried = true;
+            try { if (window.__activeUtter === current) window.__activeUtter = null; } catch (e) {}
+            let fb;
+            try { fb = new SpeechSynthesisUtterance(String(text)); } catch (e) { return finish(); }
+            fb.lang = utter.lang || "ko-KR";
+            fb.rate = utter.rate;
+            fb.pitch = utter.pitch;
+            fb.onend = function () { if (current === fb) finish(); };
+            fb.onerror = function () { if (current === fb) finish(); };
+            play(fb);
+            return;
+          }
+          finish();
+        };
+        if (wasActive) {
+          try { synth.cancel(); } catch (e) {}
+          setTimeout(function () {
+            if (token !== speechSeq) { finish(); return; }
+            play(utter);
+          }, 80);
+        } else {
+          play(utter);
+        }
       } catch (e) {}
     }
     if ("speechSynthesis" in window) {

@@ -1098,6 +1098,7 @@
     ===================================================================== */
     var koVoices = [];
     var lastSpeech = null;
+    var speechSeq = 0;
 
     function koreanVoiceRank(v) {
       var name = String(v.name || "") + " " + String(v.voiceURI || "");
@@ -1158,7 +1159,10 @@
       if (koVoices.length === 0) {
         showToast("Máy chưa cài giọng đọc tiếng Hàn. Vào Cài đặt → Trợ năng → Nội dung đọc & Đánh vần → Tiếng nói → Tiếng Hàn → chọn giọng “\uc9c0\uc548 (Jian)” nhé!", 4200);
       }
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      var synth = window.speechSynthesis;
+      speechSeq += 1;
+      var token = speechSeq;
+      try { if (synth.paused) synth.resume(); } catch (e) {}
       var u = new UtterCtor(text);
       u.lang = "ko-KR";
       u.rate = rate;
@@ -1167,7 +1171,47 @@
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
       lastSpeech = { text: text, rate: rate, pitch: pitch, lang: u.lang, voice: v ? String(v.name || "") : null, slow: !!slow };
       try { window.__vnkoLastSpeech = lastSpeech; } catch (e) {}
-      try { window.speechSynthesis.speak(u); } catch (e) { return false; }
+      var wasActive = false;
+      try { wasActive = !!(synth.speaking || synth.pending); } catch (e) {}
+      var retried = false;
+      var current = u;
+      var finish = function () {
+        try { if (window.__activeUtter === current) window.__activeUtter = null; } catch (e) {}
+      };
+      var play = function (x) {
+        current = x;
+        try { window.__activeUtter = x; } catch (e) {}
+        try { synth.speak(x); } catch (e) { if (current === x) finish(); }
+      };
+      u.onend = function () { if (current === u) finish(); };
+      u.onerror = function (ev) {
+        if (current !== u) return;
+        var err = ev && ev.error ? String(ev.error).toLowerCase() : "";
+        if (err === "canceled" || err === "interrupted") { finish(); return; }
+        if (!retried && u.voice && token === speechSeq) {
+          retried = true;
+          try { if (window.__activeUtter === current) window.__activeUtter = null; } catch (e) {}
+          var fb;
+          try { fb = new UtterCtor(text); } catch (e) { finish(); return; }
+          fb.lang = u.lang || "ko-KR";
+          fb.rate = u.rate;
+          fb.pitch = u.pitch;
+          fb.onend = function () { if (current === fb) finish(); };
+          fb.onerror = function () { if (current === fb) finish(); };
+          play(fb);
+          return;
+        }
+        finish();
+      };
+      if (wasActive) {
+        try { synth.cancel(); } catch (e) {}
+        setTimeout(function () {
+          if (token !== speechSeq) { finish(); return; }
+          play(u);
+        }, 80);
+      } else {
+        play(u);
+      }
       return true;
     }
 
@@ -1688,7 +1732,7 @@
     function clearDlgTimers(cancelSpeech) {
       if (dlg.timer) { clearTimeout(dlg.timer); dlg.timer = null; }
       if (dlg.tick) { clearInterval(dlg.tick); dlg.tick = null; }
-      if (cancelSpeech) { try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {} }
+      if (cancelSpeech) { speechSeq++; try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {} }
       dlg.countdownActive = false;
       dlg.countdownLeft = 0;
     }
