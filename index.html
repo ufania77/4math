@@ -258,6 +258,7 @@
 
     /* ---------- ⏱️ 공부 시간 & 기기 접속 로그 ---------- */
     .an-study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    @media (max-width: 480px) { .an-study-grid { grid-template-columns: 1fr; } }
     .an-study-card { background: var(--card-soft); border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 10px 9px; min-width: 0; }
     .an-study-card .k { display: block; font-size: 11px; font-weight: 800; color: var(--ink-muted); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .an-study-card .v { display: block; font-size: 21px; font-weight: 900; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -1190,7 +1191,7 @@
       const todayDate = String(today.date || summary.today || "");
       const rangeTxt = r7.from ? " (" + String(r7.from).slice(5).replace("-", "/") + "~" + String(r7.to).slice(5).replace("-", "/") + ")" : "";
 
-      let html = '<div class="an-sec an-study" id="anStudySection"><h3>⏱️ 공부 시간 &amp; 기기 접속 로그<small>시트에 쌓인 기록 기준</small></h3>';
+      let html = '<div class="an-sec an-study" id="anStudySection"><h3>⏱️ 공부 시간 &amp; 기기 접속 로그<small>시트 기록 기준</small></h3>';
       html += '<div class="an-study-grid">' +
         '<div class="an-study-card" id="studyTodayCard"><span class="k">오늘' + (todayDate ? " (" + escapeHtml(todayDate.slice(5).replace("-", "/")) + ")" : "") + '</span>' +
           '<span class="v">' + fmtMin(today.totalMinutes) + '<small>분</small></span>' +
