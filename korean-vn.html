@@ -346,6 +346,7 @@
     .gex-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
     .gex-item { padding: 10px 11px; border-radius: 15px; background: var(--card-soft); border: 1.5px solid var(--line); }
     .gex-item .gex-ko { font-size: 16.5px; font-weight: 800; line-height: 1.42; overflow-wrap: anywhere; }
+    .gex-item .gex-pron { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-top: 2px; line-height: 1.4; overflow-wrap: anywhere; }
     .gex-item .gex-vi { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin-top: 2px; line-height: 1.45; overflow-wrap: anywhere; }
     .gex-item .audio-row { margin-top: 8px; }
     .gex-item .btn-audio { min-height: 46px; font-size: 13.5px; border-radius: 13px; }
@@ -1843,7 +1844,9 @@
         html += '<div class="gex-list">';
         for (var e = 0; e < gr.examples.length; e++) {
           var ex = gr.examples[e];
-          html += '<div class="gex-item"><div class="gex-ko" lang="ko">' + esc(ex[0]) + '</div><div class="gex-vi">' + esc(ex[1]) + "</div>" +
+          html += '<div class="gex-item"><div class="gex-ko" lang="ko">' + esc(ex[0]) + "</div>" +
+            (ex[2] ? '<div class="gex-pron">🗣️ Cách đọc: ' + esc(ex[2]) + "</div>" : "") +
+            '<div class="gex-vi">' + esc(ex[1]) + "</div>" +
             '<div class="audio-row">' +
               '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(ex[0]) + '">🔊 Nghe</button>' +
               '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(ex[0]) + '">🐢 Nghe chậm</button>' +

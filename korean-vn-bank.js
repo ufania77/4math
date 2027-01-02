@@ -4572,6 +4572,7 @@ window.KOREAN_VN_LESSONS = [
   "goalVi": "Đếm đồ vật, người, sách, ly và mua hàng với số lượng, hỏi giá trang trọng.",
   "grammarTags": [
    "-ㅂ니다/습니다",
+   "-ㅂ니까/-습니까",
    "하고"
   ],
   "vocab": [
@@ -5004,7 +5005,73 @@ window.KOREAN_VN_LESSONS = [
      ]
     ],
     "lesson": "L05"
-   }
+   },
+  {
+   "id": "L05-g3",
+   "titleKo": "-ㅂ니까/-습니까",
+   "titleVi": "Đuôi câu hỏi trang trọng (lịch sự) — so với -ㅂ니다/습니다",
+   "summaryVi": "Mẫu câu HỎI trang trọng, lịch sự, đi cùng cặp với -ㅂ니다/습니다. Câu kể dùng -ㅂ니다/습니다; muốn hỏi thì đổi đuôi 다 thành 까: -ㅂ니다 → -ㅂ니까?, -습니다 → -습니까?. Gốc không có 받침 dùng -ㅂ니까?, gốc có 받침 dùng -습니까?.",
+   "formulaVi": "Không 받침: -ㅂ니까? (갑니까?) · Có 받침: -습니까? (먹습니까?) — cùng gốc với -ㅂ니다/습니다, chỉ khác đuôi hỏi 까",
+   "table": [
+    [
+     "Không 받침 · câu kể",
+     "가 + ㅂ니다",
+     "갑니다.",
+     "Tôi đi ạ."
+    ],
+    [
+     "Không 받침 · câu hỏi",
+     "가 + ㅂ니까?",
+     "갑니까?",
+     "Đi ạ?"
+    ],
+    [
+     "Có 받침 · câu kể",
+     "먹 + 습니다",
+     "먹습니다.",
+     "Tôi ăn ạ."
+    ],
+    [
+     "Có 받침 · câu hỏi",
+     "먹 + 습니까?",
+     "먹습니까?",
+     "Ăn ạ?"
+    ]
+   ],
+   "tips": [
+    "Đổi câu kể thành câu hỏi: 갑니다 → 갑니까? · 먹습니다 → 먹습니까? (đổi 다 thành 까 và lên giọng cuối câu).",
+    "Nhớ: không 받침 → ㅂ니까, có 받침 → 습니까.",
+    "팔다 (bán) bất quy tắc: trước ㅂ니까, ㄹ rụng đi → 팝니까? (không phải 팔습니까)."
+   ],
+   "mistakes": [
+    "Không nói “먹ㅂ니까” — phải là “먹습니까?”.",
+    "Không nói “가습니까” — phải là “갑니까?”.",
+    "Không dùng -ㅂ니까/습니까 với người thân quen như bạn bè — dùng -아요/어요? cho thân mật, -ㅂ니까/습니까? khi lịch sự (cửa hàng, người lạ)."
+   ],
+   "examples": [
+    [
+     "사과를 팝니까?",
+     "Cửa hàng bán táo không ạ?",
+     "xa-gu-a-rưn pam-ni-kka?"
+    ],
+    [
+     "학교에 갑니까?",
+     "Bạn đến trường ạ?",
+     "hak-gyo-e gam-ni-kka?"
+    ],
+    [
+     "우유가 있습니까?",
+     "Có sữa không ạ?",
+     "u-yu-ga ít-xưm-ni-kka?"
+    ],
+    [
+     "무엇을 삽니까?",
+     "Bạn mua gì ạ?",
+     "mu-ơ-xưn xam-ni-kka?"
+    ]
+   ],
+   "lesson": "L05"
+  }
   ],
   "dialogue": {
    "titleVi": "Mua táo và sữa",
@@ -5151,6 +5218,40 @@ window.KOREAN_VN_LESSONS = [
     "explanationVi": "팔다 → 팝니다 (ㄹ rụng trước ㅂ니다).",
     "translationVi": "Chúng tôi bán táo ạ.",
     "fullKo": "사과를 팝니다."
+   },
+   {
+    "id": "L05-p07",
+    "type": "fill",
+    "promptVi": "Chọn đuôi câu HỎI trang trọng đúng để điền vào chỗ trống.",
+    "sentence": "학교에 갑___?",
+    "choices": [
+     "니까",
+     "습니다",
+     "니다",
+     "습니까"
+    ],
+    "answer": 0,
+    "correct": "니까",
+    "explanationVi": "Câu hỏi trang trọng: 가다 không có 받침 → 갑 + 니까 = 갑니까? (갑니다 là câu kể, không phải câu hỏi).",
+    "translationVi": "Bạn đi đến trường ạ?",
+    "fullKo": "학교에 갑니까?"
+   },
+   {
+    "id": "L05-p08",
+    "type": "fill",
+    "promptVi": "Chọn đuôi câu HỎI trang trọng đúng để điền vào chỗ trống.",
+    "sentence": "김치를 먹___?",
+    "choices": [
+     "ㅂ니까",
+     "ㅂ니다",
+     "습니다",
+     "습니까"
+    ],
+    "answer": 3,
+    "correct": "습니까",
+    "explanationVi": "Câu hỏi trang trọng: 먹 có 받침 ㅁ → 먹 + 습니까 = 먹습니까? (먹ㅂ니까 sai vì 먹 có 받침).",
+    "translationVi": "Bạn ăn kimchi không ạ?",
+    "fullKo": "김치를 먹습니까?"
    }
   ],
   "quiz": [
@@ -22216,6 +22317,20 @@ window.KOREAN_VN_VIDEOS = {
    "id": "5wDKqxGkEBY",
    "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 11: Học tiếng Hàn Quốc",
    "channel": "Tự học tiếng Hàn với Alen"
+  },
+  {
+   "kind": "grammar",
+   "labelVi": "Ngữ pháp 못",
+   "id": "27CIUAbjcSM",
+   "title": "Học tiếng Hàn sơ cấp: Bài 11 | Ngữ pháp 못+V | Ngữ pháp tiếng Hàn siêu dễ hiểu~~~",
+   "channel": "Vian Deer"
+  },
+  {
+   "kind": "grammar",
+   "labelVi": "Ngữ pháp -고 싶다",
+   "id": "3sE3CFjji48",
+   "title": "Ngữ Pháp Tiếng Hàn - Giải Thích Cách Dùng Của Mẫu Ngữ Pháp 고 싶다",
+   "channel": "Hàn Quốc Nori"
   }
  ],
  "L12": [
@@ -22232,6 +22347,20 @@ window.KOREAN_VN_VIDEOS = {
    "id": "MPezzW46UdE",
    "title": "Cùng học tiếng hàn Sejong (Quyển 1-Bài 12)",
    "channel": "Anh Nguyen-lt"
+  },
+  {
+   "kind": "grammar",
+   "labelVi": "Ngữ pháp 계획",
+   "id": "tAFjG27Q4BU",
+   "title": "[SEOUL 3B] Bài 10:Ngữ pháp V(으)ㄹ 생각 [계획, 예정]이다 | Giáo trình Tiếng Hàn Seoul 3B | Park HA Official",
+   "channel": "Tiếng Hàn Park HA"
+  },
+  {
+   "kind": "grammar",
+   "labelVi": "Ngữ pháp -아야/어야",
+   "id": "IkWuQZY9MKI",
+   "title": "Ráp Câu Tiếng Hàn - Bài 17: V + 아/어야 하다 Phải (làm gì đó) | Hàn Quốc Sarang",
+   "channel": "Hàn Quốc Sarang"
   }
  ]
 }
