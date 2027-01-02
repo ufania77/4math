@@ -2736,10 +2736,15 @@
         }
         html += "</div>";
       }
+      var hgEx = (it.exampleKo && String(it.exampleKo).trim()) ? it.exampleKo :
+        ((it.words && it.words.length && it.words[0] && it.words[0][0]) ? it.words[0][0] : "");
+      var hgSecondBtn = hgEx
+        ? '<button type="button" class="btn-audio slow" data-act="speak" data-text="' + esc(hgEx) + '">💬 Nghe ví dụ</button>'
+        : '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(it.speak) + '">🐢 Nghe chậm</button>';
       html += "</div>" +
         '<div class="audio-row">' +
           '<button type="button" class="btn-audio" data-act="speak" data-text="' + esc(it.speak) + '">🔊 Nghe</button>' +
-          '<button type="button" class="btn-audio slow" data-act="speak" data-slow="1" data-text="' + esc(it.speak) + '">🐢 Nghe chậm</button>' +
+          hgSecondBtn +
         "</div>" +
         '<div class="hg-follow">👂 Nghe rồi đọc to theo nhé!</div>' +
       "</div>";
