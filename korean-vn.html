@@ -892,12 +892,14 @@
     <!-- TAB 2: Hangul -->
     <section id="tabHangul" class="tab-panel" data-panel="hangul" hidden>
       <div class="vid-card" id="hangulVideoCard">
-        <div class="vid-card-top"><span class="vid-card-title">🎬 Video bài giảng</span></div>
-        <p class="vid-card-hint">Bài 00 · Học miễn phí tại On-line Sejong Hakdang (chính thức) hoặc xem playlist Hangul &amp; Sơ cấp 1 bên dưới nhé!</p>
+        <div class="vid-card-top"><span class="vid-card-title">🎬 Video học bảng chữ cái (tiếng Việt)</span></div>
+        <p class="vid-card-hint">Bài 00 · Cô Hàn Quốc Sarang dạy bảng chữ cái bằng tiếng Việt: Nguyên âm → Phụ âm → Phụ âm cuối (batchim) → 7 quy tắc biến âm. Học thêm miễn phí tại On-line Sejong Hakdang nhé!</p>
         <div class="vid-btns">
-          <a class="vid-link-btn primary" href="https://www.iksi.or.kr" target="_blank" rel="noopener noreferrer">🌐 On-line Sejong Hakdang (miễn phí)</a>
-          <a class="vid-link-btn" href="https://www.youtube.com/playlist?list=PLInPGbDZkjSR5KzjfXvWvc46IQ9UdiRna" target="_blank" rel="noopener noreferrer">▶ Playlist Hangul nhập môn (chính thức)</a>
-          <a class="vid-link-btn" href="https://www.youtube.com/playlist?list=PLInPGbDZkjSQH9i-TGuakAkBVp5St2Adx" target="_blank" rel="noopener noreferrer">▶ Playlist Sơ cấp 1 (chính thức)</a>
+          <a class="vid-link-btn primary" href="https://www.youtube.com/watch?v=EP-LQ3Vtmk4" target="_blank" rel="noopener noreferrer">▶ Bài 1 · Nguyên âm</a>
+          <a class="vid-link-btn" href="https://www.youtube.com/watch?v=4ya4SvXlJEY" target="_blank" rel="noopener noreferrer">▶ Bài 2 · Phụ âm</a>
+          <a class="vid-link-btn" href="https://www.youtube.com/watch?v=dadCklO8NsA" target="_blank" rel="noopener noreferrer">▶ Bài 3 · Phụ âm cuối (batchim)</a>
+          <a class="vid-link-btn" href="https://www.youtube.com/watch?v=R-Mv7791H2U" target="_blank" rel="noopener noreferrer">▶ Bài 4 · 7 quy tắc biến âm</a>
+          <a class="vid-link-btn" href="https://www.iksi.or.kr" target="_blank" rel="noopener noreferrer">🌐 On-line Sejong Hakdang (miễn phí)</a>
         </div>
       </div>
       <div class="section-head">
@@ -1678,7 +1680,7 @@
       if (!force && box.getAttribute("data-lesson") === L.id && box.getAttribute("data-open") === openId) return;
       var html = '<div class="vid-card" data-video-card="' + esc(L.id) + '">' +
         '<div class="vid-card-top"><span class="vid-card-title">🎬 Video bài giảng</span></div>' +
-        '<p class="vid-card-hint">Xem video trước, rồi học từ vựng bên dưới nhé!</p>' +
+        '<p class="vid-card-hint">Video tiếng Việt theo giáo trình Sejong 1. Xem bài giảng trước, rồi học từ vựng bên dưới nhé!</p>' +
         '<div class="vid-btns">';
       for (var i = 0; i < vids.length; i++) {
         var v = vids[i];
@@ -1784,7 +1786,7 @@
 
     function renderVocabSub(L) {
       var box = $("subContent");
-      var html = '<div class="list-note">🔊 Nghe rồi đọc to theo nhé! Bấm 🐢 để nghe chậm từng chữ. Nghe xong thì bấm thử từng thẻ.</div>';
+      var html = '<div class="list-note">🔊 Nghe rồi đọc to theo nhé! Bấm 💬 Nghe ví dụ để nghe cả câu ví dụ. Nghe xong thì bấm thử từng thẻ.</div>';
       for (var i = 0; i < L.vocab.length; i++) {
         var v = L.vocab[i];
         var saved = isSavedWord(v.ko);

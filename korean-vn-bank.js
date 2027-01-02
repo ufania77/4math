@@ -22017,189 +22017,222 @@ window.KOREAN_VN_BANK = [
 
 
 /* =====================================================================
-   Video bài giảng — YouTube chính thức (đã kiểm chứng 2027-01-02)
-   · Nguồn: playlist "세종한국어 1 (Sejong Korean Book 1)" của Prof. Yoon
-     (https://www.youtube.com/playlist?list=PL6D-YTosvGYq4BSGSUZom6etXcXcAu2Ym)
-   · Mỗi bài 1~2 video: Từ vựng + Hội thoại (Bài 11~12: Từ vựng + Nghe & Đọc)
-   · Cả 24 video đều đã kiểm tra oEmbed HTTP 200, đúng số bài và trang embed 200.
-   · Bài 00 (Hangul): playlist chính thức của Quỹ Sejong Hakdang
-     "세종한국어 입문" và "세종학당 한국어 초급 1" + On-line Sejong Hakdang (iksi.or.kr).
+   Video bài giảng tiếng Việt — giáo trình Sejong 1 (bản cũ, 12 bài)
+   (đã kiểm chứng 2027-01-02: oEmbed 200 + embed youtube-nocookie 200)
+   · Nguồn Bài giảng: playlist "BÀI GIẢNG TIẾNG HÀN SEJONG" — K-Talk - Yêu Tiếng Hàn
+     (https://www.youtube.com/playlist?list=PLcPOHZ_D3RQ1i-vrFCEFC5F_sgjLlIsaC)
+     Giáo viên người Việt giảng bằng tiếng Việt, mỗi bài 1 video (Bài 1~12).
+     Bài 1~10: tiêu đề ghi rõ chủ đề + 2 ngữ pháp, trùng đúng giáo trình.
+     Bài 11~12: bài ôn tổng hợp (종합 1, 종합 2) của giáo trình.
+   · Nguồn Luyện nghe: playlist "Luyện nghe và dịch giáo trình Sejong 1" —
+     Tự học tiếng Hàn với Alen (Bài 1~11);
+     Bài 12: "Cùng học tiếng hàn Sejong (Quyển 1-Bài 12)" — Anh Nguyen-lt
+     (https://www.youtube.com/playlist?list=PLDfdI3sMqCCKSjsc0KRqXljiwd3YKYi8v)
+     Video nghe hội thoại tiếng Hàn kèm bản dịch tiếng Việt trên màn hình.
+   · Cả 28 video (12 Bài giảng + 12 Luyện nghe + 4 video Hangul) đều đã kiểm tra
+     oEmbed HTTP 200, đúng số bài, đúng kênh và trang embed 200.
+   · Bài 00 (Hangul): 4 bài Bảng chữ cái tiếng Việt của Hàn Quốc Sarang
+     (Nguyên âm · Phụ âm · Phụ âm cuối · 7 quy tắc biến âm) + On-line Sejong Hakdang.
    ===================================================================== */
 window.KOREAN_VN_VIDEOS = {
  "playlists": {
-  "book1": "https://www.youtube.com/playlist?list=PL6D-YTosvGYq4BSGSUZom6etXcXcAu2Ym",
-  "hangul": "https://www.youtube.com/playlist?list=PLInPGbDZkjSR5KzjfXvWvc46IQ9UdiRna",
-  "beginner1": "https://www.youtube.com/playlist?list=PLInPGbDZkjSQH9i-TGuakAkBVp5St2Adx",
-  "onlineKsi": "https://www.iksi.or.kr"
- },
+ "lecture": "https://www.youtube.com/playlist?list=PLcPOHZ_D3RQ1i-vrFCEFC5F_sgjLlIsaC",
+ "listen": "https://www.youtube.com/playlist?list=PL7N3SPN8WvOjz0IbINdn7mKyYQmuX8iY4",
+ "listenL12": "https://www.youtube.com/playlist?list=PLDfdI3sMqCCKSjsc0KRqXljiwd3YKYi8v",
+ "onlineKsi": "https://www.iksi.or.kr"
+},
  "lessons": {
-  "L01": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "97x5mh70bsg",
-    "title": "세종한국어 Lesson 1 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "QV7QvtMREHM",
-    "title": "세종한국어 Lesson 1 Conversation 1"
-   }
-  ],
-  "L02": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "KHnsbFw3Oro",
-    "title": "세종한국어 Lesson 2 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "dO6HKva3oc8",
-    "title": "세종한국어 Lesson 2 Conversation 1"
-   }
-  ],
-  "L03": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "_U0OV2cL-Qc",
-    "title": "세종한국어 Lesson 3 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "9lrsKAPGuvI",
-    "title": "세종한국어 Lesson 3 Conversation 1"
-   }
-  ],
-  "L04": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "q1AvLDid36U",
-    "title": "세종한국어 1 Lesson 4 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "EemQ_OFJYBc",
-    "title": "세종한국어 1 Lesson 4 Conversation 1"
-   }
-  ],
-  "L05": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "kzJd2FY-gcY",
-    "title": "세종한국어 Lesson 5 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "_r_bMhm8tYk",
-    "title": "세종한국어 1 Lesson 5 Conversation1"
-   }
-  ],
-  "L06": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "YzswrRQg9ko",
-    "title": "세종한국어 1 Lesson 6 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "Y5qgRMyk6E8",
-    "title": "세종한국어 Lesson 6 Conversation 1"
-   }
-  ],
-  "L07": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "Oru4gbG-cnU",
-    "title": "세종한국어 1 Lesson 7 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "G_1GPvUwjts",
-    "title": "세종한국어 1 Lesson 7 Conversation 1"
-   }
-  ],
-  "L08": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "_NgsrN1fPNo",
-    "title": "세종한국어 1 Lesson 8 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "1XV6qyOAwL4",
-    "title": "세종한국어 1 Lesson 8 Conversation 1"
-   }
-  ],
-  "L09": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "kswdz_RA7Zs",
-    "title": "세종한국어 Lesson 9 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "EBgxvM3JyHo",
-    "title": "Sejong Korean Lesson 9 Conversation 1"
-   }
-  ],
-  "L10": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "Jc4jAAbdfcM",
-    "title": "세종한국어 1 Lesson 10 Vocabulary"
-   },
-   {
-    "kind": "conv",
-    "labelVi": "Hội thoại",
-    "id": "ciaxXHhOmiQ",
-    "title": "세종한국어 1 Lesson 10 Conversation 1"
-   }
-  ],
-  "L11": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "FxHIms17unk",
-    "title": "세종한국어 1 Lesson 11 Vocabulary and expressions"
-   },
-   {
-    "kind": "read",
-    "labelVi": "Nghe & Đọc",
-    "id": "JEt6U_sbvf0",
-    "title": "세종한국어 1 Lesson 11 Speaking and Reading"
-   }
-  ],
-  "L12": [
-   {
-    "kind": "vocab",
-    "labelVi": "Từ vựng",
-    "id": "P23LhOuvWtc",
-    "title": "Sejong Korean 1 Lesson 12 Vocabulary and expressions"
-   },
-   {
-    "kind": "read",
-    "labelVi": "Nghe & Đọc",
-    "id": "LYnM5EGgNxE",
-    "title": "세종한국어 1 Lesson 12 Speaking and Reading"
-   }
-  ]
- }
+ "L01": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "WjISaFJIzVI",
+   "title": "Bài 1 (Sejong 1) Giới thiệu bản thân - Ngữ pháp 이에요/예요, 은/는, Từ vựng: 국적, 직업",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "XQQ-CNL3GDM",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 1: Giới thiệu bản thân",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L02": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "bo88xneRmqI",
+   "title": "Bài 2: Chủ đề 일상생활; Từ vựng 동작, 장소, Ngữ pháp 아요/어요, 에 가다",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "vfz9NaAMhHQ",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 2 Sinh hoạt hằng ngày",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L03": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "mSXRklOW-NU",
+   "title": "Bài 3: Chủ đề 위치; Từ vựng 물건, 위치, Ngữ pháp 이/가, 에 있다/없다",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "b4QGMSr0x4E",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 3: Vị trí",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L04": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "n-RP3NhUOHg",
+   "title": "Bài 4: Chủ đề 물건 사기 1; Từ vựng 쇼핑한 물건, 한자어 수, Ngữ pháp 을/를, (으) 세요",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "RRFzoWV6LXw",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 4: Mua hàng 1",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L05": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "Bhfa5QlRFYQ",
+   "title": "Bài 5: Chủ đề 물건 사기 2; Từ vựng 고유어 수, 단위 명사, Ngữ pháp ㅂ니다/습니다, ㅂ니까/습니까, 하고",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "4wxS6i1dE1Y",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 Bài 5: Mua hàng 2",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L06": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "_bCLMg3KxAk",
+   "title": "Bài 6: Chủ đề 어제 일과; Từ vựng 동작, 장소, Ngữ pháp 았/었; 에서",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "3F9qK5FCxP0",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 6: Việc hôm qua",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L07": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "x4dxvcBh3EI",
+   "title": "Bài 7: Chủ đề 날씨; Từ vựng 계절, 날씨; Ngữ pháp 그리고, 안",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "7N9WjjZ4EyQ",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 7: Thời tiết",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L08": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "yJjDqMngiwM",
+   "title": "Bài 8: Chủ đề 시간; Từ vựng 날짜와 요일, 시간 표현 Ngữ pháp 에, ..시, ..분",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "Uu2PiQm7jT0",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 8: Thời gian",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L09": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "kau6gX6FFbQ",
+   "title": "Bài 9: Chủ đề 약속; Từ vựng 약속하기, 약속의 내용; Ngữ pháp (으)ㄹ까요, -아요/어요",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "c3FIEl-s2QM",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 9: Hứa hẹn",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L10": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "8jWacwa9vNY",
+   "title": "Bài 10: Chủ đề 주말 활동; Từ vựng 장소, 주말 활동 Ngữ pháp 그래서, (으)ㄹ 거예요",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "bSk_qhJrlGg",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 10: Hoạt động cuối tuần",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L11": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "0CfUkRDEw9I",
+   "title": "Bài 11: Chủ đề: 한국어 공부에 대해 이야기하기",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "5wDKqxGkEBY",
+   "title": "Luyện nghe và dịch giáo trình Sejong 1 - Bài 11: Học tiếng Hàn Quốc",
+   "channel": "Tự học tiếng Hàn với Alen"
+  }
+ ],
+ "L12": [
+  {
+   "kind": "lecture",
+   "labelVi": "Bài giảng",
+   "id": "L-3LOsDnHLI",
+   "title": "Bài 12: Chủ đề: 계획",
+   "channel": "K-Talk - Yêu Tiếng Hàn"
+  },
+  {
+   "kind": "listen",
+   "labelVi": "Luyện nghe",
+   "id": "MPezzW46UdE",
+   "title": "Cùng học tiếng hàn Sejong (Quyển 1-Bài 12)",
+   "channel": "Anh Nguyen-lt"
+  }
+ ]
+}
 };
