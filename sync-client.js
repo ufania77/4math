@@ -1,13 +1,19 @@
 /*!
- * 4math 가족 학습관 — Google Sheets 실시간 동기화 클라이언트 (공개 저장소 포함 가능, 비밀값 0건)
+ * 4math 가족 학습관 — Google Sheets 실시간 동기화 클라이언트 (완전 자동 연결 내장)
  *
- * - 웹앱 URL(/exec)과 SYNC_KEY 는 코드에 절대 하드코딩하지 않는다.
- * - 각 기기의 localStorage["najeong_family_sync_config_v1"] 에서
+ * - DEFAULT_SYNC_CONFIG: 배포된 Google Apps Script 웹앱(/exec) 주소와 SYNC_KEY 를 기본값으로 내장.
+ *   → 기기에서 아무 설정 없이(빈 localStorage) 열기만 해도 바로 연동된다. (복사·링크 0번)
+ * - 기기별 localStorage["najeong_family_sync_config_v1"] 에 사용자가 직접 저장한 값이 있으면 그게 우선:
  *     { "url": "https://script.google.com/macros/s/.../exec",
  *       "key": "<SYNC_KEY>",
  *       "deviceId": "ipad-najeong",
  *       "deviceLabel": "나정이 아이패드" }
- *   를 읽어 동작한다. (deviceId 가 없으면 자동 생성해 같은 키에 저장)
+ *   (deviceId 가 없으면 무작위 생성해 같은 키에 영구 저장. 사용자가 직접 저장한 라벨은 최우선 유지)
+ * - deviceLabel 자동 추론: navigator.userAgent 로 아이패드/아이폰/안드로이드/컴퓨터를 구분하고
+ *   초1(g1) 페이지에서는 " (범수)" 를 붙인다. g4.html·초4 과목·표지에서는 괄호 없이 깔끔하게 "아이패드".
+ * - ⚙️ 연동 설정의 "연동 해제"(clearConfig) 는 { disabled: true } 를 저장해 자동 연결까지 끈다. (안전장치)
+ * - 기존 기록 1회 자동 업로드: localStorage["najeong_family_sync_boot_pushed_v1"] 플래그가 없고
+ *   오늘 푼 기록이 있으면 페이지 로드 1.5초 뒤 조용히 sendBatch() 1회 전송 후 플래그 저장.
  * - 전송은 text/plain JSON POST (CORS preflight 없음) + sendBeacon 옵션 지원.
  * - 요약 조회는 15분 캐시(localStorage) 후 GET.
  * - 공부 시간: 탭이 활성(visible)인 동안만 세는 타이머 헬퍼 제공.
@@ -19,6 +25,14 @@
   var CONFIG_KEY = 'najeong_family_sync_config_v1';
   var CACHE_KEY = 'najeong_family_sync_summary_cache_v1';
   var CACHE_TTL_MS = 15 * 60 * 1000;
+
+  /* 기본 연결 (work/sheets_sync/deploy_info.json 의 webAppUrl · syncKey) — 열기만 하면 자동 연동 */
+  var DEFAULT_SYNC_CONFIG = {
+    url: 'https://script.google.com/macros/s/AKfycbyIUIHJoow7_ym44T82VFEAKwgtqPC4tIIxhWUA0hVvq6kqWKkyfXN9Y48UB50yXjO6/exec',
+    key: '4884199d310f4115abc4aa493eb934f0'
+  };
+  var BOOT_PUSH_KEY = 'najeong_family_sync_boot_pushed_v1';
+  var BOOT_PUSH_DELAY_MS = 1500;
 
   /* 과목 메타 (index.html 의 localStorage 키와 동일) */
   var SUBJECTS = [
@@ -70,25 +84,86 @@
   }
 
   /* ---------- 설정 ---------- */
-  function getConfig() {
+  function readStoredConfig() {
     var c = readJson(CONFIG_KEY);
-    return (c && typeof c === 'object') ? c : null;
+    return (c && typeof c === 'object') ? c : {};
+  }
+  function defaultUrl() { return String((DEFAULT_SYNC_CONFIG && DEFAULT_SYNC_CONFIG.url) || '').trim(); }
+  function defaultKey() { return String((DEFAULT_SYNC_CONFIG && DEFAULT_SYNC_CONFIG.key) || '').trim(); }
+
+  /* 현재 페이지(경로) 기준 힌트 — 초1(g1) 페이지는 '(범수)', g4.html·초4 과목·표지는 괄호 없이 깔끔하게 */
+  function pageLabelHint() {
+    var path = '';
+    try { path = String((root.location && root.location.pathname) || ''); } catch (e) { path = ''; }
+    var lower = path.toLowerCase();
+    var base = lower.split('/').pop() || '';
+    if (base === 'g1-math.html' || base === 'g1-korean.html' || base === 'g1-english.html') return '범수';
+    if (base === 'g1' || (base === 'index.html' && lower.indexOf('/g1/') >= 0)) return '범수';
+    return '';
+  }
+
+  /* navigator.userAgent 기반 기기 종류 추론 (아이패드 사파리의 데스크톱 UA 는 maxTouchPoints 로 구분) */
+  function detectDeviceKind() {
+    var nav = root.navigator || {};
+    var ua = String(nav.userAgent || '');
+    var touch = Number(nav.maxTouchPoints || 0);
+    if (/iPad/i.test(ua)) return '아이패드';
+    if (/iPhone|iPod/i.test(ua)) return '아이폰';
+    if (/Macintosh/i.test(ua)) return touch > 1 ? '아이패드' : '컴퓨터';
+    if (/Android/i.test(ua)) return '안드로이드';
+    if (/Windows|Linux|CrOS|Mac OS X/i.test(ua)) return '컴퓨터';
+    return '기기';
+  }
+
+  function inferDeviceLabel() {
+    var kind = detectDeviceKind();
+    var hint = pageLabelHint();
+    return hint ? (kind + ' (' + hint + ')') : kind;
+  }
+
+  /* 실제로 쓰는 설정 = localStorage 사용자 지정 > DEFAULT_SYNC_CONFIG (저장할 때는 사용자 지정만 기록) */
+  function getConfig() {
+    var s = readStoredConfig();
+    var url = String(s.url || '').trim() || defaultUrl();
+    var key = String(s.key || '').trim() || defaultKey();
+    var userLabel = String(s.deviceLabel || s.label || '').trim();
+    return {
+      url: url,
+      key: key,
+      deviceId: String(s.deviceId || '').trim(),
+      deviceLabel: userLabel || inferDeviceLabel(),
+      userLabel: userLabel,
+      disabled: s.disabled === true
+    };
   }
   function setConfig(cfg) {
     cfg = cfg || {};
-    var cur = getConfig() || {};
-    var next = {
-      url: String(cfg.url != null ? cfg.url : (cur.url || '')).trim(),
-      key: String(cfg.key != null ? cfg.key : (cur.key || '')).trim(),
-      deviceId: String(cfg.deviceId != null ? cfg.deviceId : (cur.deviceId || '')).trim(),
-      deviceLabel: String(cfg.deviceLabel != null ? cfg.deviceLabel : (cur.deviceLabel || '')).trim()
-    };
+    var s = readStoredConfig();
+    var next = {};
+    var deviceId = String(cfg.deviceId != null ? cfg.deviceId : (s.deviceId || '')).trim();
+    if (deviceId) next.deviceId = deviceId;
+    var url = String(cfg.url != null ? cfg.url : (s.url || '')).trim();
+    var key = String(cfg.key != null ? cfg.key : (s.key || '')).trim();
+    var label = String(cfg.deviceLabel != null ? cfg.deviceLabel : (cfg.label != null ? cfg.label : (s.deviceLabel || s.label || ''))).trim();
+    // 기본값과 다른 값만 저장 → 코드의 기본 연결이 바뀌어도 사용자 지정이 없으면 자동으로 따라간다
+    if (url && url !== defaultUrl()) next.url = url;
+    if (key && key !== defaultKey()) next.key = key;
+    if (label) next.deviceLabel = label;
+    // 저장하면 '연동 해제'도 풀린다 (disabled 는 명시할 때만 유지)
+    if (cfg.disabled === true) next.disabled = true;
     writeJson(CONFIG_KEY, next);
     try { root.localStorage.removeItem(CACHE_KEY); } catch (e) {}
-    return next;
+    return getConfig();
   }
+  /* ⚙️ 연동 설정 → "연동 해제": 자동 연결까지 끄도록 disabled 플래그를 남긴다 (deviceId 는 유지) */
   function clearConfig() {
-    try { root.localStorage.removeItem(CONFIG_KEY); root.localStorage.removeItem(CACHE_KEY); } catch (e) {}
+    try {
+      var s = readStoredConfig();
+      var next = { disabled: true };
+      if (s.deviceId) next.deviceId = s.deviceId;
+      writeJson(CONFIG_KEY, next);
+      root.localStorage.removeItem(CACHE_KEY);
+    } catch (e) {}
   }
   function randomId() {
     var s = '';
@@ -102,24 +177,30 @@
     return s;
   }
   function ensureDeviceId(cfg) {
-    cfg = cfg || getConfig() || {};
-    if (!cfg.deviceId) {
-      cfg.deviceId = 'dev-' + randomId();
-      writeJson(CONFIG_KEY, cfg);
+    var s = readStoredConfig();
+    var id = String(s.deviceId || '').trim();
+    if (!id) {
+      id = 'dev-' + randomId();
+      s.deviceId = id;
+      writeJson(CONFIG_KEY, s);
     }
-    return cfg.deviceId;
+    if (cfg && typeof cfg === 'object') cfg.deviceId = id;
+    return id;
   }
-  function getDeviceId() { return ensureDeviceId(getConfig() || {}); }
+  function getDeviceId() { return ensureDeviceId(getConfig()); }
   function isConfigured() {
     var c = getConfig();
-    return !!(c && c.url && c.key);
+    return !c.disabled && !!(c.url && c.key);
+  }
+  function configErrorOf(cfg) {
+    return (cfg && cfg.disabled) ? 'disabled' : 'not_configured';
   }
 
   /* ---------- 전송 ---------- */
   function postJson(payload, opts) {
     opts = opts || {};
     var cfg = getConfig();
-    if (!cfg || !cfg.url || !cfg.key) return Promise.resolve({ ok: false, error: 'not_configured' });
+    if (!cfg || cfg.disabled || !cfg.url || !cfg.key) return Promise.resolve({ ok: false, error: configErrorOf(cfg) });
     var deviceId = ensureDeviceId(cfg);
     var body = {};
     for (var k in payload) if (Object.prototype.hasOwnProperty.call(payload, k)) body[k] = payload[k];
@@ -135,6 +216,8 @@
         return Promise.resolve({ ok: !!queued, queued: true });
       } catch (e) { /* fall through to fetch */ }
     }
+
+    if (typeof root.fetch !== 'function') return Promise.resolve({ ok: false, error: 'fetch_unavailable' });
 
     return root.fetch(cfg.url, {
       method: 'POST',
@@ -195,7 +278,7 @@
   function fetchSummary(opts) {
     opts = opts || {};
     var cfg = getConfig();
-    if (!cfg || !cfg.url || !cfg.key) return Promise.resolve({ ok: false, error: 'not_configured' });
+    if (!cfg || cfg.disabled || !cfg.url || !cfg.key) return Promise.resolve({ ok: false, error: configErrorOf(cfg) });
 
     var cached = readJson(CACHE_KEY);
     if (!opts.force && cached && cached.fetchedAt && (Date.now() - cached.fetchedAt) < CACHE_TTL_MS && cached.data && cached.data.ok) {
@@ -211,6 +294,18 @@
       + '&key=' + encodeURIComponent(cfg.key)
       + '&deviceId=' + encodeURIComponent(deviceId)
       + '&deviceLabel=' + encodeURIComponent(cfg.deviceLabel || '');
+
+    if (typeof root.fetch !== 'function') {
+      // fetch 없는 환경(아주 오래된 브라우저·테스트) — 캐시가 있으면 최근 요약을 그대로 보여 준다
+      if (cached && cached.data) {
+        var out0 = {};
+        for (var k0 in cached.data) if (Object.prototype.hasOwnProperty.call(cached.data, k0)) out0[k0] = cached.data[k0];
+        out0.cached = true;
+        out0.stale = true;
+        return Promise.resolve(out0);
+      }
+      return Promise.resolve({ ok: false, error: 'fetch_unavailable' });
+    }
 
     return root.fetch(url, { method: 'GET', cache: 'no-store' })
       .then(function (r) { return r.text(); })
@@ -335,6 +430,57 @@
       };
     });
   }
+
+  /* ---------- 기존 기록 1회 자동 업로드 (첫 실행 부트스트랩) ---------- */
+  function hasTodayRecord(items) {
+    for (var i = 0; i < (items && items.length ? items.length : 0); i++) {
+      var it = items[i] || {};
+      if ((Number(it.solved) || 0) > 0 || (Number(it.correct) || 0) > 0) return true;
+      if (it.status && it.status !== 'todo') return true;
+      if (it.score !== null && it.score !== undefined && it.score !== '') return true;
+    }
+    return false;
+  }
+
+  /** BOOT_PUSH_KEY 플래그가 없고 오늘 푼 기록이 있으면 sendBatch 1회 → 성공하면 플래그 저장 */
+  function bootPushOnce(opts) {
+    opts = opts || {};
+    try {
+      if (!isConfigured()) return Promise.resolve({ pushed: false, reason: 'not_configured' });
+      var flag = null;
+      try { flag = root.localStorage.getItem(BOOT_PUSH_KEY); } catch (e) { flag = null; }
+      if (flag && !opts.force) return Promise.resolve({ pushed: false, reason: 'already_pushed' });
+      var items = collectFromLocalStorage();
+      if (!hasTodayRecord(items)) return Promise.resolve({ pushed: false, reason: 'no_records_today' });
+      return sendBatch(items).then(function (res) {
+        if (res && res.ok) {
+          try { root.localStorage.setItem(BOOT_PUSH_KEY, new Date().toISOString()); } catch (e) {}
+          return { pushed: true, ok: true, count: items.length, res: res };
+        }
+        return { pushed: false, reason: 'send_failed', res: res };
+      }, function (err) {
+        return { pushed: false, reason: 'send_failed', error: String((err && err.message) || err) };
+      });
+    } catch (e) {
+      return Promise.resolve({ pushed: false, reason: 'error', error: String((e && e.message) || e) });
+    }
+  }
+
+  var bootPushScheduled = false;
+  function scheduleBootPush() {
+    if (bootPushScheduled) return;
+    if (typeof document === 'undefined' || !document || typeof document.readyState !== 'string') return;
+    bootPushScheduled = true;
+    var run = function () { bootPushOnce(); };
+    try {
+      if (document.readyState === 'loading' && document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', function () { root.setTimeout(run, BOOT_PUSH_DELAY_MS); });
+      } else {
+        root.setTimeout(run, BOOT_PUSH_DELAY_MS);
+      }
+    } catch (e) {}
+  }
+  scheduleBootPush();
 
   /* ---------- 활성 공부 시간 타이머 (탭 비활성/백그라운드 제외) ---------- */
   function createStudyTimer() {
@@ -465,6 +611,9 @@
     CACHE_KEY: CACHE_KEY,
     CACHE_TTL_MS: CACHE_TTL_MS,
     SUBJECTS: SUBJECTS,
+    DEFAULT_SYNC_CONFIG: DEFAULT_SYNC_CONFIG,
+    BOOT_PUSH_KEY: BOOT_PUSH_KEY,
+    BOOT_PUSH_DELAY_MS: BOOT_PUSH_DELAY_MS,
 
     hashApplied: hashApplied,
     decodeSyncHash: decodeSyncHash,
@@ -476,6 +625,12 @@
     isConfigured: isConfigured,
     getDeviceId: getDeviceId,
     ensureDeviceId: function () { return ensureDeviceId(getConfig() || {}); },
+    detectDeviceKind: detectDeviceKind,
+    pageLabelHint: pageLabelHint,
+    inferDeviceLabel: inferDeviceLabel,
+    hasTodayRecord: hasTodayRecord,
+    bootPushOnce: bootPushOnce,
+    scheduleBootPush: scheduleBootPush,
 
     postJson: postJson,
     sendRecord: sendRecord,
