@@ -701,8 +701,9 @@
         if (oldSlot) oldSlot.remove();
         let slotHtml = "";
         if (st.state === "need") {
+          var needExtra = (st.weekendDay && !st.suppTotal) ? "오답 다시 풀기로 보충" : ("보충 " + Math.min(st.suppAnswered, st.suppTotal) + " / " + st.suppTotal + "문제");
           slotHtml = '<div class="card-state"><span class="state-badge need">🔥 ' + st.score + '점 · 보충 필요!</span>' +
-            '<span class="state-progress">보충 ' + Math.min(st.suppAnswered, st.suppTotal) + ' / ' + st.suppTotal + '문제</span></div>';
+            '<span class="state-progress">' + needExtra + '</span></div>';
         } else if (st.state === "done") {
           slotHtml = '<div class="card-state"><span class="state-badge done">' + (st.supplemented ? "✅ 보충까지 완료 · " : "✅ 오늘 완료 · ") + st.score + '점</span></div>';
         } else if (st.state === "progress") {
